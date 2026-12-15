@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Буня дома: достань соседа</title>
+<meta name="claude:search" content="Пиксельная 2D-игра для телефона: кошка-сфинкс Буня бегает по квартире вид сверху, достаёт старую кошку Лизика, скидывает вещи со столов и доводит соседа за стеной. Виртуальный джойстик и кнопка действия, 8-битный стиль, похоже на Stardew Valley или Zelda в миниатюре.">
+<style>
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,__FONT_LATIN__) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,__FONT_CYR__) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+</style>
+<style>
+@@include css/base.css
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<style>
+@@include css/ui.css
+</style>
+<div id="ui">
+  <div class="top">
+    <canvas class="av px" id="avB" width="24" height="24"></canvas>
+    <div class="panel box">
+      <div class="row"><span>СОСЕД 😠</span><span id="hp" style="color:#c0391a">♥♥♥</span><span id="st"></span><span id="score">0</span></div>
+      <div class="bar"><i id="nb"></i></div>
+      <div class="row"><span id="goal">Достали: 0/3</span><span id="tm">0:00</span><span id="combo"></span></div>
+    </div>
+  </div>
+  <div class="say box" id="say"><b>Подсказка:</b> найди Лизика и жми «Достать».</div>
+</div>
+<div class="banner" id="banner"></div>
+<div class="joy" id="joy"><div class="knob" id="knob"></div></div>
+<button class="act" id="act"><em id="actE">😼</em><span id="actL">Мяу</span></button>
+<button class="mute" id="mute">🔊</button>
+<div class="ov" id="start"><div class="duo"><canvas class="px" id="duoB" width="32" height="32"></canvas><canvas class="px" id="duoL" width="32" height="32"></canvas></div><h1>БУНЯ ДОМА</h1><p>Ты Буня. Бегай по квартире, лезь на диван и стол. Достань Лизика, скинь вещи и разбуди соседа за стеной. Достань соседа 3 раза! Но берегись: разозлённая Лизик гонится за Буней и бьёт её. Убегай или дай сдачи! У Буни 3 жизни.</p><button class="big" id="go">ИГРАТЬ</button><button class="big" id="go2" style="background:#3b9aa8">🏠 ХОЗЯЕВА ДОМА</button><button class="mid" id="goN" style="background:#7a5a3f">🧓 К СОСЕДУ</button><button class="mid" id="goD" style="background:#8a6bb0">📅 КВАРТИРА ДНЯ <span id="dD"></span></button><div class="small">Хозяева дома: пакости при хозяйке ×2, но когда она смотрит (❗) — прикидывайся ангелом!</div><div class="mrow"><button class="mid" id="bAch">🏆 ПАКОСТИ <span id="achN"></span></button><button class="mid" id="bShop">👕 ГАРДЕРОБ</button><button class="mid" id="bGC" style="display:none;background:#2f8f46">🎮 GAME CENTER</button></div><div class="small" id="meta"></div></div>
+<div class="ov hide" id="pAch"><h1>ПАКОСТИ</h1><div class="small" id="achSum"></div><div class="list" id="achList"></div><button class="big" data-back="1">НАЗАД</button></div>
+<div class="ov hide" id="pShop"><h1>ГАРДЕРОБ</h1><div class="small" id="shopSum"></div><div class="list" id="shopList"></div><button class="big" data-back="1">НАЗАД</button></div>
+<div class="toast" id="toast"></div>
+<div class="ov hide" id="win"><h1 id="winH">СОСЕД ДОСТАН!</h1><p id="winT"></p><div class="small" id="winF"></div><div class="list" id="winA"></div><div class="mrow"><button class="big" id="again">НОВАЯ КВАРТИРА</button><button class="mid" id="same">ТА ЖЕ ЕЩЁ РАЗ</button><button class="mid" id="toMenu">МЕНЮ</button><button class="mid" id="winLB" style="display:none;background:#2f8f46">🏆 ТАБЛИЦА</button></div></div>
+<script>
+(function(){
+@@include js/00-core.js
+@@include js/01-portraits.js
+@@include js/02-sprites.js
+@@include js/03-world.js
+@@include js/04-level.js
+@@include js/05-collision.js
+@@include js/06-items.js
+@@include js/07-sound.js
+@@include js/08-state.js
+@@include js/09-input.js
+@@include js/10-progress.js
+@@include js/11-gamecenter.js
+@@include js/12-owners.js
+@@include js/13-loop.js
+})();
+</script>
+</body>
+</html>

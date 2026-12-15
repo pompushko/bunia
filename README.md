@@ -23,7 +23,7 @@
 ## Для разработки
 
 История всех запросов, решения, устройство кода, баланс и промпт для новой сессии — в [`DEVELOPMENT.md`](DEVELOPMENT.md).
-Исходник игры — `src/game.tpl.html`, сборка — `python3 tools/build.py`.
+Исходники игры — `src/` (`game.html`, `css/`, `js/`), сборка — `python3 tools/build.py`, проверка — `python3 tools/check.py`.
 
 ## Как устроено
 

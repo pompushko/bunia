@@ -14,7 +14,7 @@ python3 tools/build.py
 python3 tools/check.py
 ```
 
-`check.py` проверяет: `Bunia/Game/index.html` собран из текущего исходника; JS парсится (`node --check`, ошибка выводится со строкой в `src/game.tpl.html`); пакости `ACH` совпадают с `gamecenter/achievements.json`, у каждой есть медаль и вызов `unlock`; очков не больше 1000; таблицы рекордов из кода описаны в `gamecenter/README.md`. Ожидается `OK` и код выхода 0.
+`check.py` проверяет: `Bunia/Game/index.html` собран из текущего исходника; JS парсится (`node --check`, ошибка выводится с файлом и строкой в `src/`); пакости `ACH` совпадают с `gamecenter/achievements.json`, у каждой есть медаль и вызов `unlock`; очков не больше 1000; таблицы рекордов из кода описаны в `gamecenter/README.md`. Ожидается `OK` и код выхода 0.
 
 ## 2. Смоук-тест (~10 с)
 

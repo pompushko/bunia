@@ -12,7 +12,7 @@ description: Выпуск новой версии «Буня дома» в App S
 ## Перед выпуском
 
 1. Все проверки из `bunia-test`: `tools/build.py`, `tools/check.py` (`OK`), `tools/smoke_test.py` (`Ошибки JS: нет`), сборка `xcodebuild` для симулятора.
-2. `Bunia/Game/index.html` закоммичен и собран из текущего `src/game.tpl.html` (это и проверяет `check.py`).
+2. `Bunia/Game/index.html` закоммичен и собран из текущих исходников `src/` (это и проверяет `check.py`).
 3. Нет сети, аналитики, рекламы — иначе надо менять App Privacy.
 4. Новые пакости заведены как достижения в App Store Connect (см. ниже), иначе Game Center их проигнорирует.
 

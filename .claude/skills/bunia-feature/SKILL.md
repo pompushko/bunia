@@ -5,7 +5,7 @@ description: Рецепты добавления контента и механ�
 
 # Буня дома: как добавлять фичи
 
-Общий цикл (правка `src/game.tpl.html` → `tools/build.py` → `tools/check.py` → `tools/smoke_test.py` → `DEVELOPMENT.md`) — в скилле `bunia-dev`. Здесь — что именно трогать для каждого вида фичи.
+Общий цикл (правка в `src/js/*.js` → `tools/build.py` → `tools/check.py` → `tools/smoke_test.py` → `DEVELOPMENT.md`) — в скилле `bunia-dev`. Здесь — что именно трогать для каждого вида фичи.
 
 Перед работой реши с владельцем, если фича:
 - требует сети, аналитики, рекламы или покупок (App Privacy сейчас «Data Not Collected»);

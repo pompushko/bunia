@@ -1,12 +1,12 @@
 # Буня дома
 
-Пиксельная 2D-игра для iPhone: HTML5 canvas + JS в одном файле, приложение — SwiftUI-обёртка с WKWebView, Game Center. Игра на русском, общение с владельцем тоже на русском.
+Пиксельная 2D-игра для iPhone: HTML5 canvas + JS (исходники в `src/`, собираются в один офлайн-файл), приложение — SwiftUI-обёртка с WKWebView, Game Center. Игра на русском, общение с владельцем тоже на русском.
 
 Сначала прочитай `DEVELOPMENT.md` (история, решения, устройство кода, баланс) и `README.md`.
 
 ## Главное
 
-- Игру правь в `src/game.tpl.html`. `Bunia/Game/index.html` — результат сборки, руками не правится, но коммитится.
+- Игру правь в `src/js/*.js`, `src/css/*.css`, `src/game.html` (карта — скилл `bunia-dev`). `Bunia/Game/index.html` — результат сборки, руками не правится, но коммитится.
 - После правки: `python3 tools/build.py` → `python3 tools/check.py` → `python3 tools/smoke_test.py` (Playwright).
 - Не ломай: порядок `RNG` в `buildLevel` (квартира дня), формат сохранения `bunia_v1`, ID пакостей и таблиц Game Center, мосты `haptic`/`gc`.
 - Никакой сети, зависимостей и CDN: игра офлайн, в App Store заявлено «Data Not Collected».
