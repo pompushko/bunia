@@ -30,7 +30,7 @@ function evNbMul(){return EV&&EV.night?BAL.nightNb:1}
 function evOwnerSleep(){return !!(EV&&owners()&&O.act==='sleep'&&O.state==='busy')}
 // шум (всё, что двигает шкалу соседа) будит спящих хозяев: «Хм?», потом смотрят по сторонам, как обычно
 function evNoise(v){if(!evOwnerSleep())return;EV.noise+=v;if(EV.noise<BAL.nightWake)return;
- EV.noise=0;EV.awake=0;O.act='read';O.state='warn';O.t=1.2;say(T(OS('who.owner','who.nb')),T(OS('owner.wake','nbr.wake')));tone(440,660,.2,'square',.05);if(oRoomSame())haptic('light')}
+ EV.noise=0;EV.awake=0;O.act='read';O.state='warn';O.t=1.2;say(T(OS('who.owner','who.nb')),T(OS('owner.wake','nbr.wake')));sfx('warn');if(oRoomSame())haptic('light')}
 function evUpdate(dt,moving){if(!EV)return;
  if(EV.vacT>=0&&!VAC&&R.t>=EV.vacT)vacOn();
  if(EV.bellT>=0&&!EV.bell&&R.t>=EV.bellT)bellRing();
@@ -44,9 +44,9 @@ function evUpdate(dt,moving){if(!EV)return;
  if(EV.night&&owners()&&O.act!=='sleep'&&!O.go){EV.awake+=dt;if(EV.awake>BAL.nightAwake&&O.state==='busy'){EV.awake=0;O.item=null;O.go={act:'sleep',t:1e9};oMoveTo(EV.bed[0],EV.bed[1])}}}
 // ---------- робот-пылесос
 function vacOn(){var v=EV.vac;VAC={x:v.x,z:v.z,y:0,room:v.room,a:Math.random()*Math.PI*2,dir:1,t:BAL.vacT,on:true,ph:0};
- banner(T('ev.vac'));tone(300,600,.3,'triangle',.06)}
+ banner(T('ev.vac'));sfx('vacOn')}
 function vacUpdate(dt){var v=VAC;v.ph+=dt;if(!v.on)return;
- v.t-=dt;if(v.t<=0){v.on=false;if(B.ride)say(T('who.bunya'),T('say.vacOff'));tone(500,150,.4,'triangle',.06);return}
+ v.t-=dt;if(v.t<=0){v.on=false;if(B.ride)say(T('who.bunya'),T('say.vacOff'));sfx('vacOff');return}
  var s=BAL.vacSpeed*dt,ox=v.x,oz=v.z,RM=ROOMS[v.room];v.x+=Math.cos(v.a)*s;v.z+=Math.sin(v.a)*s;resolve(v,.4);
  // упёрся в стену, мебель или край комнаты — разворот в случайную сторону (под кровать и диван не заезжает)
  if(v.x<RM.x0+.6||v.x>RM.x1-.6||gh(v.x,v.z)>0||Math.hypot(v.x-ox,v.z-oz)<s*.5){v.x=ox;v.z=oz;v.a=Math.random()*Math.PI*2}
@@ -60,7 +60,7 @@ function vacUpdate(dt){var v=VAC;v.ph+=dt;if(!v.on)return;
   L.stun=0;L.pokes=0;flee();say(T('who.lizik'),T('say.vacScare'));hud()}}
 // ---------- курьер: звонок, хозяева и Лизик бегут к двери, остаётся коробка
 function bellRing(){EV.bell=true;var d=EV.door;banner(T('ev.bell'));haptic('light');
- tone(880,880,.25,'sine',.08);setTimeout(function(){tone(660,660,.35,'sine',.08)},300);
+ sfx('ding');setTimeout(function(){sfx('dong')},300);
  BOX={x:d[0]+.6,z:d[1]+1.3};resolve(BOX,.6);
  if(owners()&&O.state!=='scold'){O.item=null;O.go={act:'door',t:BAL.bellT};oMoveTo(d[0],d[1]);say(T(OS('who.owner','who.nb')),T(OS('owner.door','nbr.door')))}
  if(lizOn()&&L.state!=='chase'){L.path=pathTo(L,d);L.pi=0;L.state='flee';L.pokes=0;if(!owners())say(T('who.lizik'),T('say.bellLiz'))}}
@@ -70,9 +70,9 @@ function evNear(){if(!EV||!run)return '';if(B.hide)return 'in';if(B.ride||B.y>.3
  if(VAC&&VAC.on&&dist(B.x,B.z,VAC.x,VAC.z)<1.1)return 'ride';return ''}
 function evAct(){var k=evNear(),p;if(!k)return false;
  if(k==='in'){meow();addNb(5);say(T('who.bunya'),T('say.boxMeow'))}
- else if(k==='box'){B.hide=true;B.ride=false;B.lunge=0;B.x=BOX.x;B.z=BOX.z+.05;tone(200,120,.15,'triangle',.08);haptic('light');
+ else if(k==='box'){B.hide=true;B.ride=false;B.lunge=0;B.x=BOX.x;B.z=BOX.z+.05;sfx('box');haptic('light');
   if(!R.boxed){R.boxed=1;score+=BAL.boxPts;fx('+'+BAL.boxPts,BOX.x,BOX.z,30)}say(T('who.bunya'),T('say.box'))}
- else{B.ride=true;B.lunge=0;haptic('light');tone(500,900,.15,'square',.05);
+ else{B.ride=true;B.lunge=0;haptic('light');sfx('ride');
   if(EV.rideCd<=0){EV.rideCd=6;p=Math.round(BAL.ridePts*bumpCombo());score+=p;fx(T('fx.ride',{n:p}),B.x,B.z,50);addNb(10)}say(T('who.bunya'),T('say.ride'))}
  hud();return true}
 // ---------- отрисовка

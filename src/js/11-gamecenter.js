@@ -7,7 +7,7 @@ window.onGameCenter=function(ok,name){GC.ok=!!ok;GC.name=name||'';
  try{meta()}catch(e){}};
 function gcTime(s){return Math.max(1,Math.round(s*100))}
 function unlock(id){if(save.ach[id])return;gc({cmd:'achieve',id:GCID.ach+id,pct:100});var a=null;ACH.forEach(function(q){if(q.id===id)a=q});if(!a)return;
- save.ach[id]=1;save.fish+=a.f;R.got.push(a);persist();toast(a.i+' '+a.n+'  +'+a.f+' 🐟');tone(660,1320,.25,'square',.06);haptic('medium')}
+ save.ach[id]=1;save.fish+=a.f;R.got.push(a);persist();toast(a.i+' '+a.n+'  +'+a.f+' 🐟');sfx('ach');haptic('medium')}
 function climbId(x,z){for(var i=0;i<boxes.length;i++){var b=boxes[i];if(b.climb&&Math.abs(x-b.x)<b.w/2&&Math.abs(z-b.z)<b.d/2)return i}return -1}
 function fmtT(s){s=Math.floor(s);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
 function achCount(){var n=0;ACH.forEach(function(a){if(save.ach[a.id])n++});return n}
@@ -29,7 +29,7 @@ function showShop(){
 $('shopList').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;var id=b.getAttribute('data-c'),c=null;COSTUMES.forEach(function(q){if(q.id===id)c=q});
  var own=!c.p||save.own[id];
  if(!own&&c.p<0){toast(T('shop.scarf'));return}
- if(!own){if(save.fish<c.p){toast(T('shop.noFish',{n:c.p}));return}save.fish-=c.p;save.own[id]=1;toast(T('shop.bought',{name:c.n}));tone(880,1760,.2,'square',.06)}
+ if(!own){if(save.fish<c.p){toast(T('shop.noFish',{n:c.p}));return}save.fish-=c.p;save.own[id]=1;toast(T('shop.bought',{name:c.n}));sfx('buy')}
  save.wear=id;persist();showShop()});
 $('bAch').addEventListener('click',showAch);$('bShop').addEventListener('click',showShop);
 document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){panel('start')})});
