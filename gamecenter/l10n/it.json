@@ -3,13 +3,13 @@
  "language": "Italian",
  "leaderboards": {
   "bunia.time.classic": {
-   "name": "Vittoria più rapida: Classica"
+   "name": "Miglior tempo: Classica"
   },
   "bunia.time.owners": {
-   "name": "Vittoria più rapida: Mamma in casa"
+   "name": "Miglior tempo: Mamma in casa"
   },
   "bunia.time.neighbor": {
-   "name": "Vittoria più rapida: Dal vicino"
+   "name": "Miglior tempo: Dal vicino"
   },
   "bunia.daily": {
    "name": "Casa del giorno"

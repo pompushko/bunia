@@ -3,13 +3,13 @@
  "language": "German",
  "leaderboards": {
   "bunia.time.classic": {
-   "name": "Schnellster Sieg: Klassisch"
+   "name": "Bestzeit: Klassisch"
   },
   "bunia.time.owners": {
-   "name": "Schnellster Sieg: Frauchen ist da"
+   "name": "Bestzeit: Frauchen ist da"
   },
   "bunia.time.neighbor": {
-   "name": "Schnellster Sieg: Beim Nachbarn"
+   "name": "Bestzeit: Beim Nachbarn"
   },
   "bunia.daily": {
    "name": "Tageswohnung"
