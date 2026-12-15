@@ -6,7 +6,9 @@
 .row{display:flex;justify-content:space-between;gap:6px}
 .bar{height:12px;border:2px solid var(--ink);background:#d9c9a8;margin:4px 0}
 .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,#f5a03b 6px 12px)}
-.say{margin-top:8px;padding:7px 9px;font-size:9px;line-height:1.6;min-height:34px}
+/* реплика и кнопка звука в одном ряду: 🔊 справа от плашки, длинная реплика растёт вниз и не заходит под кнопку */
+.sayRow{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+.say{flex:1;min-width:0;padding:7px 9px;font-size:9px;line-height:1.6;min-height:34px}
 .say b{color:#c0391a}
 .tag{position:fixed;left:0;top:0;transform:translate(-50%,-100%);font-size:8px;background:var(--ink);color:#fff;padding:3px 5px;white-space:nowrap;pointer-events:none}
 .fx{position:fixed;left:0;top:0;font-size:12px;color:#fff;text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink);pointer-events:none;animation:up 1s steps(8) forwards;white-space:nowrap}
@@ -18,7 +20,7 @@
 .act{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));width:124px;height:124px;border:4px solid var(--ink);background:var(--accent);color:#fff;font:inherit;font-size:9px;line-height:1.5;box-shadow:5px 5px 0 var(--ink);z-index:3;padding:4px}
 .act:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .act em{display:block;font-style:normal;font-size:30px;margin-bottom:4px}
-.mute{position:fixed;right:10px;top:calc(max(8px,env(safe-area-inset-top)) + 132px);z-index:3;font-size:16px;background:var(--paper);border:3px solid var(--ink);padding:3px 6px}
+.mute{flex:none;pointer-events:auto;font-size:16px;background:var(--paper);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:3px 6px}
 .ov{position:fixed;inset:0;overflow-y:auto;background:rgba(29,24,34,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px;text-align:center;z-index:9;color:#fff}
 .ov.hide{display:none}
 .ov h1{margin:0;font-size:20px;line-height:1.4;color:#ffd166}
