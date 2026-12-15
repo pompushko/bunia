@@ -29,7 +29,9 @@ canvas.px{image-rendering:pixelated}
 .row{display:flex;justify-content:space-between;gap:6px}
 .bar{height:12px;border:2px solid var(--ink);background:#d9c9a8;margin:4px 0}
 .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,#f5a03b 6px 12px)}
-.say{margin-top:8px;padding:7px 9px;font-size:9px;line-height:1.6;min-height:34px}
+/* реплика и кнопка звука в одном ряду: 🔊 справа от плашки, длинная реплика растёт вниз и не заходит под кнопку */
+.sayRow{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+.say{flex:1;min-width:0;padding:7px 9px;font-size:9px;line-height:1.6;min-height:34px}
 .say b{color:#c0391a}
 .tag{position:fixed;left:0;top:0;transform:translate(-50%,-100%);font-size:8px;background:var(--ink);color:#fff;padding:3px 5px;white-space:nowrap;pointer-events:none}
 .fx{position:fixed;left:0;top:0;font-size:12px;color:#fff;text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink);pointer-events:none;animation:up 1s steps(8) forwards;white-space:nowrap}
@@ -41,7 +43,7 @@ canvas.px{image-rendering:pixelated}
 .act{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(28px,env(safe-area-inset-bottom));width:124px;height:124px;border:4px solid var(--ink);background:var(--accent);color:#fff;font:inherit;font-size:9px;line-height:1.5;box-shadow:5px 5px 0 var(--ink);z-index:3;padding:4px}
 .act:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .act em{display:block;font-style:normal;font-size:30px;margin-bottom:4px}
-.mute{position:fixed;right:10px;top:calc(max(8px,env(safe-area-inset-top)) + 132px);z-index:3;font-size:16px;background:var(--paper);border:3px solid var(--ink);padding:3px 6px}
+.mute{flex:none;pointer-events:auto;font-size:16px;background:var(--paper);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:3px 6px}
 .ov{position:fixed;inset:0;overflow-y:auto;background:rgba(29,24,34,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px;text-align:center;z-index:9;color:#fff}
 .ov.hide{display:none}
 .ov h1{margin:0;font-size:20px;line-height:1.4;color:#ffd166}
@@ -79,12 +81,11 @@ canvas.px{image-rendering:pixelated}
       <div class="row"><span id="goal"></span><span id="tm">0:00</span><span id="combo"></span></div>
     </div>
   </div>
-  <div class="say box" id="say"></div>
+  <div class="sayRow"><div class="say box" id="say"></div><button class="mute" id="mute">🔊</button></div>
 </div>
 <div class="banner" id="banner"></div>
 <div class="joy" id="joy"><div class="knob" id="knob"></div></div>
 <button class="act" id="act"><em id="actE">😼</em><span id="actL" data-t="act.meow"></span></button>
-<button class="mute" id="mute">🔊</button>
 <div class="ov" id="start"><button class="mid lang" id="bLang">🌐 <span id="langN"></span></button><div class="duo"><canvas class="px" id="duoB" width="32" height="32"></canvas><canvas class="px" id="duoL" width="32" height="32"></canvas></div><h1 data-t="menu.title"></h1><p data-t="menu.intro"></p><button class="big" id="go" data-t="menu.play"></button><button class="big" id="go2" style="background:#3b9aa8">🏠 <span data-t="menu.owners"></span></button><button class="mid" id="goN" style="background:#7a5a3f">🧓 <span data-t="menu.nb"></span></button><button class="mid" id="goD" style="background:#8a6bb0">📅 <span data-t="menu.daily"></span> <span id="dD"></span></button><div class="small" data-t="menu.ownersHint"></div><div class="mrow"><button class="mid" id="bAch">🏆 <span data-t="menu.ach"></span> <span id="achN"></span></button><button class="mid" id="bShop">👕 <span data-t="menu.shop"></span></button><button class="mid" id="bGC" style="display:none;background:#2f8f46"></button></div><div class="small" id="meta"></div></div>
 <div class="ov hide" id="pAch"><h1 data-t="menu.ach"></h1><div class="small" id="achSum"></div><div class="list" id="achList"></div><button class="big" data-back="1" data-t="menu.back"></button></div>
 <div class="ov hide" id="pShop"><h1 data-t="menu.shop"></h1><div class="small" id="shopSum"></div><div class="list" id="shopList"></div><button class="big" data-back="1" data-t="menu.back"></button></div>
