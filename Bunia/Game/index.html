@@ -54,7 +54,10 @@ canvas.px{image-rendering:pixelated}
 .act:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .act em{display:block;font-style:normal;font-size:30px;margin-bottom:4px}
 .mute{flex:none;pointer-events:auto;font-size:16px;background:var(--paper);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:3px 6px}
-.ov{position:fixed;inset:0;overflow-y:auto;background:rgba(29,24,34,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:22px;text-align:center;z-index:9;color:#fff}
+/* по центру — через auto-отступы первого и последнего элемента, а не justify-content:center: если панель выше экрана,
+   auto-отступы становятся 0 и прокрутка доходит до самого верха (при center верх уезжает за край и не прокручивается) */
+.ov{position:fixed;inset:0;overflow-y:auto;background:rgba(29,24,34,.93);display:flex;flex-direction:column;align-items:center;gap:16px;padding:max(22px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));text-align:center;z-index:9;color:#fff}
+.ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}
 .ov.hide{display:none}
 .ov h1{margin:0;font-size:20px;line-height:1.4;color:#ffd166}
 .ov p{margin:0;font-size:10px;line-height:1.8;max-width:330px}
@@ -79,8 +82,9 @@ canvas.px{image-rendering:pixelated}
 .tut{position:fixed;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 150px);transform:translateX(-50%);background:#fff3d6;color:#1d1822;border:3px solid #1d1822;box-shadow:3px 3px 0 #1d1822;font-size:9px;line-height:1.7;padding:8px 10px;z-index:11;display:none;width:min(320px,88vw);text-align:center;pointer-events:none}
 .tutArrow{position:fixed;z-index:11;display:none;transform:translate(-50%,-100%);color:#ffd166;font-size:22px;text-shadow:2px 2px 0 #1d1822,-2px -2px 0 #1d1822,2px -2px 0 #1d1822,-2px 2px 0 #1d1822;pointer-events:none;animation:tutBob .7s steps(2) infinite}
 @keyframes tutBob{50%{margin-top:-6px}}
-/* кнопка языка в углу меню */
-.lang{position:absolute;top:max(10px,env(safe-area-inset-top));right:10px;background:#5a6b8a;padding:6px 8px;font-size:9px}
+/* кнопка языка: своя строка в правом верхнем углу меню, в потоке разметки (не поверх текста); меню центрируется под ней */
+.ov>.lang{align-self:flex-end;flex:none;margin:0 -12px 0 0;background:#5a6b8a;padding:6px 8px;font-size:9px}
+.ov>.lang+*{margin-top:auto}
 </style>
 <div id="ui">
   <div class="top">

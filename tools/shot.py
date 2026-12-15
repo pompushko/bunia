@@ -8,6 +8,8 @@
   python3 tools/shot.py --mode classic --season hw --walk right:1500,up:400 --out /tmp/hw.png
   python3 tools/shot.py --mode nb --landscape
   python3 tools/shot.py --lang en --mode owners          # язык (ru, en, …): #lang=en в адресе
+  python3 tools/shot.py --lang en --size 320x568         # свой размер экрана (pt)
+  python3 tools/shot.py --size 320x568 --click '#bAch'   # открыть панель (#bAch, #bShop, #bLang) перед снимком
 
 --date подменяет только Date (сезон, квартира дня), таймеры и анимация идут как обычно.
 Печатает ошибки JS; код выхода 1, если они были. Нужен playwright (см. tools/smoke_test.py).
@@ -29,6 +31,8 @@ ap.add_argument("--date", help="подменить дату, ГГГГ-ММ-ДД 
 ap.add_argument("--walk", default="", help="шаги через запятую: right:1500,up:400,act:0")
 ap.add_argument("--wait", type=int, default=800, help="пауза перед снимком, мс")
 ap.add_argument("--landscape", action="store_true")
+ap.add_argument("--size", help="размер экрана ШxВ в pt, например 320x568 (иначе 390x844 или 844x390 с --landscape)")
+ap.add_argument("--click", default="", help="CSS-селекторы через запятую: нажать в меню перед снимком (#bAch, #bShop, #bLang)")
 ap.add_argument("--lang", help="язык игры (ключ словаря src/js/i18n/: ru, en, …)")
 ap.add_argument("--out", default=str(root / "tools/shot.png"))
 a = ap.parse_args()
@@ -36,6 +40,8 @@ a = ap.parse_args()
 tags = ([f"season={a.season}"] if a.season else []) + ([f"lang={a.lang}"] if a.lang else [])
 url = (root / "Bunia/Game/index.html").as_uri() + ("#" + "&".join(tags) if tags else "")
 w, h = (844, 390) if a.landscape else (390, 844)
+if a.size:
+    w, h = map(int, a.size.lower().split("x"))
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={"width": w, "height": h}, device_scale_factor=2)
@@ -48,6 +54,9 @@ with sync_playwright() as p:
     if a.mode != "menu":
         pg.click(BUTTONS[a.mode])
         pg.wait_for_timeout(300)
+    for sel in filter(None, a.click.split(",")):
+        pg.click(sel)
+        pg.wait_for_timeout(200)
     for step in filter(None, a.walk.split(",")):
         key, _, ms = step.partition(":")
         if key == "act":
