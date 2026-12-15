@@ -1,7 +1,7 @@
 // ---------- Game Center (только в приложении для iPhone; в браузере всё молча пропускается)
 var GC={app:!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.gc),ok:false,name:''};
 var GCID={ach:'bunia.ach.',classic:'bunia.time.classic',owners:'bunia.time.owners',nb:'bunia.time.neighbor',daily:'bunia.daily',score:'bunia.score'};
-function gc(m){if(!GC.app)return;try{window.webkit.messageHandlers.gc.postMessage(m)}catch(e){}}
+function gc(m){if(!GC.app||TEST)return;try{window.webkit.messageHandlers.gc.postMessage(m)}catch(e){}}
 window.onGameCenter=function(ok,name){GC.ok=!!ok;GC.name=name||'';
  if(GC.ok)ACH.forEach(function(a){if(save.ach[a.id])gc({cmd:'achieve',id:GCID.ach+a.id,pct:100})});
  try{meta()}catch(e){}};

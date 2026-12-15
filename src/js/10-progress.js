@@ -1,7 +1,7 @@
 // ---------- прогресс: сохранение, пакости (достижения), рыбки, гардероб
 var SAVE_KEY='bunia_v1',save={fish:0,best:0,wins:0,games:0,ach:{},own:{},wear:''};
-try{var sv=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(sv&&sv.ach){for(var sk in sv)save[sk]=sv[sk]}}catch(e){}
-function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save))}catch(e){}}
+if(!TEST)try{var sv=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(sv&&sv.ach){for(var sk in sv)save[sk]=sv[sk]}}catch(e){}
+function persist(){if(TEST)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(save))}catch(e){}}
 var ACH=[
  {id:'poke',i:'👆',n:'Первый тычок',d:'Ткнуть Лизика',f:5},
  {id:'combo5',i:'⚡',n:'Комбо-кошка',d:'Сделать комбо из 5 пакостей подряд',f:25},

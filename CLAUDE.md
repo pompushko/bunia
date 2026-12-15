@@ -7,7 +7,7 @@
 ## Главное
 
 - Игру правь в `src/js/*.js`, `src/css/*.css`, `src/game.html` (карта — скилл `bunia-dev`). `Bunia/Game/index.html` — результат сборки, руками не правится, но коммитится.
-- После правки: `python3 tools/build.py` → `python3 tools/check.py` → `python3 tools/smoke_test.py` (Playwright).
+- После правки: `python3 tools/build.py` → `python3 tools/check.py` → `python3 tools/smoke_test.py` (Playwright) → `python3 tools/level_test.py`, если трогал генератор → `python3 tools/iphone_test.py` на подключённом iPhone (владелец просит тестировать на телефоне).
 - Не ломай: порядок `RNG` в `buildLevel` (квартира дня), формат сохранения `bunia_v1`, ID пакостей и таблиц Game Center, мосты `haptic`/`gc`.
 - Никакой сети, зависимостей и CDN: игра офлайн, в App Store заявлено «Data Not Collected».
 - В конце работы допиши в `DEVELOPMENT.md` запрос и что сделано.
