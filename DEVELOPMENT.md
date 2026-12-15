@@ -3,7 +3,7 @@
 Этот файл — «память» проекта. Если начинаешь новую сессию с Claude (или другим помощником),
 дай ему прочитать этот файл и `README.md`: тут всё, что обсуждалось, почему так сделано и как устроен код.
 
-Последнее обновление: 14 декабря 2026 (аквариум, балкон, лестницы, к соседу, сезоны).
+Последнее обновление: 15 декабря 2026 (скиллы для Claude Code, tools/check.py и tools/shot.py).
 
 ---
 
@@ -102,6 +102,11 @@
     затем выбрать «Draft Submission» в выпадающем меню.
     **Следующая версия:** поднять Version/Build в Xcode (1.0.1 / 2), Product → Archive → Distribute, в App Store Connect
     «+ Version», заполнить «What's New», привязать сборку, Add for Review → Submit.
+20. «Глянь проект. Нам надо добавить skills для разработки игры, чтобы её улучшить и отрефакторить, если надо.» (15.12.2026, задача ALFA-196)
+    → Скиллы для Claude Code в `.claude/skills/`: `bunia-dev` (цикл и карта кода), `bunia-feature` (рецепты фич),
+    `bunia-test` (проверки и скриншоты), `bunia-refactor` (инварианты и техдолг по приоритету), `bunia-release` (выпуск, Game Center).
+    `CLAUDE.md` в корне. Новые инструменты: `tools/check.py` (сборка не отстала, синтаксис JS, пакости ↔ Game Center)
+    и `tools/shot.py` (скриншот нужного режима, сезона, даты). Код игры не менялся.
 
 ---
 
@@ -135,14 +140,18 @@ bunia/
 │   ├── game.tpl.html          — исходник игры (вместо картинок метки __BUNYA_FACE__ / __LIZIK_FACE__)
 │   ├── assets/*.b64           — мордочки 240×240 в base64 (для портретов в HUD и картин на стене)
 │   └── prototype-tap.tpl.html — первый прототип (тап по фото), для истории
+├── CLAUDE.md                  — короткая памятка для Claude Code
+├── .claude/skills/            — скиллы bunia-dev, bunia-feature, bunia-test, bunia-refactor, bunia-release
 ├── tools/
 │   ├── build.py               — src/game.tpl.html → Bunia/Game/index.html
+│   ├── check.py               — быстрые проверки без браузера (сборка, синтаксис JS, Game Center)
+│   ├── shot.py                — скриншот режима/сезона/даты (Playwright)
 │   ├── make_faces.py          — пересоздать src/assets из art/*.jpg
 │   └── smoke_test.py          — проверка в безголовом Chromium (Playwright)
 └── art/                       — исходные фото котов
 ```
 
-**Цикл правки:** правишь `src/game.tpl.html` → `python3 tools/build.py` → (по желанию) `python3 tools/smoke_test.py`
+**Цикл правки:** правишь `src/game.tpl.html` → `python3 tools/build.py` → `python3 tools/check.py` → `python3 tools/smoke_test.py`
 → в Xcode ▶︎. Можно и просто открыть `Bunia/Game/index.html` в браузере на Маке: стрелки/WASD + пробел.
 
 ---
@@ -331,6 +340,7 @@ bunia/
 
 > Продолжаем разработку моей игры «Буня дома» для iPhone. Проект в `/Users/pupa/Work/Code/bunia`.
 > Сначала прочитай `DEVELOPMENT.md` и `README.md` — там история, решения и устройство кода.
-> Игру правь в `src/game.tpl.html`, собирай `python3 tools/build.py`, проверяй `tools/smoke_test.py`,
+> Игру правь в `src/game.tpl.html`, собирай `python3 tools/build.py`, проверяй `tools/check.py` и `tools/smoke_test.py`
+> (скиллы `.claude/skills/bunia-*` подскажут, как),
 > потом пересобери в Xcode и установи на мой iPhone (Artem). В конце допиши в `DEVELOPMENT.md` новые запросы и решения.
 > Сегодня хочу: …
