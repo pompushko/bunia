@@ -1,0 +1,17 @@
+// ---------- game state
+var B={x:-1,z:2,y:0,dir:1,lunge:0,ph:0,inv:0,swat:0,idle:0,groomSaid:0},L,hp=3,run=false,score=0,nb=0,nbCount=0,combo=0,lastAct=0,cd=0,shake=0,tNow=0;
+function say(a,b){$('say').innerHTML='<b>'+a+':</b> '+b}
+var lastHud='';
+function hud(){var s=score+'|'+Math.round(nb)+'|'+nbCount+'|'+combo+'|'+hp+'|'+Math.floor(R.t)+'|'+strikes+MODE;if(s===lastHud)return;lastHud=s;
+ $('score').textContent=score;$('st').textContent=owners()?'✋'+strikes+'/3':'';$('tm').textContent=fmtT(R.t);$('hp').textContent=new Array(hp+1).join('♥')+new Array(4-hp).join('♡');$('nb').style.width=Math.min(100,nb)+'%';$('goal').textContent='Достали: '+nbCount+'/3';$('combo').textContent=combo>1?'x'+(1+Math.min(combo,10)*.25):''}
+function resetGame(){resetRun();PG.forEach(function(g){g.x=g.hx;g.z=g.hz;g.y=0;g.st='walk'});AQF.forEach(function(f){f.gone=false});aqCool=0;B.x=LV.bstart[0];B.z=LV.bstart[1];R.floor=(ROOMS[room(B.x)]||{}).fl||1;B.y=0;B.idle=0;B.dir=1;hp=3;B.inv=0;
+ L={x:lizOn()?SPOTS[0][0]:-999,z:lizOn()?SPOTS[0][1]:-999,y:.7,dir:-1,state:'rest',path:[],pi:0,pokes:0,hop:0,spot:0,ph:0,chaseT:0,hitCd:0,swat:0,stun:0,restT:0};
+ score=0;nb=0;nbCount=0;combo=0;resetItems();lastHud='';hud();say('Подсказка','найди Лизика и жми «Достать».')}
+var lines=['Что? Отстань, я сплю.','Буня, не трогай меня!','Я старше! Имей уважение!','Всё, я ухожу. Навсегда.'];
+var tagB=mkTag('БУНЯ'),tagL=mkTag('ЛИЗИК'),tagO=mkTag('ХОЗЯЙКА');
+function mkTag(t){var d=document.createElement('div');d.className='tag';d.textContent=t;document.body.appendChild(d);return d}
+var camX=0,camY=0;
+function w2s(wx,wy){return [(wx-camX)*sc,(wy-camY)*sc]}
+function place(el,u_x,u_z,lift){var s=w2s(X(u_x),Y(u_z)-lift);el.style.left=s[0]+'px';el.style.top=s[1]+'px'}
+function fx(txt,ux,uz,lift){var d=document.createElement('div');d.className='fx';d.textContent=txt;document.body.appendChild(d);var s=w2s(X(ux),Y(uz)-lift);d.style.left=(s[0]-30)+'px';d.style.top=s[1]+'px';setTimeout(function(){d.remove()},1000)}
+function banner(t){var b=$('banner');b.textContent=t;b.classList.add('on');setTimeout(function(){b.classList.remove('on')},1900)}

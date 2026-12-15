@@ -107,6 +107,11 @@
     `bunia-test` (проверки и скриншоты), `bunia-refactor` (инварианты и техдолг по приоритету), `bunia-release` (выпуск, Game Center).
     `CLAUDE.md` в корне. Новые инструменты: `tools/check.py` (сборка не отстала, синтаксис JS, пакости ↔ Game Center)
     и `tools/shot.py` (скриншот нужного режима, сезона, даты). Код игры не менялся.
+21. «давай отрефакторим и подумаем как перейти на более какой подходящий опенсорц движок для подобных игр» (15.12.2026)
+    → `src/game.tpl.html` разбит на `src/game.html` (каркас с `@@include`), `src/css/*.css`, `src/js/00…13-*.js`;
+    шрифт вынесен в `src/assets/font_*.b64`. `tools/build.py` склеивает части; собранный `index.html` совпал с прежним
+    байт в байт, поведение не менялось. `tools/check.py` показывает ошибку JS с файлом и строкой в `src/`.
+    Сравнение движков (Phaser, Godot, Defold и др.) — в комментарии к задаче ALFA-196; решение за владельцем.
 
 ---
 
@@ -137,13 +142,15 @@ bunia/
 │   ├── Assets.xcassets/       — иконка (пикселизованная Буня)
 │   └── Game/index.html        — СОБРАННАЯ игра (генерируется из src/, но можно править и напрямую)
 ├── src/
-│   ├── game.tpl.html          — исходник игры (вместо картинок метки __BUNYA_FACE__ / __LIZIK_FACE__)
-│   ├── assets/*.b64           — мордочки 240×240 в base64 (для портретов в HUD и картин на стене)
+│   ├── game.html              — каркас страницы: разметка + строки «@@include css/… | js/…»
+│   ├── css/*.css              — стили
+│   ├── js/NN-*.js             — части игрового скрипта (склеиваются по порядку в один IIFE)
+│   ├── assets/*.b64           — мордочки 240×240 и шрифт в base64 (метки __BUNYA_FACE__, __FONT_CYR__…)
 │   └── prototype-tap.tpl.html — первый прототип (тап по фото), для истории
 ├── CLAUDE.md                  — короткая памятка для Claude Code
 ├── .claude/skills/            — скиллы bunia-dev, bunia-feature, bunia-test, bunia-refactor, bunia-release
 ├── tools/
-│   ├── build.py               — src/game.tpl.html → Bunia/Game/index.html
+│   ├── build.py               — src/ → Bunia/Game/index.html
 │   ├── check.py               — быстрые проверки без браузера (сборка, синтаксис JS, Game Center)
 │   ├── shot.py                — скриншот режима/сезона/даты (Playwright)
 │   ├── make_faces.py          — пересоздать src/assets из art/*.jpg
@@ -151,14 +158,16 @@ bunia/
 └── art/                       — исходные фото котов
 ```
 
-**Цикл правки:** правишь `src/game.tpl.html` → `python3 tools/build.py` → `python3 tools/check.py` → `python3 tools/smoke_test.py`
+**Цикл правки:** правишь `src/js/*.js` (или `src/css`, `src/game.html`) → `python3 tools/build.py` → `python3 tools/check.py` → `python3 tools/smoke_test.py`
 → в Xcode ▶︎. Можно и просто открыть `Bunia/Game/index.html` в браузере на Маке: стрелки/WASD + пробел.
 
 ---
 
-## 5. Как устроен код игры (`src/game.tpl.html`)
+## 5. Как устроен код игры (`src/`)
 
-Один файл: CSS → HUD-разметка → один большой `<script>` (IIFE). Ключевые части по порядку:
+Каркас `src/game.html` (CSS → HUD-разметка → один `<script>` с IIFE), скрипт разбит на `src/js/NN-*.js` по разделам ниже
+(00-core, 01-portraits, 02-sprites, 03-world, 04-level, 05-collision, 06-items, 07-sound, 08-state, 09-input,
+10-progress, 11-gamecenter, 12-owners, 13-loop). Все части в одной области видимости. Ключевые части по порядку:
 
 **Экран и мир**
 - Canvas низкого разрешения (`VW`×`VH`, ширина 144 «пикселя» в портрете), растянут на экран с `image-rendering: pixelated`.
@@ -340,7 +349,7 @@ bunia/
 
 > Продолжаем разработку моей игры «Буня дома» для iPhone. Проект в `/Users/pupa/Work/Code/bunia`.
 > Сначала прочитай `DEVELOPMENT.md` и `README.md` — там история, решения и устройство кода.
-> Игру правь в `src/game.tpl.html`, собирай `python3 tools/build.py`, проверяй `tools/check.py` и `tools/smoke_test.py`
+> Игру правь в `src/js/*.js`, собирай `python3 tools/build.py`, проверяй `tools/check.py` и `tools/smoke_test.py`
 > (скиллы `.claude/skills/bunia-*` подскажут, как),
 > потом пересобери в Xcode и установи на мой iPhone (Artem). В конце допиши в `DEVELOPMENT.md` новые запросы и решения.
 > Сегодня хочу: …
