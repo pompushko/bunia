@@ -54,18 +54,25 @@ function frame(now){
  var cx=Math.round(camX),cy=Math.round(camY);
  if(shake>0){shake-=dt;cx+=Math.round((Math.random()-.5)*6);cy+=Math.round((Math.random()-.5)*6)}
  // draw
- ctx.fillStyle='#2a2630';ctx.fillRect(0,0,VW,VH);
- ctx.drawImage(floorC,-cx,-cy);
- if(owners())drawRoomGlow(cx,cy);
+ drawWorld(cx,cy,moving);
+ if(owners()){tagO.style.display='';place(tagO,O.x,O.z,Math.round(O.y*11)+40);tagO.textContent=T(OS('tag.owner','tag.nb'))+' '+({walk:'🚶',warn:'❗',look:'👀',scold:'😠'}[O.state]||OICON[O.act]||'')}else tagO.style.display='none';
+ place(tagB,B.x,B.z,el2(B)+34);if(lizOn()){tagL.style.display='';place(tagL,L.x,L.z,el2(L)+34)}else tagL.style.display='none';
+ tagL.textContent=T('tag.lizik')+' '+(L.state==='chase'?(L.stun>0?'😵':'😡 '+Math.ceil(L.chaseT)):L.state==='flee'?'😾':(L.pokes?'💢':'💤'));
+}
+// ---------- отрисовка мира. Холст cv (#nophaser) рисует всё здесь; в Phaser drawWorld заменена (15-phaser.js),
+// а worldList/drawEntry/furnExtra/drawSparks рисуют через ctx — там это «художник» Phaser в мировых координатах (cx=cy=0)
+function worldList(withFurn){
  var dr=[];
- furn.forEach(function(f){dr.push({k:f.key,f:f})});
+ if(withFurn)furn.forEach(function(f){dr.push({k:f.key,f:f})});
  items.forEach(function(it){dr.push({k:it.z+.02,it:it})});
  if(owners())dr.push({k:O.z+.002,own:1});
  if(!B.hide)dr.push({k:B.z+.001,cat:B});evDraw(dr);if(lizOn())dr.push({k:L.z+.001,cat:L,liz:1});
  PG.forEach(function(g){if(g.st!=='away')dr.push({k:g.z+.003,pg:g})});
  dr.sort(function(a,b){return a.k-b.k});
- dr.forEach(function(o){
-  if(o.f){ctx.drawImage(o.f.cv,o.f.sx-cx,o.f.sy-cy);if(LV.aq&&o.f===LV.aq.f)drawAquaFish(cx,cy);if(o.f===backWall&&SEAS){var gy=backWall.sy-cy+9,bl=Math.floor(tNow*3),LC=SEASLC[SEAS];for(var gx=4,k=0;gx<WW;gx+=7,k++){var yy=gy+Math.round(Math.sin(k*.9)*2);ctx.fillStyle='#2a3a2a';ctx.fillRect(gx-cx,yy,7,1);ctx.fillStyle=LC[(k+bl)%4];ctx.fillRect(gx-cx+3,yy+1,2,2)}}}
+ return dr}
+function furnExtra(f,cx,cy){if(LV.aq&&f===LV.aq.f)drawAquaFish(cx,cy);if(f===backWall&&SEAS){var gy=backWall.sy-cy+9,bl=Math.floor(tNow*3),LC=SEASLC[SEAS];for(var gx=4,k=0;gx<WW;gx+=7,k++){var yy=gy+Math.round(Math.sin(k*.9)*2);ctx.fillStyle='#2a3a2a';ctx.fillRect(gx-cx,yy,7,1);ctx.fillStyle=LC[(k+bl)%4];ctx.fillRect(gx-cx+3,yy+1,2,2)}}}
+function drawEntry(o,cx,cy,moving){
+  if(o.f){ctx.drawImage(o.f.cv,o.f.sx-cx,o.f.sy-cy);furnExtra(o.f,cx,cy)}
   else if(o.own){drawOwner(cx,cy)}
   else if(o.pg){drawPigeon(o.pg,cx,cy)}
   else if(o.ev){o.ev(cx,cy)}
@@ -82,13 +89,16 @@ function frame(now){
    var sleeping=o.liz?(c.state==='rest'&&!(L.pokes===0&&L.restT%17>12&&L.restT%17<15.5)):(!moving&&c.idle>=14);
    if(sleeping)zzz(sx+c.dir*8,sy-20,o.liz?.5:0);
   }
- });
- sparks.forEach(function(s){if(s.t<0)return;var sx=Math.round(X(s.x))-cx,sy=Math.round(Y(s.z)-s.y*11)-cy-14,r=2+Math.round(s.t*30);ctx.fillStyle='#fff';[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){ctx.fillRect(sx+d[0]*r-1,sy+d[1]*r-1,3,3)});ctx.fillStyle='#ffd166';[[1,1],[-1,1],[1,-1],[-1,-1]].forEach(function(d){ctx.fillRect(sx+d[0]*(r-1)-1,sy+d[1]*(r-1)-1,2,2)});ctx.fillStyle='#e8572f';ctx.fillRect(sx-2,sy-2,4,4)});
- evNight(cx,cy);
- if(owners()){tagO.style.display='';place(tagO,O.x,O.z,Math.round(O.y*11)+40);tagO.textContent=T(OS('tag.owner','tag.nb'))+' '+({walk:'🚶',warn:'❗',look:'👀',scold:'😠'}[O.state]||OICON[O.act]||'')}else tagO.style.display='none';
- place(tagB,B.x,B.z,el2(B)+34);if(lizOn()){tagL.style.display='';place(tagL,L.x,L.z,el2(L)+34)}else tagL.style.display='none';
- tagL.textContent=T('tag.lizik')+' '+(L.state==='chase'?(L.stun>0?'😵':'😡 '+Math.ceil(L.chaseT)):L.state==='flee'?'😾':(L.pokes?'💢':'💤'));
+
 }
+function drawSparks(cx,cy){
+ sparks.forEach(function(s){if(s.t<0)return;var sx=Math.round(X(s.x))-cx,sy=Math.round(Y(s.z)-s.y*11)-cy-14,r=2+Math.round(s.t*30);ctx.fillStyle='#fff';[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){ctx.fillRect(sx+d[0]*r-1,sy+d[1]*r-1,3,3)});ctx.fillStyle='#ffd166';[[1,1],[-1,1],[1,-1],[-1,-1]].forEach(function(d){ctx.fillRect(sx+d[0]*(r-1)-1,sy+d[1]*(r-1)-1,2,2)});ctx.fillStyle='#e8572f';ctx.fillRect(sx-2,sy-2,4,4)});}
+function drawWorld(cx,cy,moving){
+ ctx.fillStyle='#2a2630';ctx.fillRect(0,0,VW,VH);
+ ctx.drawImage(floorC,-cx,-cy);
+ if(owners())drawRoomGlow(cx,cy);
+ worldList(true).forEach(function(o){drawEntry(o,cx,cy,moving)});
+ drawSparks(cx,cy);evNight(cx,cy)}
 function idleSpr(set,idle,seed){
  var tt=tNow+seed*1.7,o={breath:Math.floor(tt/.75)%2,ear:(tt%5.3)<.18?1:0};
  if(idle<4){o.tail=[0,1,0,2][Math.floor(tt/.45)%4];o.blink=(tt%3.4)<.14?1:0;return set.get('stand',o)}
