@@ -86,7 +86,7 @@
     Game Center: таблицы рекордов + 36 достижений (1000 очков) с пиксельными медалями. В приложении — мост GameKit
     (`Bunia/GameCenter.swift`), кнопка «🎮 Game Center» в меню и «🏆 Таблица» после игры. Подробности — `gamecenter/README.md`.
 19. «давай выпуск через апп стор, сделай всё что нужно для релиза и паблиша» → ответы: контакт для ревью
-    Artsiom Rashchenia / +48511236061 / artem@alfatuning.app; страницы поддержки и приватности — артефакт Claude
+    (имя, телефон, email — в App Store Connect → App Review Information, в репозиторий не кладём); страницы поддержки и приватности — артефакт Claude
     (https://claude.ai/artifact/V1VQJBr4x4t23taRAtbrqS, якоря `#support` и `#privacy`, исходник `appstore/site/index.html`);
     пока только русский, страны где говорят по-русски, игра бесплатная; выпуск автоматически после одобрения; возраст 9+.
     → Сделано в App Store Connect:
