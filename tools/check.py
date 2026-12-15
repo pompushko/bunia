@@ -13,27 +13,15 @@ import subprocess
 import sys
 import tempfile
 
-root = pathlib.Path(__file__).resolve().parent.parent
-TPL = root / "src/game.tpl.html"
-OUT = root / "Bunia/Game/index.html"
-FACES = [("__BUNYA_FACE__", "bunya_face.b64"), ("__LIZIK_FACE__", "lizik_face.b64")]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from build import OUT, build, root, where  # noqa: E402
+
 errors, warnings = [], []
+tpl, smap = build()  # то, что должно лежать в Bunia/Game/index.html
 
-
-def build_text():
-    t = TPL.read_text(encoding="utf-8")
-    for key, name in FACES:
-        if key not in t:
-            errors.append(f"в {TPL.name} нет метки {key}")
-        t = t.replace(key, (root / "src/assets" / name).read_text().strip())
-    return t
-
-
-tpl = TPL.read_text(encoding="utf-8")
-
-# 1. Bunia/Game/index.html собран из текущего src/game.tpl.html
-if build_text() != OUT.read_text(encoding="utf-8"):
-    errors.append("Bunia/Game/index.html отстал от src/game.tpl.html — запусти python3 tools/build.py")
+# 1. Bunia/Game/index.html собран из текущих исходников src/
+if tpl != OUT.read_text(encoding="utf-8"):
+    errors.append("Bunia/Game/index.html отстал от исходников в src/ — запусти python3 tools/build.py")
 
 # 2. Синтаксис JS (нужен node; без него проверка пропускается)
 scripts = re.findall(r"<script>(.*?)</script>", tpl, re.S)
@@ -50,10 +38,10 @@ else:
             lines = r.stderr.strip().splitlines()
             what = next((s for s in lines if "Error" in s), lines[-1] if lines else "?")
             at = re.search(r":(\d+)$", lines[0]) if lines else None
-            where = ""
-            if at:  # номер строки внутри <script> → номер строки в src/game.tpl.html
-                where = f" (src/game.tpl.html:{tpl[:tpl.find(js)].count(chr(10)) + int(at.group(1))})"
-            errors.append(f"синтаксическая ошибка в <script> №{i + 1}{where}: {what}")
+            loc = ""
+            if at:  # номер строки внутри <script> → файл и строка в src/
+                loc = f" ({where(smap, tpl[:tpl.find(js)].count(chr(10)) + int(at.group(1)))})"
+            errors.append(f"синтаксическая ошибка в <script> №{i + 1}{loc}: {what}")
 
 # 3. Пакости (ACH) ↔ достижения Game Center
 m = re.search(r"ACH=\[(.*?)\];", tpl, re.S)
