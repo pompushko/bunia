@@ -39,7 +39,7 @@ function frame(now){
   if(LV.duplex){var bf=ROOMS[room(B.x)].fl;if(bf&&bf!==R.floor){R.floor=bf;banner(bf===2?'2 ЭТАЖ':'1 ЭТАЖ');if(bf===2)unlock('upstairs')}}
   var na=nearAngry(),nl=!na&&nearLizik(),ni=!na&&!nl&&nearItem();
   var naq=!na&&nearAqua()&&!nearLizik();
-  $('actL').textContent=naq?'Ловить рыбку':na?'Дать сдачи':(L.state==='chase'?'Беги!':nl?'Достать Лизика':(ni?'Скинуть '+NAMES[ni.kind]:'Мяу'));$('actE').textContent=naq?'🎣':na?'🥊':(L.state==='chase'?'💨':nl?'😾':(ni?'🫳':'😼'));
+  $('actL').textContent=naq?'Ловить рыбку':na?'Дать сдачи':(L.state==='chase'?'Беги!':nl?'Достать Лизика':(ni?'Скинуть '+(NAMES_ACC[ni.kind]||NAMES[ni.kind]):'Мяу'));$('actE').textContent=naq?'🎣':na?'🥊':(L.state==='chase'?'💨':nl?'😾':(ni?'🫳':'😼'));
   if(owners()&&(O.state==='warn'||O.state==='look')&&oRoomSame()&&L.state!=='chase'){$('actL').textContent=angel()?'Ты ангел 😇':'Прикинуться ангелом';$('actE').textContent='😇'}
   hud();
  }
