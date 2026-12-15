@@ -112,6 +112,12 @@
     шрифт вынесен в `src/assets/font_*.b64`. `tools/build.py` склеивает части; собранный `index.html` совпал с прежним
     байт в байт, поведение не менялось. `tools/check.py` показывает ошибку JS с файлом и строкой в `src/`.
     Сравнение движков (Phaser, Godot, Defold и др.) — в комментарии к задаче ALFA-196; решение за владельцем.
+22. «ну давай как ты предлогаешь. не забудь тестировать на подключенном iphone» (15.12.2026)
+    → Тестовый режим по хэшу `src/js/14-test.js` (`#test&seed=N&mode=…&season=…&auto&fps`): не трогает сохранение и
+    Game Center, автопилот, счётчик FPS, `window.__bunia`. В Debug-сборке `GameView.swift` берёт хэш из аргумента запуска
+    `-BuniaHash` и печатает мост `log`. `tools/level_test.py` — эталон 185 квартир. `tools/iphone_test.py` — прогон на iPhone.
+    На iPhone 15 Pro Max (iOS 27.2.1): 60 FPS, кадр p95 17 мс, автопилот выигрывает партию; сохранение игрока не тронуто.
+    Дальше — пробный перенос на Phaser 4 в отдельной ветке.
 
 ---
 
@@ -153,6 +159,8 @@ bunia/
 │   ├── build.py               — src/ → Bunia/Game/index.html
 │   ├── check.py               — быстрые проверки без браузера (сборка, синтаксис JS, Game Center)
 │   ├── shot.py                — скриншот режима/сезона/даты (Playwright)
+│   ├── level_test.py          — эталонный тест генератора квартир (level_golden.json)
+│   ├── iphone_test.py         — прогон на подключённом iPhone: сборка, установка, автопилот, FPS, скриншоты
 │   ├── make_faces.py          — пересоздать src/assets из art/*.jpg
 │   └── smoke_test.py          — проверка в безголовом Chromium (Playwright)
 └── art/                       — исходные фото котов
