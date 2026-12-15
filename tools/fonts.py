@@ -59,7 +59,7 @@ def dicts():
     """Словари I18N через node (как в tools/check.py)."""
     files = sorted((root / "src/js/i18n").glob("*.js"), key=lambda p: (p.stem != "ru", p.stem))  # ru.js объявляет I18N
     js = "".join(p.read_text(encoding="utf-8") for p in files) + ";console.log(JSON.stringify(I18N))"
-    return json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+    return json.loads(subprocess.run(["node", "-"], input=js, capture_output=True, text=True, check=True).stdout)
 
 
 def chars(d):
@@ -78,7 +78,7 @@ def woff2(src, codepoints):
     opt = subset.Options()
     opt.flavor, opt.layout_features, opt.hinting, opt.notdef_outline = "woff2", [], False, True
     opt.name_IDs = [0, 1, 2, 3, 4, 5, 6, 13, 14]  # копирайт и лицензия остаются в файле шрифта
-    f = TTFont(src)
+    f = TTFont(src, recalcTimestamp=False)  # без текущего времени: тот же словарь → те же байты
     s = subset.Subsetter(opt)
     s.populate(unicodes=codepoints)
     s.subset(f)

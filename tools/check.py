@@ -88,7 +88,7 @@ if not node:
     warnings.append("node не найден — словари перевода не проверены")
 else:
     js = "".join(p.read_text(encoding="utf-8") for p in lang_files) + ";console.log(JSON.stringify(I18N))"
-    r = subprocess.run([node, "-e", js], capture_output=True, text=True)
+    r = subprocess.run([node, "-"], input=js, capture_output=True, text=True)  # stdin: в Linux аргумент ≤ 128 KB
     if r.returncode:
         errors.append("словари src/js/i18n/*.js не загрузились: " + (r.stderr.strip().splitlines() or ["?"])[-1])
     else:
