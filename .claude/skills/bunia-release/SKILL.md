@@ -1,0 +1,53 @@
+---
+name: bunia-release
+description: Выпуск новой версии «Буня дома» в App Store и работа с Game Center: поднять версию и билд, архив и загрузка из Xcode, новая версия в App Store Connect, «What's New», добавление достижений и таблиц на ревью, известные грабли. Используй, когда владелец просит выпустить обновление, завести достижение или таблицу, поменять метаданные. Triggers: release, App Store, TestFlight, version bump, Game Center, выпуск, релиз, обновление.
+---
+
+# Буня дома: выпуск
+
+Факты о приложении: «Буня дома», bundle `com.pupa.bunia`, App Store Connect app id 6847627350, SKU `bunia-doma-2026`, iOS 17+, только iPhone, портрет, основной язык русский, бесплатно, 17 стран (список — `DEVELOPMENT.md`, п. 19), возраст 9+, App Privacy «Data Not Collected». История первого выпуска — `DEVELOPMENT.md`, пп. 18–19.
+
+Публикация, отправка на ревью и любые изменения в App Store Connect — внешние необратимые действия. Делай их только по прямой просьбе владельца и покажи, что именно будет отправлено.
+
+## Перед выпуском
+
+1. Все проверки из `bunia-test`: `tools/build.py`, `tools/check.py` (`OK`), `tools/smoke_test.py` (`Ошибки JS: нет`), сборка `xcodebuild` для симулятора.
+2. `Bunia/Game/index.html` закоммичен и собран из текущего `src/game.tpl.html` (это и проверяет `check.py`).
+3. Нет сети, аналитики, рекламы — иначе надо менять App Privacy.
+4. Новые пакости заведены как достижения в App Store Connect (см. ниже), иначе Game Center их проигнорирует.
+
+## Версия и билд
+
+В `Bunia.xcodeproj/project.pbxproj` у Debug и Release (по 2 места):
+- `MARKETING_VERSION` — видимая версия (`1.0` → `1.0.1` для исправлений, `1.1` для фич);
+- `CURRENT_PROJECT_VERSION` — номер билда, растёт с каждой загрузкой (`1` → `2`).
+
+Проще поменять в Xcode: цель Bunia → General → Version / Build. Команда подписи — `UCXDV793A9` (Automatic signing), `ITSAppUsesNonExemptEncryption = NO` уже стоит.
+
+## Сборка и загрузка
+
+Делает владелец в Xcode (или агент через управление экраном, если владелец просит):
+1. Устройство сверху — «Any iOS Device (arm64)».
+2. Product → Archive.
+3. Organizer → Distribute App → App Store Connect → Upload.
+4. Через 5–30 минут билд появится в App Store Connect → TestFlight (обработка).
+
+## Новая версия в App Store Connect
+
+1. Приложение → «+ Version» → номер = `MARKETING_VERSION`.
+2. «What's New» по-русски: 2–4 коротких пункта, что игрок заметит.
+3. Build → выбрать загруженный билд.
+4. Скриншоты меняй, только если сильно поменялся вид (размер 1206×2622, исходники в `appstore/screenshots/`).
+5. Add for Review → Submit. Выпуск после одобрения автоматический (так настроено).
+
+## Game Center
+
+- Список и тексты — `gamecenter/achievements.json`, таблицы — `gamecenter/README.md`. Меняешь в App Store Connect — обнови эти файлы.
+- Достижение: ID `bunia.ach.<id пакости>`, медаль 1024×1024 (`gamecenter/achievements/<id>.png`). Сумма очков всех достижений не больше 1000, сейчас занято ровно 1000. Живое достижение нельзя удалить.
+- Новые достижения и таблицы отправляются на ревью вместе с версией приложения.
+- Грабли: кнопку «Add for Review» у элементов Game Center нельзя нажать JS-кликом (React Aria) — нужен настоящий клик, затем «Draft Submission» в выпадающем меню.
+- Development-сборки из Xcode видят Game Center в sandbox-среде; проверять достижения можно до выпуска.
+
+## После выпуска
+
+Дописать в `DEVELOPMENT.md`: пункт в «Хронологию» (версия, билд, дата отправки, что вошло, статус ревью).
