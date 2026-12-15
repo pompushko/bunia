@@ -23,9 +23,10 @@ description: Основной цикл разработки игры «Буня 
 1. Правка в `src/js/*.js`, `src/css/*.css` или `src/game.html`.
 2. `python3 tools/build.py` — собирает `Bunia/Game/index.html`.
 3. `python3 tools/check.py` — сборка не отстала, JS парсится, пакости ↔ Game Center сходятся. Должно быть `OK`.
-4. `python3 tools/smoke_test.py` — безголовый Chromium, ходьба, действия, режим хозяев, `Ошибки JS: нет`. Подробно — скилл `bunia-test`.
-5. Для визуальных правок — посмотреть глазами (скриншот, см. `bunia-test`).
-6. Дописать в `DEVELOPMENT.md`: новый пункт в «Хронологию», изменения в разделы 5 (код) и «Баланс», если затронуты.
+4. `python3 tools/smoke_test.py` — безголовый Chromium, ходьба, действия, режим хозяев, `Ошибки JS: нет`. Трогал генератор квартир — `python3 tools/level_test.py`. Подробно — скилл `bunia-test`.
+5. Проверка на подключённом iPhone: `python3 tools/iphone_test.py` (сборка, установка, автопилот, FPS, скриншоты). Владелец просит тестировать на телефоне — не пропускай этот шаг, если iPhone подключён.
+6. Для визуальных правок — посмотреть глазами (скриншот, см. `bunia-test`).
+7. Дописать в `DEVELOPMENT.md`: новый пункт в «Хронологию», изменения в разделы 5 (код) и «Баланс», если затронуты.
 
 Если `playwright` не установлен: `python3 -m venv ../.venv && ../.venv/bin/pip install playwright && ../.venv/bin/python -m playwright install chromium`, дальше `../.venv/bin/python tools/smoke_test.py`. Venv держи вне репозитория.
 
@@ -48,6 +49,7 @@ src/js/10-progress.js    — save, persist, ACH, COSTUMES
 src/js/11-gamecenter.js  — gc, GCID, unlock, meta, panel, экраны меню, endGame
 src/js/12-owners.js      — режимы «Хозяева дома»/«К соседу» (O, ownerUpdate, mkHuman, caught), погоня (startChase), win/lose, start, квартира дня, кнопки меню
 src/js/13-loop.js        — frame: движение, физика, камера, отрисовка; idleSpr, zzz; запуск
+src/js/14-test.js        — тестовый режим по хэшу (#test, #seed, #auto, #fps), window.__bunia; игрокам не виден
 src/assets/*.b64         — мордочки и шрифт, подставляются вместо __ИМЯ_ФАЙЛА__
 ```
 

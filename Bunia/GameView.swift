@@ -17,6 +17,10 @@ struct GameView: UIViewRepresentable {
         config.userContentController.add(context.coordinator, name: "haptic")
         // JS: window.webkit.messageHandlers.gc.postMessage({cmd: ...}) — см. GameCenter.swift
         config.userContentController.add(context.coordinator, name: "gc")
+        #if DEBUG
+        // Только Debug: строки из тестового режима игры (#test) → консоль Xcode / devicectl --console.
+        config.userContentController.add(context.coordinator, name: "log")
+        #endif
 
         let web = WKWebView(frame: .zero, configuration: config)
         web.isOpaque = false
@@ -31,7 +35,7 @@ struct GameView: UIViewRepresentable {
 
         if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Game")
             ?? Bundle.main.url(forResource: "index", withExtension: "html") {
-            web.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+            web.loadFileURL(Self.withTestHash(url), allowingReadAccessTo: url.deletingLastPathComponent())
         }
         GameCenter.shared.web = web
         GameCenter.shared.authenticate()
@@ -40,8 +44,27 @@ struct GameView: UIViewRepresentable {
 
     func updateUIView(_ uiView: WKWebView, context: Context) {}
 
+    /// Только Debug: аргумент запуска `-BuniaHash "test&seed=4242&mode=owners&auto&fps"` добавляется к адресу игры
+    /// как хэш (тестовый режим, см. src/js/14-test.js). В Release всегда грузится обычная игра.
+    static func withTestHash(_ url: URL) -> URL {
+        #if DEBUG
+        if let hash = UserDefaults.standard.string(forKey: "BuniaHash"), !hash.isEmpty,
+           var parts = URLComponents(url: url, resolvingAgainstBaseURL: false) {
+            parts.fragment = hash
+            return parts.url ?? url
+        }
+        #endif
+        return url
+    }
+
     final class Coordinator: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
         func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+            #if DEBUG
+            if message.name == "log" {
+                print("[bunia] \(message.body)")
+                return
+            }
+            #endif
             if message.name == "gc" {
                 GameCenter.shared.handle(message.body)
                 return
