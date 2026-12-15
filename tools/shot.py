@@ -7,6 +7,7 @@
   python3 tools/shot.py --mode owners --wait 6000        # режим «Хозяева дома» через 6 с
   python3 tools/shot.py --mode classic --season hw --walk right:1500,up:400 --out /tmp/hw.png
   python3 tools/shot.py --mode nb --landscape
+  python3 tools/shot.py --lang en --mode owners          # язык (ru, en, …): #lang=en в адресе
 
 --date подменяет только Date (сезон, квартира дня), таймеры и анимация идут как обычно.
 Печатает ошибки JS; код выхода 1, если они были. Нужен playwright (см. tools/smoke_test.py).
@@ -28,10 +29,12 @@ ap.add_argument("--date", help="подменить дату, ГГГГ-ММ-ДД 
 ap.add_argument("--walk", default="", help="шаги через запятую: right:1500,up:400,act:0")
 ap.add_argument("--wait", type=int, default=800, help="пауза перед снимком, мс")
 ap.add_argument("--landscape", action="store_true")
+ap.add_argument("--lang", help="язык игры (ключ словаря src/js/i18n/: ru, en, …)")
 ap.add_argument("--out", default=str(root / "tools/shot.png"))
 a = ap.parse_args()
 
-url = (root / "Bunia/Game/index.html").as_uri() + (f"#{a.season}" if a.season else "")
+tags = ([f"season={a.season}"] if a.season else []) + ([f"lang={a.lang}"] if a.lang else [])
+url = (root / "Bunia/Game/index.html").as_uri() + ("#" + "&".join(tags) if tags else "")
 w, h = (844, 390) if a.landscape else (390, 844)
 with sync_playwright() as p:
     b = p.chromium.launch()

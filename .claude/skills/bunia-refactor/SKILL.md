@@ -12,12 +12,12 @@ description: Безопасный рефакторинг «Буня дома» �
 | Что | Почему | Как не сломать |
 |---|---|---|
 | `buildLevel(seed)` даёт ту же квартиру для того же seed | Квартира дня (seed ГГГГММДД) и таблица `bunia.daily`, кнопка «Та же ещё раз», пакость «Новосёл» по `save.flats` | Не меняй порядок и число вызовов `RNG`/`rr`/`ri`/`pick`/`shuffle`. Сравни скриншоты `tools/shot.py --mode daily --date ...` для 2–3 дат до и после |
-| Сохранение `localStorage['bunia_v1']` | Прогресс игроков: рыбки, пакости, наряды, рекорды, серия | Поля `fish, best, bestO, bestN, wins, games, ach, own, wear, daily, lastDaily, streak, flats` не переименовывать и не менять тип. Новое — только с дефолтом |
+| Сохранение `localStorage['bunia_v1']` | Прогресс игроков: рыбки, пакости, наряды, рекорды, серия, язык | Поля `fish, best, bestO, bestN, wins, games, ach, own, wear, daily, lastDaily, streak, flats, tut, lang` не переименовывать и не менять тип. Новое — только с дефолтом |
 | ID пакостей (`ACH[].id`), нарядов (`COSTUMES[].id`) | Ключи в сохранениях и `bunia.ach.<id>` в Game Center | Не переименовывать |
 | ID таблиц `GCID` | Заведены в App Store Connect | Не менять. Время — в сотых секунды (`gcTime`), очки — целое |
 | Мосты: `window.webkit.messageHandlers.haptic` / `.gc`, формат `{cmd:'submit'|'achieve'|'show'|'status', ...}`, `window.onGameCenter(ok, name)` | Контракт с `Bunia/GameView.swift` и `Bunia/GameCenter.swift` | Меняешь одну сторону — меняй и другую в том же коммите |
 | Один офлайн-файл `Bunia/Game/index.html` без сети | WKWebView грузит локальный файл, App Privacy «Data Not Collected» | Никаких CDN, fetch, внешних шрифтов. Всё встраивается сборкой |
-| Строки игры на русском, шрифт с кириллицей | Игра только на русском | Не трогать `@font-face` и `unicode-range` без проверки на скриншоте |
+| Тексты в словарях `src/js/i18n/*.js`, ключи `T('…')` | Перевод (ru — эталон, en); ключи-шаблоны `ach.<id>`, `drop.<вид>`, `room.<тип>` собираются в коде | Ключ не переименовывать в одном месте: `check.py` проверит словари и код. Не трогать `@font-face` и `unicode-range` без проверки на скриншоте |
 
 ## Как рефакторить
 

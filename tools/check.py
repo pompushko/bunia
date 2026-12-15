@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Быстрые проверки без браузера: сборка не отстала от исходника, JS без синтаксических ошибок,
-пакости в игре совпадают с достижениями Game Center.
+пакости в игре совпадают с достижениями Game Center, словари перевода полные и без сирот.
 
 Запуск из корня проекта:  python3 tools/check.py
 Код выхода 0 — всё в порядке, 1 — есть ошибки (список печатается).
@@ -76,10 +76,121 @@ for lb in sorted(set(re.findall(r"'(bunia\.(?:time\.\w+|daily|score))'", tpl))):
     if lb not in gc_readme:
         errors.append(f"таблица '{lb}' используется в игре, но не описана в gamecenter/README.md")
 
+# 5. Перевод: словари src/js/i18n/*.js (ru — эталон) — одинаковые ключи и подстановки, нет ключей-сирот,
+#    в коде нет русских строк мимо словаря, шрифт покрывает все буквы, Game Center переведён.
+shell = (root / "src/game.html").read_text(encoding="utf-8")
+lang_files = sorted((root / "src/js/i18n").glob("*.js"), key=lambda p: (p.stem != "ru", p.stem))
+for p in lang_files:
+    if f"@@include js/i18n/{p.name}" not in shell:
+        errors.append(f"словарь src/js/i18n/{p.name} не подключён в src/game.html (@@include js/i18n/{p.name})")
+dicts = {}
+if not node:
+    warnings.append("node не найден — словари перевода не проверены")
+else:
+    js = "".join(p.read_text(encoding="utf-8") for p in lang_files) + ";console.log(JSON.stringify(I18N))"
+    r = subprocess.run([node, "-e", js], capture_output=True, text=True)
+    if r.returncode:
+        errors.append("словари src/js/i18n/*.js не загрузились: " + (r.stderr.strip().splitlines() or ["?"])[-1])
+    else:
+        dicts = json.loads(r.stdout)
+
+
+def texts(v):
+    """Все строки значения: строка, массив реплик или формы числа {one, other, …}."""
+    return v if isinstance(v, list) else list(v.values()) if isinstance(v, dict) else [v]
+
+
+def placeholders(v):
+    return set(re.findall(r"\{(\w+)\}", "".join(texts(v))))
+
+
+ru = dicts.get("ru", {})
+if dicts and not ru:
+    errors.append("нет эталонного словаря I18N.ru (src/js/i18n/ru.js)")
+for lang, d in dicts.items():
+    if lang == "ru":
+        continue
+    for k in sorted(set(ru) - set(d)):
+        errors.append(f"[{lang}] нет перевода ключа '{k}'")
+    for k in sorted(set(d) - set(ru)):
+        errors.append(f"[{lang}] лишний ключ '{k}' (нет в ru.js)")
+    for k in sorted(set(ru) & set(d)):
+        if isinstance(ru[k], list) != isinstance(d[k], list):
+            errors.append(f"[{lang}] '{k}': в ru {'массив реплик' if isinstance(ru[k], list) else 'не массив'}, а здесь нет")
+        elif placeholders(ru[k]) != placeholders(d[k]):
+            errors.append(f"[{lang}] '{k}': подстановки {sorted(placeholders(d[k]))} вместо {sorted(placeholders(ru[k]))}")
+        if isinstance(d[k], dict) and "other" not in d[k]:
+            errors.append(f"[{lang}] '{k}': в формах числа нет 'other'")
+        if not all(texts(d[k])):
+            errors.append(f"[{lang}] '{k}': пустой перевод")
+
+# какие ключи использует код: T('ключ'), data-t="ключ", любые 'ключ' в строках, префиксы вида 'ach.'+id
+js_files = [p for p in sorted((root / "src/js").glob("*.js"))]
+code = "".join(p.read_text(encoding="utf-8") for p in js_files) + shell
+literals = set(re.findall(r"""['"]([A-Za-z_][\w.]*)['"]""", code))
+prefixes = set(re.findall(r"'([a-z]\w*\.)'\s*\+", code))
+for k in sorted(set(re.findall(r"\bT\('([A-Za-z][\w.]*)'[,)]", code, re.A)) | set(re.findall(r'data-t="([\w.]+)"', code, re.A))):
+    if ru and k not in ru:
+        errors.append(f"ключ '{k}' используется в коде, но его нет в src/js/i18n/ru.js")
+for k in sorted(ru):
+    if k != "_name" and k not in literals and not any(k.startswith(p) for p in prefixes):
+        errors.append(f"ключ-сирота '{k}' в словарях: в коде не используется")
+# русский текст в строках кода мимо словаря (комментарии не в счёт)
+for p in js_files:
+    for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+        if line.lstrip().startswith("//"):
+            continue
+        for s in re.findall(r"'((?:[^'\\\n]|\\.)*)'", line):
+            if re.search("[А-Яа-яЁё]", s):
+                errors.append(f"src/js/{p.name}:{n}: русская строка мимо словаря: '{s[:40]}'")
+                break
+
+# шрифт Press Start 2P (src/assets/font_*.b64) содержит все буквы словарей; эмодзи рисует системный шрифт
+try:
+    import base64
+    import io
+    from fontTools.ttLib import TTFont
+    cmap = set()
+    for f in sorted((root / "src/assets").glob("font_*.b64")):
+        cmap |= set(TTFont(io.BytesIO(base64.b64decode(f.read_text().strip()))).getBestCmap())
+
+    def emoji(c):
+        o = ord(c)
+        return o >= 0x1F000 or 0x2300 <= o <= 0x23FF or 0x2600 <= o <= 0x27BF or o in (0x200D, 0x2B50, 0xFE0F)
+
+    for lang, d in dicts.items():
+        miss = sorted({c for v in d.values() for s in texts(v) for c in s} - {"\n"})
+        miss = [c for c in miss if ord(c) not in cmap and not emoji(c)]
+        if miss:
+            errors.append(f"[{lang}] в шрифте Press Start 2P нет: " + " ".join(f"{c} (U+{ord(c):04X})" for c in miss))
+except ImportError:
+    warnings.append("нет fonttools (pip install fonttools brotli) — покрытие шрифта не проверено")
+
+# Game Center: gamecenter/l10n/<язык>.json для каждого языка, кроме русского (русские тексты — achievements.json)
+lb_ids = sorted(set(re.findall(r"'(bunia\.(?:time\.\w+|daily|score))'", tpl)))
+for lang, d in dicts.items():
+    if lang == "ru":
+        continue
+    f = root / "gamecenter/l10n" / f"{lang}.json"
+    if not f.exists():
+        errors.append(f"нет gamecenter/l10n/{lang}.json (названия достижений и таблиц Game Center)")
+        continue
+    g = json.loads(f.read_text(encoding="utf-8"))
+    for lb in lb_ids:
+        if not g.get("leaderboards", {}).get(lb, {}).get("name"):
+            errors.append(f"gamecenter/l10n/{lang}.json: нет названия таблицы {lb}")
+    for a in gc_list:
+        e = g.get("achievements", {}).get(a["id"], {})
+        if not all(e.get(x) for x in ("title", "preEarnedDescription", "earnedDescription")):
+            errors.append(f"gamecenter/l10n/{lang}.json: нет текстов достижения {a['id']}")
+        elif e["title"] != d.get("ach." + a["key"]) or e["preEarnedDescription"] != d.get("ach." + a["key"] + ".d"):
+            errors.append(f"gamecenter/l10n/{lang}.json: {a['id']} не совпадает со словарём (ach.{a['key']}, ach.{a['key']}.d)")
+
 for w in warnings:
     print("ВНИМАНИЕ:", w)
 for e in errors:
     print("ОШИБКА:", e)
-print(f"Пакостей: {len(ach)}, достижений GC: {len(gc_keys)} ({pts} очков), <script>: {len(scripts)}")
+print(f"Пакостей: {len(ach)}, достижений GC: {len(gc_keys)} ({pts} очков), <script>: {len(scripts)}, "
+      f"языков: {len(dicts)} ({', '.join(dicts)}), ключей: {len(ru)}")
 print("OK" if not errors else f"Ошибок: {len(errors)}")
 sys.exit(1 if errors else 0)

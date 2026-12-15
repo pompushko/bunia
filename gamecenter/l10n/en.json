@@ -1,0 +1,205 @@
+{
+ "_about": "Game Center texts in English for App Store Connect. Titles/descriptions must match ach.<id> / ach.<id>.d in src/js/i18n/en.js (tools/check.py checks). How to enter them: gamecenter/README.md, \"Localization\".",
+ "language": "English (U.S.)",
+ "leaderboards": {
+  "bunia.time.classic": {
+   "name": "Fastest Win: Classic"
+  },
+  "bunia.time.owners": {
+   "name": "Fastest Win: Mom Is Home"
+  },
+  "bunia.time.neighbor": {
+   "name": "Fastest Win: Next Door"
+  },
+  "bunia.daily": {
+   "name": "Daily Flat"
+  },
+  "bunia.score": {
+   "name": "High Score",
+   "suffixSingular": " point",
+   "suffixPlural": " points"
+  }
+ },
+ "achievements": {
+  "bunia.ach.poke": {
+   "title": "First Poke",
+   "preEarnedDescription": "Poke Lizik",
+   "earnedDescription": "Done! Poke Lizik"
+  },
+  "bunia.ach.combo5": {
+   "title": "Combo Cat",
+   "preEarnedDescription": "Pull off a 5-mischief combo",
+   "earnedDescription": "Done! Pull off a 5-mischief combo"
+  },
+  "bunia.ach.rage": {
+   "title": "Pushed Her Over!",
+   "preEarnedDescription": "Make Lizik furious",
+   "earnedDescription": "Done! Make Lizik furious"
+  },
+  "bunia.ach.rage3": {
+   "title": "Triple Trouble",
+   "preEarnedDescription": "Make Lizik furious 3 times in one game",
+   "earnedDescription": "Done! Make Lizik furious 3 times in one game"
+  },
+  "bunia.ach.drop": {
+   "title": "Crash",
+   "preEarnedDescription": "Knock anything over",
+   "earnedDescription": "Done! Knock anything over"
+  },
+  "bunia.ach.drop_all": {
+   "title": "Spring Cleaning",
+   "preEarnedDescription": "Knock over all 5 things in one game",
+   "earnedDescription": "Done! Knock over all 5 things in one game"
+  },
+  "bunia.ach.counter": {
+   "title": "Payback",
+   "preEarnedDescription": "Hit back at angry Lizik",
+   "earnedDescription": "Done! Hit back at angry Lizik"
+  },
+  "bunia.ach.counter3": {
+   "title": "Boxer",
+   "preEarnedDescription": "Hit back 3 times in one game",
+   "earnedDescription": "Done! Hit back 3 times in one game"
+  },
+  "bunia.ach.survive": {
+   "title": "Got Away",
+   "preEarnedDescription": "Outlast Lizik's fury",
+   "earnedDescription": "Done! Outlast Lizik's fury"
+  },
+  "bunia.ach.survive_clean": {
+   "title": "Untouchable",
+   "preEarnedDescription": "Survive a chase without getting hit",
+   "earnedDescription": "Done! Survive a chase without getting hit"
+  },
+  "bunia.ach.neighbor": {
+   "title": "Hi, Neighbor",
+   "preEarnedDescription": "Make the neighbor bang on the wall",
+   "earnedDescription": "Done! Make the neighbor bang on the wall"
+  },
+  "bunia.ach.win": {
+   "title": "Neighbor Bugged",
+   "preEarnedDescription": "Win a game",
+   "earnedDescription": "Done! Win a game"
+  },
+  "bunia.ach.win_fast": {
+   "title": "Speed Mischief",
+   "preEarnedDescription": "Win in under 2:30",
+   "earnedDescription": "Done! Win in under 2:30"
+  },
+  "bunia.ach.win_full": {
+   "title": "Not a Scratch",
+   "preEarnedDescription": "Win without losing a life",
+   "earnedDescription": "Done! Win without losing a life"
+  },
+  "bunia.ach.angel": {
+   "title": "Little Angel",
+   "preEarnedDescription": "Groom yourself while Mom is watching",
+   "earnedDescription": "Done! Groom yourself while Mom is watching"
+  },
+  "bunia.ach.frame_lizik": {
+   "title": "Framed",
+   "preEarnedDescription": "Mom catches angry Lizik and scolds her",
+   "earnedDescription": "Done! Mom catches angry Lizik and scolds her"
+  },
+  "bunia.ach.dare": {
+   "title": "Sneaky",
+   "preEarnedDescription": "Make mischief behind Mom's back",
+   "earnedDescription": "Done! Make mischief behind Mom's back"
+  },
+  "bunia.ach.owner_win": {
+   "title": "Mom Knows Nothing",
+   "preEarnedDescription": "Win in “Mom Is Home” mode",
+   "earnedDescription": "Done! Win in “Mom Is Home” mode"
+  },
+  "bunia.ach.owner_clean": {
+   "title": "Perfect Alibi",
+   "preEarnedDescription": "Win with Mom home without a single scolding",
+   "earnedDescription": "Done! Win with Mom home without a single scolding"
+  },
+  "bunia.ach.tree": {
+   "title": "Merry Christmas!",
+   "preEarnedDescription": "Topple the Christmas tree (December and January)",
+   "earnedDescription": "Done! Topple the Christmas tree (December and January)"
+  },
+  "bunia.ach.roll": {
+   "title": "Roll With It",
+   "preEarnedDescription": "Unroll the toilet paper in the bathroom",
+   "earnedDescription": "Done! Unroll the toilet paper in the bathroom"
+  },
+  "bunia.ach.slippers": {
+   "title": "Slipper Slayer",
+   "preEarnedDescription": "Scatter the slippers in the hallway",
+   "earnedDescription": "Done! Scatter the slippers in the hallway"
+  },
+  "bunia.ach.daily": {
+   "title": "Daily Flat",
+   "preEarnedDescription": "Win the Daily Flat",
+   "earnedDescription": "Done! Win the Daily Flat"
+  },
+  "bunia.ach.streak3": {
+   "title": "Three in a Row",
+   "preEarnedDescription": "Win the Daily Flat 3 days in a row (gift: a scarf)",
+   "earnedDescription": "Done! Win the Daily Flat 3 days in a row (gift: a scarf)"
+  },
+  "bunia.ach.aqua": {
+   "title": "Gone Fishing",
+   "preEarnedDescription": "Catch a fish from the aquarium (+🐟 to your stash)",
+   "earnedDescription": "Done! Catch a fish from the aquarium (+🐟 to your stash)"
+  },
+  "bunia.ach.fisher": {
+   "title": "Fisher Cat",
+   "preEarnedDescription": "Catch 3 fish in one game",
+   "earnedDescription": "Done! Catch 3 fish in one game"
+  },
+  "bunia.ach.pigeons": {
+   "title": "Pigeon Panic",
+   "preEarnedDescription": "Scare off 5 pigeons on the balcony in one game",
+   "earnedDescription": "Done! Scare off 5 pigeons on the balcony in one game"
+  },
+  "bunia.ach.season": {
+   "title": "Holiday Havoc",
+   "preEarnedDescription": "Knock over a holiday decoration (pumpkin, candy, flowers)",
+   "earnedDescription": "Done! Knock over a holiday decoration (pumpkin, candy, flowers)"
+  },
+  "bunia.ach.upstairs": {
+   "title": "Upstairs",
+   "preEarnedDescription": "Climb the stairs in a two-floor flat",
+   "earnedDescription": "Done! Climb the stairs in a two-floor flat"
+  },
+  "bunia.ach.visit": {
+   "title": "Uninvited Guest",
+   "preEarnedDescription": "Bug the neighbor in his own flat",
+   "earnedDescription": "Done! Bug the neighbor in his own flat"
+  },
+  "bunia.ach.visit_clean": {
+   "title": "Ghost",
+   "preEarnedDescription": "Win next door without a single scolding",
+   "earnedDescription": "Done! Win next door without a single scolding"
+  },
+  "bunia.ach.explorer": {
+   "title": "Housewarming",
+   "preEarnedDescription": "Visit 10 different flats",
+   "earnedDescription": "Done! Visit 10 different flats"
+  },
+  "bunia.ach.groom": {
+   "title": "Beauty Time",
+   "preEarnedDescription": "Groom yourself (stand still for 4 seconds)",
+   "earnedDescription": "Done! Groom yourself (stand still for 4 seconds)"
+  },
+  "bunia.ach.groom_near": {
+   "title": "Cheeky",
+   "preEarnedDescription": "Groom yourself next to sleeping Lizik",
+   "earnedDescription": "Done! Groom yourself next to sleeping Lizik"
+  },
+  "bunia.ach.nap": {
+   "title": "Nap Time",
+   "preEarnedDescription": "Fall asleep mid-game",
+   "earnedDescription": "Done! Fall asleep mid-game"
+  },
+  "bunia.ach.climb_all": {
+   "title": "Peak Climber",
+   "preEarnedDescription": "Climb every high spot in the flat in one game",
+   "earnedDescription": "Done! Climb every high spot in the flat in one game"
+  }
+ }
+}

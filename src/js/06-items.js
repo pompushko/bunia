@@ -1,7 +1,6 @@
 // ---------- items
-var items=[],NAMES={cup:'кружка',glass:'стакан',book:'книга',remote:'пульт',plant:'цветок',roll:'рулон бумаги',slippers:'тапки',tree:'ёлка',pumpkin:'тыква',candy:'конфеты',bouquet:'букет'};
-// винительный падеж для кнопки «Скинуть …» (где отличается от NAMES)
-var NAMES_ACC={cup:'кружку',book:'книгу',tree:'ёлку',pumpkin:'тыкву'};
+// виды вещей: cup glass book remote plant roll slippers tree pumpkin candy bouquet; тексты — ключи drop.<вид> (кнопка) и fell.<вид> (реплика) в словарях
+var items=[];
 function item(kind,x,z,y){items.push({kind:kind,x0:x,z0:z,y0:y,x:x,z:z,y:y,knocked:false,fall:false,vx:0,vz:0,vy:0,rot:0})}
 function resetItems(){items.forEach(function(it){it.knocked=false;it.fall=false;it.x=it.x0;it.z=it.z0;it.y=it.y0;it.rot=0})}
 function drawItem(it,sx,sy){var c=ctx,flat=it.knocked&&!it.fall;

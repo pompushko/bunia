@@ -34,24 +34,24 @@ function ownerUpdate(dt){
  if(O.state==='walk'){var tg=O.path[O.pi];
   if(tg){var dx=tg[0]-O.x,dz=tg[1]-O.z,d=Math.hypot(dx,dz),st=2.6*dt;if(d<st){O.x=tg[0];O.z=tg[1];O.pi++}else{O.x+=dx/d*st;O.z+=dz/d*st;if(Math.abs(dx)>.05)O.dir=dx>0?1:-1;O.ph+=dt*6}}
   if(O.pi>=O.path.length){
-   if(O.item){var it=O.item;it.knocked=false;it.fall=false;it.x=it.x0;it.z=it.z0;it.y=it.y0;O.item=null;say(OS('Хозяйка','Сосед'),OS('Опять всё на полу... Кто это сделал?','Это что за безобразие?! Кто тут хозяйничает?'));O.state='busy';O.t=1.5}
+   if(O.item){var it=O.item;it.knocked=false;it.fall=false;it.x=it.x0;it.z=it.z0;it.y=it.y0;O.item=null;say(T(OS('who.owner','who.nb')),T(OS('owner.clean','nbr.clean')));O.state='busy';O.t=1.5}
    else{var s=OSP[O.spot];O.act=s.act;if(s.face)O.dir=s.face;O.state='busy';O.t=4+Math.random()*3}}}
- else if(O.state==='busy'&&O.t<=0){O.state='warn';O.t=1.2;say(OS('Хозяйка','Сосед'),OS('Хм? Что это там за шум...','Кто там шуршит?! Опять кошки?'));tone(440,660,.2,'square',.05);if(oRoomSame())haptic('light')}
+ else if(O.state==='busy'&&O.t<=0){O.state='warn';O.t=1.2;say(T(OS('who.owner','who.nb')),T(OS('owner.warn','nbr.warn')));tone(440,660,.2,'square',.05);if(oRoomSame())haptic('light')}
  else if(O.state==='warn'&&O.t<=0){O.state='look';O.t=2.2;O.sawAngel=false}
  else if(O.state==='look'){
-  if(L.state==='chase'&&room(L.x)===room(O.x)&&O.cool<=0){flee();score+=80;fx('ПОДСТАВИЛА! +80',L.x,L.z,50);unlock('frame_lizik');say('Хозяйка','Лизик! А ну оставь Буню в покое!');O.cool=1.2}
+  if(L.state==='chase'&&room(L.x)===room(O.x)&&O.cool<=0){flee();score+=80;fx(T('fx.frame',{n:80}),L.x,L.z,50);unlock('frame_lizik');say(T('who.owner'),T('owner.frame'));O.cool=1.2}
   else if(oRoomSame()&&O.cool<=0&&!angel())caught();
   else if(oRoomSame()&&angel())O.sawAngel=true;
   if(O.state==='look'&&O.t<=0){
-   if(O.sawAngel){score+=30;fx('АНГЕЛ! +30',B.x,B.z,50);unlock('angel');say(OS('Хозяйка','Сосед'),OS('Ну какая же ты лапочка, Буня!','Хм... показалось. Кошка как кошка.'))}
+   if(O.sawAngel){score+=30;fx(T('fx.angel',{n:30}),B.x,B.z,50);unlock('angel');say(T(OS('who.owner','who.nb')),T(OS('owner.angel','nbr.angel')))}
    if(Math.random()<.55)oNext();else{O.state='busy';O.t=3+Math.random()*3}}}
  else if(O.state==='scold'&&O.t<=0){O.state='busy';O.t=3+Math.random()*2}
  O.y+=(gh(O.x,O.z)-O.y)*Math.min(1,dt*10);
 }
-function caught(){strikes++;O.state='scold';O.t=1.4;O.cool=2;shake=.3;bang();haptic('heavy');fx('НЕЛЬЗЯ!',B.x,B.z,50);
- say(OS('Хозяйка','Сосед'),(MODE==='nb'?['Брысь отсюда!','Я тебя запомнил, хвостатая!','Всё! Последнее предупреждение!']:['Буня! Нельзя!','Буня, я всё вижу! Ещё раз — и в ванную!','Всё, Буня, последнее предупреждение!'])[Math.min(strikes-1,2)]);
+function caught(){strikes++;O.state='scold';O.t=1.4;O.cool=2;shake=.3;bang();haptic('heavy');fx(T('fx.no'),B.x,B.z,50);
+ say(T(OS('who.owner','who.nb')),T(OS('owner.caught','nbr.caught'))[Math.min(strikes-1,2)]);
  B.idle=0;lastHud='';hud();if(strikes>=BAL.strikes){run=false;setTimeout(caughtLose,700)}}
-function caughtLose(){$('winH').textContent='ПОЙМАЛИ!';$('winT').textContent=(MODE==='nb'?'Сосед выставил Буню за дверь и позвонил хозяйке. ':'Хозяйка закрыла Буню в ванной до вечера. ')+'Счёт: '+score+'. Прикидывайся ангелом, когда смотрят!';endGame(false)}
+function caughtLose(){$('winH').textContent=T('end.caught');$('winT').textContent=T(MODE==='nb'?'end.caughtTextNb':'end.caughtText',{n:score});endGame(false)}
 function dareMult(){if(owners()&&oRoomSame()&&(O.state==='busy'||O.state==='walk')){unlock('dare');return 2}return 1}
 function drawOwner(cx,cy){
  var sitting=O.state!=='walk'&&OSP[O.spot].sit&&!O.item&&Math.hypot(O.x-OSP[O.spot].x,O.z-OSP[O.spot].z)<.2;
@@ -64,20 +64,20 @@ function drawOwner(cx,cy){
 function drawRoomGlow(cx,cy){if(O.state!=='warn'&&O.state!=='look'&&O.state!=='scold')return;var RM=ROOMS[room(O.x)],rx=[RM.x0,RM.x1];
  ctx.fillStyle=O.state==='warn'?(Math.floor(tNow*6)%2?'rgba(255,90,40,.16)':'rgba(255,90,40,.05)'):O.state==='scold'?'rgba(255,40,40,.2)':'rgba(255,230,90,.2)';
  ctx.fillRect(X(rx[0])-cx,Y(-8)-cy,(rx[1]-rx[0])*U,16*U)}
-function startChase(){R.rages++;R.chaseHits=0;unlock('rage');if(R.rages>=3)unlock('rage3');L.state='chase';L.chaseT=EASY?BAL.chaseTEasy:BAL.chaseT;L.hitCd=.7;banner('ЛИЗИК В ЯРОСТИ!\nБЕГИ!');say('Лизик',rline('rage'));hiss()}
-function hit(){slap();haptic('heavy');hp--;R.hits++;R.chaseHits++;L.hitCd=1.1;B.inv=BAL.inv;L.hop=1;shake=.25;hiss();bang();var dx=B.x-L.x,dz=B.z-L.z,l=Math.hypot(dx,dz)||1;B.x+=dx/l*1.1;B.z+=dz/l*1.1;resolve(B,.38);fx('ШЛЁП!',B.x,B.z,50);say('Лизик',rline('hit'));lastHud='';hud();if(hp<=0){run=false;setTimeout(lose,600)}}
-function lose(){$('winH').textContent='ЛИЗИК ПОБЕДИЛА';$('winT').textContent='Лизик загоняла Буню. Счёт: '+score+'. Не дразни старших!';endGame(false)}
-function win(){run=false;unlock('win');if(DAILY)dailyWin();if(MODE==='owners'){unlock('owner_win');if(!strikes)unlock('owner_clean')}if(MODE==='nb'){unlock('visit');if(!strikes)unlock('visit_clean')}if(R.t<150)unlock('win_fast');if(!R.hits)unlock('win_full');$('winH').textContent='СОСЕД ДОСТАН!';$('winT').textContent='Счёт: '+score+'. '+(MODE==='nb'?'Сосед побежал жаловаться хозяйке, а Буня тихо вернулась домой через балкон.':'Лизик бегает от тебя по всей квартире, а сосед написал заявление в управляющую компанию.');endGame(true)}
+function startChase(){R.rages++;R.chaseHits=0;unlock('rage');if(R.rages>=3)unlock('rage3');L.state='chase';L.chaseT=EASY?BAL.chaseTEasy:BAL.chaseT;L.hitCd=.7;banner(T('banner.rage'));say(T('who.lizik'),rline('rage'));hiss()}
+function hit(){slap();haptic('heavy');hp--;R.hits++;R.chaseHits++;L.hitCd=1.1;B.inv=BAL.inv;L.hop=1;shake=.25;hiss();bang();var dx=B.x-L.x,dz=B.z-L.z,l=Math.hypot(dx,dz)||1;B.x+=dx/l*1.1;B.z+=dz/l*1.1;resolve(B,.38);fx(T('fx.hit'),B.x,B.z,50);say(T('who.lizik'),rline('hit'));lastHud='';hud();if(hp<=0){run=false;setTimeout(lose,600)}}
+function lose(){$('winH').textContent=T('end.lose');$('winT').textContent=T('end.loseText',{n:score});endGame(false)}
+function win(){run=false;unlock('win');if(DAILY)dailyWin();if(MODE==='owners'){unlock('owner_win');if(!strikes)unlock('owner_clean')}if(MODE==='nb'){unlock('visit');if(!strikes)unlock('visit_clean')}if(R.t<150)unlock('win_fast');if(!R.hits)unlock('win_full');$('winH').textContent=T('end.win');$('winT').textContent=T(MODE==='nb'?'end.winTextNb':'end.winText',{n:score});endGame(true)}
 function start(m,seed,daily){MODE=(m==='owners'||m==='nb')?m:'classic';HUM={};lastMode=MODE;DAILY=!!daily;buildLevel(seed||(1000+Math.floor(Math.random()*9000)));
  save.flats=save.flats||{};save.flats[SEED]=1;if(Object.keys(save.flats).length>=10)unlock('explorer');persist();
- resetGame();resetOwner();run=true;panel('');var flat='Квартира №'+SEED+(LV.duplex?' (двухуровневая)':'')+': '+ROOMS.map(function(R){return (R.fl===2&&R.type!=='stairs'?'2 эт. ':'')+(RNAMES[R.type]||RNAMES2[R.type])}).join(', ')+'.';say(DAILY?'Квартира дня':MODE==='nb'?'В гостях у соседа':'Новая квартира',MODE==='nb'?'Буня пробралась к соседу через балкон! '+flat+' Пакости при нём ×2, а когда ❗ — прикидывайся ангелом.':owners()?flat+' Пакости при хозяйке ×2, а когда над ней ❗ — жми «Прикинуться ангелом»!':flat)}
+ resetGame();resetOwner();run=true;panel('');var flat=T('flat.rooms',{flat:T(LV.duplex?'flat.duplex':'flat.no',{n:SEED}),rooms:ROOMS.map(function(R){var rn=T('room.'+R.type);return R.fl===2&&R.type!=='stairs'?T('flat.upstairs',{room:rn}):rn}).join(T('flat.sep'))});say(T(DAILY?'who.daily':MODE==='nb'?'who.visit':'who.newFlat'),MODE==='nb'?T('start.nb',{flat:flat}):owners()?T('start.owners',{flat:flat}):flat)}
 var lastMode='classic',DAILY=false;
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function dailySeed(){return parseInt(dayKey().replace(/-/g,''),10)}
 function dailyDone(){return save.daily&&save.daily.date===dayKey()&&save.daily.won}
 function dailyWin(){var today=dayKey(),y=new Date();y.setDate(y.getDate()-1);gc({cmd:'submit',id:GCID.daily,value:gcTime(R.t)});
- if(dailyDone()){if(R.t<save.daily.best){save.daily.best=R.t;toast('Новый рекорд квартиры дня: '+fmtT(R.t))}return}
+ if(dailyDone()){if(R.t<save.daily.best){save.daily.best=R.t;toast(T('daily.record',{t:fmtT(R.t)}))}return}
  save.streak=(save.lastDaily===dayKey(y))?(save.streak||0)+1:1;save.lastDaily=today;save.daily={date:today,won:1,best:R.t};
- save.fish+=50;toast('📅 Квартира дня пройдена! +50 🐟');unlock('daily');
- if(save.streak>=3&&!save.own.scarf){save.own.scarf=1;unlock('streak3');toast('🧣 Подарок: новогодний шарф! Надень в гардеробе')}persist()}
+ save.fish+=50;toast(T('daily.done'));unlock('daily');
+ if(save.streak>=3&&!save.own.scarf){save.own.scarf=1;unlock('streak3');toast(T('daily.scarf'))}persist()}
 $('go').addEventListener('click',function(){start('classic')});$('go2').addEventListener('click',function(){start('owners')});$('again').addEventListener('click',function(){start(lastMode)});$('same').addEventListener('click',function(){start(lastMode,SEED,DAILY)});$('goD').addEventListener('click',function(){start('classic',dailySeed(),true)});$('goN').addEventListener('click',function(){start('nb')});

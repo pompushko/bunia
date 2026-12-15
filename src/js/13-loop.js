@@ -20,11 +20,11 @@ function frame(now){
    if(cd2>.05){var cs=Math.min((EASY?BAL.chaseEasy:BAL.chase)*dt,cd2);L.x+=cdx/cd2*cs;L.z+=cdz/cd2*cs;if(Math.abs(cdx)>.1)L.dir=cdx>0?1:-1;L.ph+=dt*13}
    resolve(L,.38);}
    if(L.stun<=0&&L.hitCd<=0&&B.inv<=0&&dist(L.x,L.z,B.x,B.z)<1.05&&Math.abs(L.y-B.y)<1.3)hit();
-   if(run&&L.chaseT<=0){score+=150;fx('ПЕРЕЖИЛА! +150',B.x,B.z,50);unlock('survive');if(!R.chaseHits)unlock('survive_clean');say('Лизик','Фух... всё, ухожу спать. Не трогай меня.');flee()}
+   if(run&&L.chaseT<=0){score+=150;fx(T('fx.survive',{n:150}),B.x,B.z,50);unlock('survive');if(!R.chaseHits)unlock('survive_clean');say(T('who.lizik'),T('say.lizSleep'));flee()}
   }
   if(moving||B.swat>0)B.idle=0;else B.idle+=dt;
   if(L.state==='rest')L.restT+=dt;else L.restT=0;
-  if(B.idle>4&&!B.groomSaid&&L.state!=='chase'){B.groomSaid=1;say('Буня','*лизь-лизь* Красота требует времени.')}if(B.idle<1)B.groomSaid=0;
+  if(B.idle>4&&!B.groomSaid&&L.state!=='chase'){B.groomSaid=1;say(T('who.bunya'),T('say.groom'))}if(B.idle<1)B.groomSaid=0;
   R.t+=dt;
   if(B.idle>4){unlock('groom');if(lizOn()&&L.state==='rest'&&dist(B.x,B.z,L.x,L.z)<2.6)unlock('groom_near')}
   if(B.idle>14)unlock('nap');
@@ -36,11 +36,11 @@ function frame(now){
   if(nb>0)nb=Math.max(0,nb-dt*BAL.nbDecay);
   if(owners())ownerUpdate(dt);
   pigeonsUpdate(dt);if(aqCool>0)aqCool-=dt;
-  if(LV.duplex){var bf=ROOMS[room(B.x)].fl;if(bf&&bf!==R.floor){R.floor=bf;banner(bf===2?'2 ЭТАЖ':'1 ЭТАЖ');if(bf===2)unlock('upstairs')}}
+  if(LV.duplex){var bf=ROOMS[room(B.x)].fl;if(bf&&bf!==R.floor){R.floor=bf;banner(T('floor.'+bf));if(bf===2)unlock('upstairs')}}
   var na=nearAngry(),nl=!na&&nearLizik(),ni=!na&&!nl&&nearItem();
   var naq=!na&&nearAqua()&&!nearLizik();
-  $('actL').textContent=naq?'Ловить рыбку':na?'Дать сдачи':(L.state==='chase'?'Беги!':nl?'Достать Лизика':(ni?'Скинуть '+(NAMES_ACC[ni.kind]||NAMES[ni.kind]):'Мяу'));$('actE').textContent=naq?'🎣':na?'🥊':(L.state==='chase'?'💨':nl?'😾':(ni?'🫳':'😼'));
-  if(owners()&&(O.state==='warn'||O.state==='look')&&oRoomSame()&&L.state!=='chase'){$('actL').textContent=angel()?'Ты ангел 😇':'Прикинуться ангелом';$('actE').textContent='😇'}
+  $('actL').textContent=T(naq?'act.fish':na?'act.counter':(L.state==='chase'?'act.run':nl?'act.poke':(ni?'drop.'+ni.kind:'act.meow')));$('actE').textContent=naq?'🎣':na?'🥊':(L.state==='chase'?'💨':nl?'😾':(ni?'🫳':'😼'));
+  if(owners()&&(O.state==='warn'||O.state==='look')&&oRoomSame()&&L.state!=='chase'){$('actL').textContent=T(angel()?'act.angelOk':'act.angel');$('actE').textContent='😇'}
   hud();
  }
  items.forEach(function(it){if(!it.fall)return;it.vy-=9*dt;it.x+=it.vx*dt;it.z+=it.vz*dt;it.y+=it.vy*dt;
@@ -81,9 +81,9 @@ function frame(now){
   }
  });
  sparks.forEach(function(s){if(s.t<0)return;var sx=Math.round(X(s.x))-cx,sy=Math.round(Y(s.z)-s.y*11)-cy-14,r=2+Math.round(s.t*30);ctx.fillStyle='#fff';[[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){ctx.fillRect(sx+d[0]*r-1,sy+d[1]*r-1,3,3)});ctx.fillStyle='#ffd166';[[1,1],[-1,1],[1,-1],[-1,-1]].forEach(function(d){ctx.fillRect(sx+d[0]*(r-1)-1,sy+d[1]*(r-1)-1,2,2)});ctx.fillStyle='#e8572f';ctx.fillRect(sx-2,sy-2,4,4)});
- if(owners()){tagO.style.display='';place(tagO,O.x,O.z,Math.round(O.y*11)+40);tagO.textContent=OS('ХОЗЯЙКА ','СОСЕД ')+({walk:'🚶',warn:'❗',look:'👀',scold:'😠'}[O.state]||OICON[O.act]||'')}else tagO.style.display='none';
+ if(owners()){tagO.style.display='';place(tagO,O.x,O.z,Math.round(O.y*11)+40);tagO.textContent=T(OS('tag.owner','tag.nb'))+' '+({walk:'🚶',warn:'❗',look:'👀',scold:'😠'}[O.state]||OICON[O.act]||'')}else tagO.style.display='none';
  place(tagB,B.x,B.z,el2(B)+34);if(lizOn()){tagL.style.display='';place(tagL,L.x,L.z,el2(L)+34)}else tagL.style.display='none';
- tagL.textContent=L.state==='chase'?(L.stun>0?'ЛИЗИК 😵':'ЛИЗИК 😡 '+Math.ceil(L.chaseT)):L.state==='flee'?'ЛИЗИК 😾':(L.pokes?'ЛИЗИК 💢':'ЛИЗИК 💤');
+ tagL.textContent=T('tag.lizik')+' '+(L.state==='chase'?(L.stun>0?'😵':'😡 '+Math.ceil(L.chaseT)):L.state==='flee'?'😾':(L.pokes?'💢':'💤'));
 }
 function idleSpr(set,idle,seed){
  var tt=tNow+seed*1.7,o={breath:Math.floor(tt/.75)%2,ear:(tt%5.3)<.18?1:0};
