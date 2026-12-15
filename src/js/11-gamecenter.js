@@ -37,7 +37,7 @@ $('toMenu').addEventListener('click',function(){panel('start')});
 $('bGC').addEventListener('click',function(){gc({cmd:'show',what:'dashboard'})});
 $('winLB').addEventListener('click',function(){gc({cmd:'show',what:'lb:'+(DAILY?GCID.daily:(GCID[MODE]||GCID.classic))})});
 function endGame(won){
- run=false;var gain=Math.floor(score/20),rec=false;gc({cmd:'submit',id:GCID.score,value:score});if(won)gc({cmd:'submit',id:GCID[MODE]||GCID.classic,value:gcTime(R.t)});save.fish+=gain;save.games=(save.games||0)+1;
+ run=false;var gain=Math.floor(score/BAL.fishPer),rec=false;gc({cmd:'submit',id:GCID.score,value:score});if(won)gc({cmd:'submit',id:GCID[MODE]||GCID.classic,value:gcTime(R.t)});save.fish+=gain;save.games=(save.games||0)+1;
  if(won){save.wins=(save.wins||0)+1;var bk=MODE==='nb'?'bestN':(MODE==='owners'?'bestO':'best');if(!save[bk]||R.t<save[bk]){save[bk]=R.t;rec=true}}
  persist();
  $('winF').textContent=(DAILY?'Квартира дня №':'Квартира №')+SEED+'   ·   +'+gain+' 🐟 за очки   ·   всего 🐟 '+save.fish+'   ·   время '+fmtT(R.t)+(rec?'   ·   НОВЫЙ РЕКОРД!':'');
