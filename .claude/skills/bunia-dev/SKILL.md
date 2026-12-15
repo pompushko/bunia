@@ -1,6 +1,6 @@
 ---
 name: bunia-dev
-description: Основной цикл разработки игры «Буня дома» (пиксельная HTML5/canvas-игра в WKWebView для iPhone). Используй для ЛЮБОЙ правки игры, геймплея, UI, спрайтов, звуков или Swift-обёртки — здесь карта кода src/game.tpl.html, порядок правка → сборка → проверка, стиль кода и правила, которые нельзя ломать. Triggers: game change, bug fix, gameplay tweak, Bunia, Буня, Лизик, game.tpl.html.
+description: Основной цикл разработки игры «Буня дома» (пиксельная HTML5/canvas-игра в WKWebView для iPhone). Используй для ЛЮБОЙ правки игры, геймплея, UI, спрайтов, звуков или Swift-обёртки — здесь карта исходников src/ (game.html, css, js), порядок правка → сборка → проверка, стиль кода и правила, которые нельзя ломать. Triggers: game change, bug fix, gameplay tweak, Bunia, Буня, Лизик, src/js.
 ---
 
 # Буня дома: как вносить изменения
@@ -11,16 +11,16 @@ description: Основной цикл разработки игры «Буня 
 
 | Что | Файл | Правило |
 |---|---|---|
-| Исходник игры (HTML + CSS + один IIFE-скрипт) | `src/game.tpl.html` | Правишь только его |
+| Исходник игры | `src/game.html` (каркас), `src/css/*.css`, `src/js/NN-*.js` | Правишь только их. JS-части склеиваются по порядку внутрь одного IIFE |
 | Собранная игра | `Bunia/Game/index.html` | Генерируется `tools/build.py`, руками не правь, но коммить вместе с исходником (Xcode берёт её) |
-| Мордочки котов (base64) | `src/assets/*.b64` | Подставляются вместо `__BUNYA_FACE__` / `__LIZIK_FACE__`; пересоздать: `tools/make_faces.py` |
+| Мордочки котов и шрифт (base64) | `src/assets/*.b64` | Подставляются вместо `__ИМЯ_ФАЙЛА__` (`__BUNYA_FACE__`, `__FONT_CYR__`…); мордочки пересоздать: `tools/make_faces.py` |
 | Обёртка iOS | `Bunia/GameView.swift`, `Bunia/GameCenter.swift`, `Bunia/BuniaApp.swift` | WKWebView + мосты `haptic` и `gc` |
 | Game Center | `gamecenter/achievements.json`, `gamecenter/README.md`, `gamecenter/achievements/*.png` | Отражение того, что заведено в App Store Connect |
 | App Store | `appstore/` | Скриншоты, метаданные |
 
 ## Цикл правки
 
-1. Правка в `src/game.tpl.html`.
+1. Правка в `src/js/*.js`, `src/css/*.css` или `src/game.html`.
 2. `python3 tools/build.py` — собирает `Bunia/Game/index.html`.
 3. `python3 tools/check.py` — сборка не отстала, JS парсится, пакости ↔ Game Center сходятся. Должно быть `OK`.
 4. `python3 tools/smoke_test.py` — безголовый Chromium, ходьба, действия, режим хозяев, `Ошибки JS: нет`. Подробно — скилл `bunia-test`.
@@ -29,17 +29,31 @@ description: Основной цикл разработки игры «Буня 
 
 Если `playwright` не установлен: `python3 -m venv ../.venv && ../.venv/bin/pip install playwright && ../.venv/bin/python -m playwright install chromium`, дальше `../.venv/bin/python tools/smoke_test.py`. Venv держи вне репозитория.
 
-## Как ориентироваться в `src/game.tpl.html`
-
-Файл ~110 КБ, ~760 строк, многие строки по 300–700 символов (строки 9–10 — base64-шрифт на 26 КБ, не читай их целиком). Не читай файл подряд: ищи по маркерам разделов `// ----------`:
+## Как ориентироваться в исходниках
 
 ```
-grep -n '^// ----------' src/game.tpl.html
+src/game.html            — каркас: разметка HUD и меню + строки «@@include ...»
+src/css/base.css, ui.css — стили
+src/js/00-core.js        — $, константы мира, canvas, resize
+src/js/01-portraits.js   — фото котов → пиксельные портреты
+src/js/02-sprites.js     — mkCat, catSet, палитры SB/SL/SLA, наряды на коте, bunSet
+src/js/03-world.js       — add, furnSprite, PAL/DEC
+src/js/04-level.js       — buildLevel(seed), furnish, put, fits, вещи, SPOTS/OSP, полы и стены
+src/js/05-collision.js   — gh, resolve
+src/js/06-items.js       — item, drawItem, resetItems
+src/js/07-sound.js       — tone и звуки
+src/js/08-state.js       — B, L, hud, resetGame, реплики, fx, banner
+src/js/09-input.js       — джойстик, клавиатура, act, slap, addNb, bumpCombo, рыбалка
+src/js/10-progress.js    — save, persist, ACH, COSTUMES
+src/js/11-gamecenter.js  — gc, GCID, unlock, meta, panel, экраны меню, endGame
+src/js/12-owners.js      — режимы «Хозяева дома»/«К соседу» (O, ownerUpdate, mkHuman, caught), погоня (startChase), win/lose, start, квартира дня, кнопки меню
+src/js/13-loop.js        — frame: движение, физика, камера, отрисовка; idleSpr, zzz; запуск
+src/assets/*.b64         — мордочки и шрифт, подставляются вместо __ИМЯ_ФАЙЛА__
 ```
 
-Разделы по порядку: photos → sprite helpers (`mkCat`, `catSet`, палитры `SB`/`SL`/`SLA`) → world (`add`, `furnSprite`) → процедурная квартира (`buildLevel`, `furnish`, `put`, `fits`) → collision (`gh`, `resolve`) → items → sound → game state (`B`, `L`, `hud`, `resetGame`) → input (`act`, `slap`) → прогресс (`save`, `ACH`, `unlock`, `COSTUMES`) → Game Center (`gc`, `GCID`, `endGame`) → режим хозяев (`O`, `ownerUpdate`, `mkHuman`, `caught`) → loop (`frame`, камера, отрисовка). Подробное описание каждой части — `DEVELOPMENT.md`, раздел 5.
+Все JS-части — один скрипт в одной области видимости (IIFE в `src/game.html`): переменная из `02-sprites.js` видна в `13-loop.js`. Порядок файлов = порядок выполнения, он задан строками `@@include` в `src/game.html`. Новую часть добавляй туда же. Подробное описание кода — `DEVELOPMENT.md`, раздел 5.
 
-Чтобы найти функцию в длинной строке: `grep -n -o '.\{0,60\}function act(.\{0,200\}' src/game.tpl.html`. Для правки бери уникальный кусок длиной 40–120 символов прямо из этой выдачи.
+Многие строки длинные (300–700 символов). Чтобы найти функцию: `grep -n -o '.\{0,60\}function act(.\{0,200\}' src/js/*.js`. Для правки бери уникальный кусок длиной 40–120 символов прямо из этой выдачи. `tools/check.py` показывает синтаксическую ошибку сразу с файлом и строкой в `src/`.
 
 ## Стиль кода (держись его)
 

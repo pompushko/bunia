@@ -1,0 +1,6 @@
+:root{--ink:#1d1822;--paper:#fff3d6;--accent:#e8572f;--teal:#3b9aa8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;background:#1d1822;color:var(--ink);font-family:"Press Start 2P",ui-monospace,Menlo,monospace;overflow:hidden;overscroll-behavior:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+canvas.px{image-rendering:pixelated}
