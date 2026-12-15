@@ -1,0 +1,33 @@
+# Проверки игры на каждый push и PR: сборка не отстала, JS без ошибок, Game Center сходится,
+# генератор квартир не изменился, игра запускается в безголовом Chromium без ошибок JS.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - name: Сборка и статические проверки
+        run: python3 tools/check.py
+      - name: Playwright
+        run: |
+          pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Генератор квартир (эталон)
+        run: python3 tools/level_test.py
+      - name: Смоук-тест
+        run: |
+          python3 tools/smoke_test.py | tee smoke.log
+          grep -q "Ошибки JS: нет" smoke.log

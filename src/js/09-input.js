@@ -56,7 +56,7 @@ function act(){
    if(it.kind==='roll')unlock('roll');if(it.kind==='slippers')unlock('slippers');unlock('drop');if(R.drops>=items.length)unlock('drop_all');it.fall=true;
    var dx=it.x-B.x,dz=it.z-B.z,l=Math.hypot(dx,dz)||1;it.vx=dx/l*2.5+(Math.random()-.5);it.vz=dz/l*2.5+(Math.random()-.5);it.vy=3.2;
    if(it.kind==='tree'){it.fall=false;it.vx=it.vz=it.vy=0;score+=150;fx('ЁЛКА! +'+(p2+150),it.x,it.z,40);banner('ЁЛКА УПАЛА!\nС НОВЫМ ГОДОМ!');bang();shake=.5;haptic('heavy');unlock('tree');say('Буня','Дзынь-бдыщ! С Новым годом, сосед!');addNb(60)}
-   else{fx('+'+p2,it.x,it.z,30+it.y*11);say('Буня',it.kind==='roll'?'Рулон размотан! Красота!':it.kind==='slippers'?'Тапки — мои! Сосед, ищи!':'Бряк! '+NAMES[it.kind]+' на полу. Сосед слышал?');addNb(25)}}
+   else{fx('+'+p2,it.x,it.z,30+it.y*11);say('Буня',it.kind==='roll'?'Рулон размотан! Красота!':it.kind==='slippers'?'Тапки — мои! Сосед, ищи!':'Бряк! '+NAMES[it.kind].charAt(0).toUpperCase()+NAMES[it.kind].slice(1)+' на полу. Сосед слышал?');addNb(25)}}
   else{meow();addNb(5);say('Буня',MODE==='nb'?'Мяу! Скинь что-нибудь — сосед услышит.':'Мяу! Найди Лизика или что-нибудь скинь.')}
  }hud()}
 function flee(){var far=SPOTS.map(function(s,i){return{i:i,d:dist(s[0],s[1],B.x,B.z)}}).filter(function(o){return o.i!==L.spot}).sort(function(a,b){return b.d-a.d});
