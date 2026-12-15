@@ -50,7 +50,8 @@ src/js/11-gamecenter.js  — gc, GCID, unlock, meta, panel, экраны мен�
 src/js/12-owners.js      — режимы «Хозяева дома»/«К соседу» (O, ownerUpdate, mkHuman, caught), погоня (startChase), win/lose, start, квартира дня, кнопки меню
 src/js/13-loop.js        — frame: движение, физика, камера, отрисовка; idleSpr, zzz; запуск
 src/js/14-test.js        — тестовый режим по хэшу (#test, #seed, #auto, #fps), window.__bunia; игрокам не виден
-src/js/15-phaser.js      — Phaser 4: главный цикл, вывод cv на экран, эффекты (частицы); #nophaser — старый цикл
+src/js/15-phaser.js      — Phaser 4: главный цикл, вывод cv на экран, эффекты (частицы, твины, камера); #nophaser — старый цикл
+src/js/16-tutorial.js    — обучение в первой партии нового игрока и мягкая сложность (EASY); #notut — выключить
 Bunia/Game/phaser.min.js — Phaser 4.3.0 (MIT), лежит рядом с index.html, подключается <script src>
 src/assets/*.b64         — мордочки и шрифт, подставляются вместо __ИМЯ_ФАЙЛА__
 ```
