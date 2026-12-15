@@ -48,7 +48,7 @@ description: Безопасный рефакторинг «Буня дома» �
 Сделано (шаг 1, `src/js/15-phaser.js`): Phaser ведёт главный цикл и выводит маленький canvas `cv` на экран текстурой (`textures.addCanvas` + `refresh()` каждый кадр, `pixelArt:true`, `Scale.RESIZE`). Эффекты частицами навешаны обёртками на `slap` и `bang`. Ввод и HUD остаются в DOM (`input:false`). `#nophaser` включает старый цикл — так сравнивают FPS на iPhone в одной сборке.
 
 Следующие шаги, каждый — отдельный PR, после каждого `check.py`, `smoke_test.py`, `level_test.py`, `iphone_test.py`:
-1. Эффекты: всплывающие `fx()`, `banner()`, тряска `shake` → твины Phaser, тряска камеры, частицы (скиллы `tweens`, `cameras`, `particles`).
+1. ~~Эффекты~~ — сделано: `fx()` — текст Phaser с твином, тряска — `cameras.main.shake`, вспышка при ударе Лизика, надпись «КОМБО ×N», hit-stop на ударе лапой (свои часы `vt` в `15-phaser.js`). `banner()` и `toast()` пока DOM.
 2. Звук: `tone()` оставить синтезом, но через Phaser Sound / WebAudio-контекст Phaser (скилл `audio-and-sound`). Проверить беззвучный режим на iPhone.
 3. Отрисовка мира: спрайты, которые уже кешируются в canvas (`furnSprite`, `catSet`, `mkHuman`), регистрировать как текстуры (`textures.addCanvas`) и рисовать Image/Sprite с `setDepth(z)` вместо ручной сортировки. Камера Phaser вместо `camX/camY`. Это самый большой шаг: делать по слоям (пол и стены → мебель → вещи → коты и люди).
 4. Ввод: джойстик и кнопку оставить DOM или перенести в Phaser (скилл `input-keyboard-mouse-touch`) — только если будет выигрыш.
