@@ -24,7 +24,8 @@
   start:function(mode,seed){if(mode==='daily')start('classic',dailySeed(),true);else start(mode,seed)},
   level:function(seed){buildLevel(seed);return {seed:seed,hash:fnv(levelPrint()),rooms:ROOMS.map(function(r){return r.type}).join(',')}},
   t:function(k,p){return T(k,p)},langs:function(){return Object.keys(I18N)},keys:function(){return Object.keys(I18N.ru)},
-  state:function(){return {run:run,mode:MODE,seed:SEED,score:score,hp:hp,nb:Math.round(nb),nbCount:nbCount,liz:L.state,x:r6(B.x),z:r6(B.z),t:Math.round(R.t*10)/10}}};
+  dbg:function(){return {B:B,L:L,O:O,VAC:VAC,BOX:BOX,act:act}},   // живые объекты для тестов событий (19-events.js)
+  state:function(){return {run:run,mode:MODE,seed:SEED,score:score,hp:hp,nb:Math.round(nb),nbCount:nbCount,liz:L.state,x:r6(B.x),z:r6(B.z),t:Math.round(R.t*10)/10,ev:evInfo()}}};
 
  // автопилот: подменяет джойстик (jx,jy) и жмёт действие
  if(HQ.auto){var goal=null,repath=0,stuck=0,lx=0,lz=0;

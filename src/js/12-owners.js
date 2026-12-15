@@ -17,14 +17,14 @@ function mkHuman(pose,f,hold,pal){
  else r(8,12+dy,2,8,SWD);
  outline(cvs);return cvs}
 var HUM={},HUMK=function(p,f,h){var pl=MODE==='nb'?'nb':'',k=p+f+h+pl;return HUM[k]||(HUM[k]=mkHuman(p,f,h,pl))};
-var OICON={phone:'📱',cook:'🍳',read:'📖',clean:'🧹'};
+var OICON={phone:'📱',cook:'🍳',read:'📖',clean:'🧹',door:'📦',sleep:'💤'};
 function resetOwner(){strikes=0;var s0=OSP[0]||{x:0,z:5,act:'phone'};O={x:s0.x,z:s0.z,y:gh(s0.x,s0.z),dir:1,ph:0,state:'busy',t:5,spot:0,act:s0.act,path:[],pi:0,cool:0,item:null,sawAngel:false}}
 resetOwner();
 function owners(){return MODE==='owners'||MODE==='nb'}
 function lizOn(){return MODE!=='nb'}
 function OS(a,b){return MODE==='nb'?b:a}
 function oRoomSame(){return room(B.x)===room(O.x)}
-function angel(){return B.idle>=4}
+function angel(){return B.idle>=4||!!B.hide}
 function oMoveTo(x,z){O.path=pathTo(O,[x,z]);O.pi=0;O.state='walk'}
 function oNext(){var k=items.filter(function(it){return it.knocked&&!it.fall});
  if(k.length&&Math.random()<.6){O.item=k[0];O.act='clean';oMoveTo(k[0].x,k[0].z);return}
@@ -35,6 +35,7 @@ function ownerUpdate(dt){
   if(tg){var dx=tg[0]-O.x,dz=tg[1]-O.z,d=Math.hypot(dx,dz),st=2.6*dt;if(d<st){O.x=tg[0];O.z=tg[1];O.pi++}else{O.x+=dx/d*st;O.z+=dz/d*st;if(Math.abs(dx)>.05)O.dir=dx>0?1:-1;O.ph+=dt*6}}
   if(O.pi>=O.path.length){
    if(O.item){var it=O.item;it.knocked=false;it.fall=false;it.x=it.x0;it.z=it.z0;it.y=it.y0;O.item=null;say(T(OS('who.owner','who.nb')),T(OS('owner.clean','nbr.clean')));O.state='busy';O.t=1.5}
+   else if(O.go){O.act=O.go.act;O.state='busy';O.t=O.go.t;O.go=null}
    else{var s=OSP[O.spot];O.act=s.act;if(s.face)O.dir=s.face;O.state='busy';O.t=4+Math.random()*3}}}
  else if(O.state==='busy'&&O.t<=0){O.state='warn';O.t=1.2;say(T(OS('who.owner','who.nb')),T(OS('owner.warn','nbr.warn')));tone(440,660,.2,'square',.05);if(oRoomSame())haptic('light')}
  else if(O.state==='warn'&&O.t<=0){O.state='look';O.t=2.2;O.sawAngel=false}
@@ -54,6 +55,7 @@ function caught(){strikes++;O.state='scold';O.t=1.4;O.cool=2;shake=.3;bang();hap
 function caughtLose(){$('winH').textContent=T('end.caught');$('winT').textContent=T(MODE==='nb'?'end.caughtTextNb':'end.caughtText',{n:score});endGame(false)}
 function dareMult(){if(owners()&&oRoomSame()&&(O.state==='busy'||O.state==='walk')){unlock('dare');return 2}return 1}
 function drawOwner(cx,cy){
+ if(evOwnerSleep()){drawSleeper(cx,cy);return}
  var sitting=O.state!=='walk'&&OSP[O.spot].sit&&!O.item&&Math.hypot(O.x-OSP[O.spot].x,O.z-OSP[O.spot].z)<.2;
  var hold=O.state==='scold'?'scold':(O.state==='busy'||O.state==='warn')?O.act:'';
  var spr=O.state==='walk'?HUMK('walk',Math.floor(O.ph)%2,''):HUMK(sitting?'sit':'stand',0,hold==='clean'?'':hold);
@@ -70,7 +72,7 @@ function lose(){$('winH').textContent=T('end.lose');$('winT').textContent=T('end
 function win(){run=false;unlock('win');if(DAILY)dailyWin();if(MODE==='owners'){unlock('owner_win');if(!strikes)unlock('owner_clean')}if(MODE==='nb'){unlock('visit');if(!strikes)unlock('visit_clean')}if(R.t<150)unlock('win_fast');if(!R.hits)unlock('win_full');$('winH').textContent=T('end.win');$('winT').textContent=T(MODE==='nb'?'end.winTextNb':'end.winText',{n:score});endGame(true)}
 function start(m,seed,daily){MODE=(m==='owners'||m==='nb')?m:'classic';HUM={};lastMode=MODE;DAILY=!!daily;buildLevel(seed||(1000+Math.floor(Math.random()*9000)));
  save.flats=save.flats||{};save.flats[SEED]=1;if(Object.keys(save.flats).length>=10)unlock('explorer');persist();
- resetGame();resetOwner();run=true;panel('');var flat=T('flat.rooms',{flat:T(LV.duplex?'flat.duplex':'flat.no',{n:SEED}),rooms:ROOMS.map(function(R){var rn=T('room.'+R.type);return R.fl===2&&R.type!=='stairs'?T('flat.upstairs',{room:rn}):rn}).join(T('flat.sep'))});say(T(DAILY?'who.daily':MODE==='nb'?'who.visit':'who.newFlat'),MODE==='nb'?T('start.nb',{flat:flat}):owners()?T('start.owners',{flat:flat}):flat)}
+ resetGame();resetOwner();evStart();run=true;panel('');var flat=T('flat.rooms',{flat:T(LV.duplex?'flat.duplex':'flat.no',{n:SEED}),rooms:ROOMS.map(function(R){var rn=T('room.'+R.type);return R.fl===2&&R.type!=='stairs'?T('flat.upstairs',{room:rn}):rn}).join(T('flat.sep'))});say(T(DAILY?'who.daily':MODE==='nb'?'who.visit':'who.newFlat'),MODE==='nb'?T('start.nb',{flat:flat}):owners()?T('start.owners',{flat:flat}):flat)}
 var lastMode='classic',DAILY=false;
 function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function dailySeed(){return parseInt(dayKey().replace(/-/g,''),10)}

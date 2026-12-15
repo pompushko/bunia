@@ -57,6 +57,7 @@ src/js/15-phaser.js      — Phaser 4: главный цикл, вывод cv н
 src/js/16-tutorial.js    — обучение в первой партии нового игрока и мягкая сложность (EASY); #notut — выключить
 src/js/17-lang.js        — кнопка 🌐 и панель выбора языка, первый полный applyLang()
 src/js/18-share.js       — карточка результата для сторис: CARD (итоги из endGame), cardCanvas 1080×1920, кнопка #share → мост share
+src/js/19-events.js      — случайные события: робот-пылесос (VAC, B.ride), курьер и коробка (BOX, B.hide), ночь (EV.night, темнота NC); свой ГСЧ от seed
 Bunia/Game/phaser.min.js — Phaser 4.3.0 (MIT), лежит рядом с index.html, подключается <script src>
 src/assets/*.b64         — мордочки и шрифт, подставляются вместо __ИМЯ_ФАЙЛА__
 ```
