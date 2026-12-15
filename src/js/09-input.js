@@ -35,7 +35,7 @@ function drawAquaFish(cx,cy){var a=LV.aq;if(!a||!a.f)return;var f=a.f,W=Math.rou
 function nearItem(){var best=null,bd=2;items.forEach(function(it){if(it.knocked)return;var d=dist(B.x,B.z,it.x,it.z);if(d<bd&&Math.abs(B.y-it.y)<.9){bd=d;best=it}});return best}
 function nearAngry(){return lizOn()&&L.state==='chase'&&L.stun<=0&&dist(B.x,B.z,L.x,L.z)<1.9&&Math.abs(B.y-L.y)<1.2}
 function nearLizik(){return lizOn()&&dist(B.x,B.z,L.x,L.z)<2.2&&Math.abs(B.y-L.y)<1.1&&L.state!=='chase'}
-function addNb(v){nb+=v;if(nb>=100){nb=0;nbCount++;score+=200;banner(T(MODE==='nb'?'banner.nbRage':'banner.nbKnock',{n:200}));bang();shake=.5;unlock('neighbor');say(T('who.nb'),rline(MODE==='nb'?'nbHome':'nb'));if(nbCount>=BAL.nbCalls)setTimeout(win,1700)}}
+function addNb(v){v*=evNbMul();evNoise(v);nb+=v;if(nb>=100){nb=0;nbCount++;score+=200;banner(T(MODE==='nb'?'banner.nbRage':'banner.nbKnock',{n:200}));bang();shake=.5;unlock('neighbor');say(T('who.nb'),rline(MODE==='nb'?'nbHome':'nb'));if(nbCount>=BAL.nbCalls)setTimeout(win,1700)}}
 function bumpCombo(){var n=performance.now();combo=(n-lastAct<BAL.combo)?combo+1:1;lastAct=n;if(combo>=5)unlock('combo5');var dm=dareMult();if(dm>1)fx(T('fx.dare'),B.x,B.z,62);return (1+Math.min(combo,10)*.25)*dm}
 function act(){
  if(!run||cd>0)return;
@@ -44,6 +44,7 @@ function act(){
  if(nearAngry()){cd=.9;slap();haptic('medium');meow();L.stun=BAL.stun;L.hitCd=Math.max(L.hitCd,1.5);L.hop=1;
   var kx=L.x-B.x,kz=L.z-B.z,kl=Math.hypot(kx,kz)||1;L.x+=kx/kl*1.3;L.z+=kz/kl*1.3;resolve(L,.38);
   R.counters++;unlock('counter');if(R.counters>=3)unlock('counter3');var pc=Math.round(40*bumpCombo());score+=pc;fx(T('fx.counter',{n:pc}),L.x,L.z,50);say(T('who.bunya'),T('say.counter'));addNb(10);hud();return}
+ if((B.hide||!nearLizik())&&evAct())return;
  if(nearAqua()&&!nearLizik()){B.lunge=1;fishAct();return}
  if(nearLizik()){
   slap();var m=bumpCombo(),pts=Math.round(25*m);score+=pts;L.pokes++;unlock('poke');L.hop=1;meow();hiss();
@@ -51,14 +52,17 @@ function act(){
   if(L.pokes>=BAL.pokes){L.pokes=0;score+=100;fx(T('fx.angry',{n:100}),L.x,L.z,56);startChase()}
  }else{
   var it=nearItem();
+  if(it)dropIt(it);
+  else{meow();addNb(5);say(T('who.bunya'),T(MODE==='nb'?'say.meowNb':'say.meow'))}
+ }hud()}
+// скинуть вещь: кнопкой действия или на ходу верхом на робопылесосе (19-events.js)
+function dropIt(it){
   if(it){var m2=bumpCombo(),p2=Math.round(50*m2);score+=p2;it.knocked=true;R.drops++;
    if(['pumpkin','candy','bouquet'].indexOf(it.kind)>=0){unlock('season');score+=60;addNb(15);banner(T('banner.'+it.kind))}
    if(it.kind==='roll')unlock('roll');if(it.kind==='slippers')unlock('slippers');unlock('drop');if(R.drops>=items.length)unlock('drop_all');it.fall=true;
    var dx=it.x-B.x,dz=it.z-B.z,l=Math.hypot(dx,dz)||1;it.vx=dx/l*2.5+(Math.random()-.5);it.vz=dz/l*2.5+(Math.random()-.5);it.vy=3.2;
    if(it.kind==='tree'){it.fall=false;it.vx=it.vz=it.vy=0;score+=150;fx(T('fx.tree',{n:p2+150}),it.x,it.z,40);banner(T('banner.tree'));bang();shake=.5;haptic('heavy');unlock('tree');say(T('who.bunya'),T('say.tree'));addNb(60)}
-   else{fx('+'+p2,it.x,it.z,30+it.y*11);say(T('who.bunya'),it.kind==='roll'?T('say.roll'):it.kind==='slippers'?T('say.slippers'):T('fell.'+it.kind));addNb(25)}}
-  else{meow();addNb(5);say(T('who.bunya'),T(MODE==='nb'?'say.meowNb':'say.meow'))}
- }hud()}
+   else{fx('+'+p2,it.x,it.z,30+it.y*11);say(T('who.bunya'),it.kind==='roll'?T('say.roll'):it.kind==='slippers'?T('say.slippers'):T('fell.'+it.kind));addNb(25)}}}
 function flee(){var far=SPOTS.map(function(s,i){return{i:i,d:dist(s[0],s[1],B.x,B.z)}}).filter(function(o){return o.i!==L.spot}).sort(function(a,b){return b.d-a.d});
  var pick=far[Math.floor(Math.random()*Math.min(3,far.length))].i;L.spot=pick;L.path=pathTo(L,SPOTS[pick]);L.pi=0;L.state='flee'}
 var sparks=[];
