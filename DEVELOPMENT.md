@@ -201,8 +201,8 @@
     константа `CONTACT`, личных данных нет. `tools/check.py` проверяет длины App Store (30/30/170/4000, ключевые слова
     ≤ 100 байт), что у каждого языка игры есть тексты и язык на странице. Что вносить в App Store Connect —
     `appstore/README.md`. GitHub Pages для приватного `bunia` на бесплатном тарифе недоступен (API: «Your current plan
-    does not support GitHub Pages»), поэтому сайт ждёт решения владельца: отдельный публичный репозиторий только с
-    сайтом (рекомендация, `CONTACT` уже на его Issues) или GitHub Pro + адрес почты для поддержки.
+    does not support GitHub Pages»). «сделал публичный репозиторий» — владелец открыл сам `bunia`; Pages из `main`/`docs`:
+    https://pompushko.github.io/bunia/ (поддержка) и `#privacy` (политика), `CONTACT` — Issues `pompushko/bunia`.
 33. Тот же запрос, задача «Phaser: отрисовка мира слоями» (шаг 4 переноса). Мир больше не рисуется в маленький холст `cv`:
     `frame()` зовёт `drawWorld(cx,cy,moving)`, а `15-phaser.js` подменяет её своей. Камера Phaser (зум `sc`, прокрутка
     `cx,cy`, начало координат в левом верхнем углу) показывает слой мира: пол — одна текстура из `floorC`, мебель — картинки
