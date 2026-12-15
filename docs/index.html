@@ -1,0 +1,228 @@
+<!doctype html>
+<!-- Страница поддержки и политика конфиденциальности «Буня дома» для App Store (GitHub Pages из docs/).
+     URL поддержки — корень сайта, URL приватности — тот же адрес с #privacy. Тексты на 13 языках игры — объект P ниже;
+     набор языков и ключей проверяет tools/check.py. Контакт для поддержки — одна константа CONTACT.
+     Никаких внешних ресурсов: ни шрифтов, ни скриптов, ни счётчиков. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bunya at Home — Support &amp; Privacy</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6efe2;--fg:#2b2420;--card:#fffaf2;--line:#d8cbb2;--acc:#a5551f}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1a17;--fg:#efe6d8;--card:#2a2521;--line:#4a4038;--acc:#f0a46e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","PingFang SC","Hiragino Sans","Apple SD Gothic Neo",sans-serif}
+main{max-width:680px;margin:0 auto;padding:24px 18px 48px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:26px;margin:8px 0}
+h2{font-size:21px;margin:0 0 10px}
+h3{font-size:17px;margin:18px 0 4px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:18px}
+p{margin:6px 0}
+a{color:var(--acc);overflow-wrap:anywhere}
+select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+small{opacity:.75}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="t">Bunya at Home</h1><label><span id="ll">Language</span>: <select id="lang"></select></label></header>
+<section id="support"><h2 id="sh"></h2><p id="sp"></p><div id="faq"></div></section>
+<section id="privacy"><h2 id="ph"></h2><div id="pp"></div><p><small id="pu"></small></p></section>
+<noscript><section><h2>Support</h2><p>Bug or idea? Open an issue: https://github.com/pompushko/bunia-site/issues</p>
+<h2>Privacy policy</h2><p>Bunya at Home collects no data. No ads, no analytics, no accounts, no internet connection.
+Progress stays on your device. Game Center is run by Apple under Apple's privacy policy.</p></section></noscript>
+</main>
+<script>
+var CONTACT='https://github.com/pompushko/bunia-site/issues';
+// Ключи у всех языков одинаковые. {c} — ссылка на CONTACT.
+var P={
+en:{_n:'English',t:'Bunya at Home',ll:'Language',
+ sh:'Support',sp:'Found a bug or have an idea? Write to us: {c}. Please tell us your iPhone model, iOS version and what happened.',
+ q1:'Where is my progress?',a1:'Fish, mischief and outfits are stored only on your iPhone. If you delete the game, they are gone. Game Center keeps your records and achievements in your Apple Account.',
+ q2:'How do I change the language?',a2:'The game follows your iPhone language. You can switch it with the 🌐 button in the menu.',
+ q3:'No sound?',a3:'Check the 🔊 button in the game and the volume on your iPhone.',
+ ph:'Privacy policy',
+ p1:'Bunya at Home collects no data about you. The game has no ads, no analytics, no accounts and never connects to the internet.',
+ p2:'Your progress is stored only on your device.',
+ p3:'If you are signed in to Game Center, your scores and achievements go to Apple and are covered by Apple’s privacy policy. We receive nothing.',
+ p4:'The game asks for access to Photos only to add your result card when you choose to save it. It cannot see your photos.',
+ p5:'The game is suitable for children and collects nothing from them either.',
+ pu:'Last updated: December 15, 2026.'},
+ru:{_n:'Русский',t:'Буня дома',ll:'Язык',
+ sh:'Поддержка',sp:'Нашли ошибку или есть идея? Напишите нам: {c}. Укажите модель iPhone, версию iOS и что случилось.',
+ q1:'Где мой прогресс?',a1:'Рыбки, пакости и наряды хранятся только на вашем iPhone. Если удалить игру, они пропадут. Рекорды и достижения Game Center хранятся в вашем аккаунте Apple.',
+ q2:'Как сменить язык?',a2:'Игра берёт язык iPhone. Сменить его можно кнопкой 🌐 в меню.',
+ q3:'Нет звука?',a3:'Проверьте кнопку 🔊 в игре и громкость iPhone.',
+ ph:'Политика конфиденциальности',
+ p1:'«Буня дома» не собирает о вас никаких данных. В игре нет рекламы, аналитики и аккаунтов, она не выходит в интернет.',
+ p2:'Прогресс хранится только на вашем устройстве.',
+ p3:'Если вы вошли в Game Center, рекорды и достижения уходят в Apple, на них распространяется политика конфиденциальности Apple. Мы ничего не получаем.',
+ p4:'Доступ к Фото игра просит, только чтобы добавить карточку результата, когда вы сами её сохраняете. Ваши фото она не видит.',
+ p5:'Игра подходит детям и у них тоже ничего не собирает.',
+ pu:'Обновлено 15 декабря 2026 года.'},
+es:{_n:'Español',t:'Bunya en casa',ll:'Idioma',
+ sh:'Soporte',sp:'¿Has encontrado un error o tienes una idea? Escríbenos: {c}. Indica el modelo de iPhone, la versión de iOS y qué ha pasado.',
+ q1:'¿Dónde está mi progreso?',a1:'Los peces, las travesuras y la ropa se guardan solo en tu iPhone. Si borras el juego, se pierden. Game Center guarda tus récords y logros en tu cuenta de Apple.',
+ q2:'¿Cómo cambio el idioma?',a2:'El juego usa el idioma de tu iPhone. Puedes cambiarlo con el botón 🌐 del menú.',
+ q3:'¿No hay sonido?',a3:'Revisa el botón 🔊 del juego y el volumen del iPhone.',
+ ph:'Política de privacidad',
+ p1:'Bunya en casa no recoge ningún dato sobre ti. El juego no tiene anuncios, ni analítica, ni cuentas, y nunca se conecta a internet.',
+ p2:'Tu progreso se guarda solo en tu dispositivo.',
+ p3:'Si has iniciado sesión en Game Center, tus récords y logros van a Apple y se rigen por la política de privacidad de Apple. Nosotros no recibimos nada.',
+ p4:'El juego pide acceso a Fotos solo para añadir tu tarjeta de resultado cuando decides guardarla. No puede ver tus fotos.',
+ p5:'El juego es apto para niños y tampoco recoge nada de ellos.',
+ pu:'Última actualización: 15 de diciembre de 2026.'},
+'pt-BR':{_n:'Português (Brasil)',t:'Bunya em casa',ll:'Idioma',
+ sh:'Suporte',sp:'Achou um bug ou tem uma ideia? Escreva para a gente: {c}. Diga o modelo do iPhone, a versão do iOS e o que aconteceu.',
+ q1:'Onde está meu progresso?',a1:'Peixinhos, travessuras e roupinhas ficam salvos só no seu iPhone. Se você apagar o jogo, eles somem. O Game Center guarda seus recordes e conquistas na sua conta Apple.',
+ q2:'Como troco o idioma?',a2:'O jogo segue o idioma do iPhone. Dá para trocar no botão 🌐 do menu.',
+ q3:'Sem som?',a3:'Confira o botão 🔊 no jogo e o volume do iPhone.',
+ ph:'Política de privacidade',
+ p1:'Bunya em casa não coleta nenhum dado sobre você. O jogo não tem anúncios, análises nem contas e nunca se conecta à internet.',
+ p2:'Seu progresso fica salvo só no seu aparelho.',
+ p3:'Se você entrou no Game Center, seus recordes e conquistas vão para a Apple e seguem a política de privacidade da Apple. Nós não recebemos nada.',
+ p4:'O jogo pede acesso ao Fotos só para adicionar seu cartão de resultado quando você escolhe salvar. Ele não vê suas fotos.',
+ p5:'O jogo é adequado para crianças e também não coleta nada delas.',
+ pu:'Atualizado em 15 de dezembro de 2026.'},
+fr:{_n:'Français',t:'Bunya à la maison',ll:'Langue',
+ sh:'Assistance',sp:'Un bug ou une idée ? Écris-nous : {c}. Indique le modèle d’iPhone, la version d’iOS et ce qui s’est passé.',
+ q1:'Où est ma progression ?',a1:'Les poissons, les bêtises et les tenues sont enregistrés uniquement sur ton iPhone. Si tu supprimes le jeu, ils disparaissent. Game Center garde tes records et succès dans ton compte Apple.',
+ q2:'Comment changer de langue ?',a2:'Le jeu suit la langue de ton iPhone. Tu peux la changer avec le bouton 🌐 du menu.',
+ q3:'Pas de son ?',a3:'Vérifie le bouton 🔊 dans le jeu et le volume de l’iPhone.',
+ ph:'Politique de confidentialité',
+ p1:'Bunya à la maison ne collecte aucune donnée sur toi. Le jeu n’a ni pub, ni statistiques, ni compte, et ne se connecte jamais à internet.',
+ p2:'Ta progression est enregistrée uniquement sur ton appareil.',
+ p3:'Si tu es connecté à Game Center, tes scores et succès sont envoyés à Apple et relèvent de la politique de confidentialité d’Apple. Nous ne recevons rien.',
+ p4:'Le jeu demande l’accès à Photos uniquement pour ajouter ta carte de score quand tu choisis de l’enregistrer. Il ne voit pas tes photos.',
+ p5:'Le jeu convient aux enfants et ne collecte rien sur eux non plus.',
+ pu:'Dernière mise à jour : 15 décembre 2026.'},
+de:{_n:'Deutsch',t:'Bunya daheim',ll:'Sprache',
+ sh:'Support',sp:'Fehler gefunden oder eine Idee? Schreib uns: {c}. Nenne bitte iPhone-Modell, iOS-Version und was passiert ist.',
+ q1:'Wo ist mein Fortschritt?',a1:'Fische, Streiche und Outfits werden nur auf deinem iPhone gespeichert. Wenn du das Spiel löschst, sind sie weg. Game Center speichert Rekorde und Erfolge in deinem Apple Account.',
+ q2:'Wie ändere ich die Sprache?',a2:'Das Spiel nutzt die Sprache deines iPhones. Mit der 🌐-Taste im Menü kannst du sie wechseln.',
+ q3:'Kein Ton?',a3:'Prüf die 🔊-Taste im Spiel und die Lautstärke des iPhones.',
+ ph:'Datenschutzerklärung',
+ p1:'Bunya daheim erhebt keinerlei Daten über dich. Das Spiel hat keine Werbung, keine Analyse, keine Konten und verbindet sich nie mit dem Internet.',
+ p2:'Dein Fortschritt wird nur auf deinem Gerät gespeichert.',
+ p3:'Wenn du bei Game Center angemeldet bist, gehen deine Punkte und Erfolge an Apple; dafür gilt die Datenschutzrichtlinie von Apple. Wir erhalten nichts.',
+ p4:'Das Spiel fragt nur dann nach Zugriff auf Fotos, wenn du deine Ergebniskarte sichern willst, und kann deine Fotos nicht sehen.',
+ p5:'Das Spiel ist für Kinder geeignet und erhebt auch von ihnen nichts.',
+ pu:'Stand: 15. Dezember 2026.'},
+it:{_n:'Italiano',t:'Bunya a casa',ll:'Lingua',
+ sh:'Assistenza',sp:'Hai trovato un bug o hai un’idea? Scrivici: {c}. Indica il modello di iPhone, la versione di iOS e cosa è successo.',
+ q1:'Dove sono i miei progressi?',a1:'Pesciolini, marachelle e vestiti sono salvati solo sul tuo iPhone. Se elimini il gioco, spariscono. Game Center conserva record e obiettivi nel tuo account Apple.',
+ q2:'Come cambio lingua?',a2:'Il gioco usa la lingua dell’iPhone. Puoi cambiarla con il pulsante 🌐 nel menu.',
+ q3:'Niente audio?',a3:'Controlla il pulsante 🔊 nel gioco e il volume dell’iPhone.',
+ ph:'Informativa sulla privacy',
+ p1:'Bunya a casa non raccoglie alcun dato su di te. Il gioco non ha pubblicità, statistiche o account e non si collega mai a internet.',
+ p2:'I tuoi progressi sono salvati solo sul tuo dispositivo.',
+ p3:'Se hai effettuato l’accesso a Game Center, punteggi e obiettivi vanno ad Apple e sono regolati dall’informativa sulla privacy di Apple. Noi non riceviamo nulla.',
+ p4:'Il gioco chiede l’accesso a Foto solo per aggiungere la scheda del risultato quando scegli di salvarla. Non può vedere le tue foto.',
+ p5:'Il gioco è adatto ai bambini e non raccoglie nulla nemmeno da loro.',
+ pu:'Ultimo aggiornamento: 15 dicembre 2026.'},
+pl:{_n:'Polski',t:'Bunia w domu',ll:'Język',
+ sh:'Pomoc',sp:'Masz błąd albo pomysł? Napisz do nas: {c}. Podaj model iPhone’a, wersję iOS i co się stało.',
+ q1:'Gdzie jest mój postęp?',a1:'Rybki, psoty i stroje są zapisane tylko na Twoim iPhonie. Jeśli usuniesz grę, znikną. Game Center przechowuje rekordy i osiągnięcia na Twoim koncie Apple.',
+ q2:'Jak zmienić język?',a2:'Gra używa języka iPhone’a. Możesz go zmienić przyciskiem 🌐 w menu.',
+ q3:'Brak dźwięku?',a3:'Sprawdź przycisk 🔊 w grze i głośność iPhone’a.',
+ ph:'Polityka prywatności',
+ p1:'Bunia w domu nie zbiera o Tobie żadnych danych. Gra nie ma reklam, analityki ani kont i nigdy nie łączy się z internetem.',
+ p2:'Twój postęp jest zapisany tylko na Twoim urządzeniu.',
+ p3:'Jeśli logujesz się do Game Center, Twoje wyniki i osiągnięcia trafiają do Apple i podlegają polityce prywatności Apple. My nic nie dostajemy.',
+ p4:'Gra prosi o dostęp do Zdjęć tylko po to, by dodać kartę wyniku, gdy sam ją zapisujesz. Nie widzi Twoich zdjęć.',
+ p5:'Gra jest odpowiednia dla dzieci i od nich też niczego nie zbiera.',
+ pu:'Ostatnia aktualizacja: 15 grudnia 2026.'},
+tr:{_n:'Türkçe',t:'Bunya Evde',ll:'Dil',
+ sh:'Destek',sp:'Bir hata mı buldun ya da bir fikrin mi var? Bize yaz: {c}. iPhone modelini, iOS sürümünü ve ne olduğunu belirt.',
+ q1:'İlerlemem nerede?',a1:'Balıklar, yaramazlıklar ve kıyafetler yalnızca iPhone’unda saklanır. Oyunu silersen kaybolurlar. Game Center rekorlarını ve başarımlarını Apple Hesabında tutar.',
+ q2:'Dili nasıl değiştiririm?',a2:'Oyun iPhone’unun dilini kullanır. Menüdeki 🌐 düğmesiyle değiştirebilirsin.',
+ q3:'Ses yok mu?',a3:'Oyundaki 🔊 düğmesini ve iPhone’un ses düzeyini kontrol et.',
+ ph:'Gizlilik politikası',
+ p1:'Bunya Evde hakkında hiçbir veri toplamaz. Oyunda reklam, analiz ya da hesap yoktur ve oyun asla internete bağlanmaz.',
+ p2:'İlerlemen yalnızca cihazında saklanır.',
+ p3:'Game Center’a giriş yaptıysan skorların ve başarımların Apple’a gider ve Apple’ın gizlilik politikasına tabidir. Biz hiçbir şey almayız.',
+ p4:'Oyun, Fotoğraflar erişimini yalnızca sonuç kartını kaydetmeyi seçtiğinde eklemek için ister. Fotoğraflarını göremez.',
+ p5:'Oyun çocuklar için uygundur ve onlardan da hiçbir şey toplamaz.',
+ pu:'Son güncelleme: 15 Aralık 2026.'},
+uk:{_n:'Українська',t:'Буня вдома',ll:'Мова',
+ sh:'Підтримка',sp:'Знайшли помилку чи маєте ідею? Напишіть нам: {c}. Вкажіть модель iPhone, версію iOS і що сталося.',
+ q1:'Де мій прогрес?',a1:'Рибки, бешкети й убрання зберігаються лише на вашому iPhone. Якщо видалити гру, вони зникнуть. Рекорди й досягнення Game Center зберігаються у вашому обліковому записі Apple.',
+ q2:'Як змінити мову?',a2:'Гра бере мову iPhone. Змінити її можна кнопкою 🌐 у меню.',
+ q3:'Немає звуку?',a3:'Перевірте кнопку 🔊 у грі та гучність iPhone.',
+ ph:'Політика конфіденційності',
+ p1:'«Буня вдома» не збирає про вас жодних даних. У грі немає реклами, аналітики й облікових записів, вона не виходить в інтернет.',
+ p2:'Прогрес зберігається лише на вашому пристрої.',
+ p3:'Якщо ви увійшли в Game Center, рекорди й досягнення надсилаються Apple, і на них поширюється політика конфіденційності Apple. Ми нічого не отримуємо.',
+ p4:'Доступ до Фото гра просить лише для того, щоб додати картку результату, коли ви самі її зберігаєте. Ваших фото вона не бачить.',
+ p5:'Гра підходить дітям і в них теж нічого не збирає.',
+ pu:'Оновлено 15 грудня 2026 року.'},
+ja:{_n:'日本語',t:'おうちのブーニャ',ll:'言語',
+ sh:'サポート',sp:'バグを見つけた、またはアイデアがありますか？こちらからご連絡ください：{c}。iPhoneの機種、iOSのバージョン、起きたことを書いてください。',
+ q1:'進行状況はどこに保存されますか？',a1:'おさかな、いたずら、きせかえはお使いのiPhoneにだけ保存されます。ゲームを削除すると消えます。Game Centerの記録と実績はApple Accountに保存されます。',
+ q2:'言語を変えるには？',a2:'ゲームはiPhoneの言語を使います。メニューの🌐ボタンで変更できます。',
+ q3:'音が出ない？',a3:'ゲーム内の🔊ボタンとiPhoneの音量を確認してください。',
+ ph:'プライバシーポリシー',
+ p1:'「おうちのブーニャ」は、あなたに関するデータを一切収集しません。広告、解析、アカウントはなく、インターネットにも接続しません。',
+ p2:'進行状況はお使いのデバイスにだけ保存されます。',
+ p3:'Game Centerにサインインしている場合、スコアと実績はAppleに送られ、Appleのプライバシーポリシーが適用されます。私たちは何も受け取りません。',
+ p4:'写真へのアクセスは、結果カードを保存するときにカードを追加するためだけに求めます。写真を見ることはできません。',
+ p5:'このゲームはお子さまにも適しており、お子さまからも何も収集しません。',
+ pu:'最終更新：2026年12月15日'},
+ko:{_n:'한국어',t:'집순이 부냐',ll:'언어',
+ sh:'고객 지원',sp:'버그를 찾았거나 아이디어가 있나요? 여기로 알려 주세요: {c}. iPhone 모델, iOS 버전, 무슨 일이 있었는지 적어 주세요.',
+ q1:'진행 상황은 어디에 있나요?',a1:'생선, 장난, 옷은 사용자의 iPhone에만 저장돼요. 게임을 삭제하면 사라져요. Game Center 기록과 업적은 Apple 계정에 저장돼요.',
+ q2:'언어는 어떻게 바꾸나요?',a2:'게임은 iPhone 언어를 따라가요. 메뉴의 🌐 버튼으로 바꿀 수 있어요.',
+ q3:'소리가 안 나나요?',a3:'게임 속 🔊 버튼과 iPhone 음량을 확인해 주세요.',
+ ph:'개인정보 처리방침',
+ p1:'집순이 부냐는 사용자에 대한 어떤 데이터도 수집하지 않아요. 광고, 분석, 계정이 없고 인터넷에 연결하지 않아요.',
+ p2:'진행 상황은 사용자의 기기에만 저장돼요.',
+ p3:'Game Center에 로그인한 경우 점수와 업적은 Apple로 전송되며 Apple의 개인정보 처리방침이 적용돼요. 저희는 아무것도 받지 않아요.',
+ p4:'사진 접근 권한은 결과 카드를 저장할 때 카드를 추가하기 위해서만 요청해요. 사진을 볼 수는 없어요.',
+ p5:'어린이에게도 적합한 게임이며 어린이에게서도 아무것도 수집하지 않아요.',
+ pu:'최종 업데이트: 2026년 12월 15일'},
+'zh-Hans':{_n:'简体中文',t:'布妞在家',ll:'语言',
+ sh:'支持',sp:'发现了问题或有好点子？请联系我们：{c}。请写明 iPhone 型号、iOS 版本以及发生了什么。',
+ q1:'我的进度在哪里？',a1:'小鱼干、捣蛋记录和衣服只保存在你的 iPhone 上。删除游戏后它们会消失。Game Center 的纪录和成就保存在你的 Apple 账户中。',
+ q2:'怎么切换语言？',a2:'游戏默认使用 iPhone 的语言，也可以用菜单里的 🌐 按钮切换。',
+ q3:'没有声音？',a3:'请检查游戏里的 🔊 按钮和 iPhone 的音量。',
+ ph:'隐私政策',
+ p1:'《布妞在家》不收集任何关于你的数据。游戏没有广告、没有统计分析、没有账号，也从不联网。',
+ p2:'你的进度只保存在你的设备上。',
+ p3:'如果你登录了 Game Center，你的分数和成就会发送给 Apple，并适用 Apple 的隐私政策。我们不会收到任何信息。',
+ p4:'游戏仅在你选择保存成绩卡片时请求“照片”权限，用于添加该卡片。它看不到你的照片。',
+ p5:'本游戏适合儿童，同样不会收集儿童的任何信息。',
+ pu:'最后更新：2026年12月15日'}
+};
+function pick(){
+ var q=(location.search.match(/[?&]lang=([\w-]+)/)||[])[1];
+ var c=[q].concat(navigator.languages||[navigator.language||'en']);
+ for(var i=0;i<c.length;i++){var l=c[i];if(!l)continue;
+  if(P[l])return l;
+  if(/^zh/i.test(l))return 'zh-Hans';
+  if(/^pt/i.test(l))return 'pt-BR';
+  var b=l.split('-')[0].toLowerCase();if(P[b])return b}
+ return 'en';
+}
+function el(t,s){var e=document.createElement(t);e.textContent=s;return e}
+function render(l){
+ var d=P[l];document.documentElement.lang=l;
+ document.title=d.t+' — '+d.sh+' · '+d.ph;
+ ['t','ll','sh','ph','pu'].forEach(function(k){document.getElementById(k).textContent=d[k]});
+ var sp=document.getElementById('sp'),parts=d.sp.split('{c}');sp.textContent=parts[0];
+ var a=document.createElement('a');a.href=CONTACT;a.textContent=CONTACT.replace(/^https:\/\//,'');a.rel='noopener';
+ sp.appendChild(a);sp.appendChild(document.createTextNode(parts[1]||''));
+ var f=document.getElementById('faq');f.textContent='';
+ [1,2,3].forEach(function(n){f.appendChild(el('h3',d['q'+n]));f.appendChild(el('p',d['a'+n]))});
+ var pp=document.getElementById('pp');pp.textContent='';
+ [1,2,3,4,5].forEach(function(n){pp.appendChild(el('p',d['p'+n]))});
+}
+var S=document.getElementById('lang');
+Object.keys(P).forEach(function(l){var o=el('option',P[l]._n);o.value=l;S.appendChild(o)});
+S.value=pick();render(S.value);
+S.onchange=function(){render(S.value)};
+if(location.hash){var h=document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView()}
+</script>
+</body>
+</html>

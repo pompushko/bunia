@@ -3,7 +3,7 @@
 Этот файл — «память» проекта. Если начинаешь новую сессию с Claude (или другим помощником),
 дай ему прочитать этот файл и `README.md`: тут всё, что обсуждалось, почему так сделано и как устроен код.
 
-Последнее обновление: 15 декабря 2026 (карточка для сторис; случайные события: робот-пылесос, курьер, ночь).
+Последнее обновление: 15 декабря 2026 (тексты App Store на 13 языках, страница поддержки и приватности в `docs/`).
 
 ---
 
@@ -87,10 +87,10 @@
     (`Bunia/GameCenter.swift`), кнопка «🎮 Game Center» в меню и «🏆 Таблица» после игры. Подробности — `gamecenter/README.md`.
 19. «давай выпуск через апп стор, сделай всё что нужно для релиза и паблиша» → ответы: контакт для ревью
     (имя, телефон, email — в App Store Connect → App Review Information, в репозиторий не кладём); страницы поддержки и приватности — артефакт Claude
-    (https://claude.ai/artifact/V1VQJBr4x4t23taRAtbrqS, якоря `#support` и `#privacy`, исходник `appstore/site/index.html`);
+    (https://claude.ai/artifact/V1VQJBr4x4t23taRAtbrqS, якоря `#support` и `#privacy`, исходник в репозиторий не попал; с п. 32 — `docs/index.html`);
     пока только русский, страны где говорят по-русски, игра бесплатная; выпуск автоматически после одобрения; возраст 9+.
     → Сделано в App Store Connect:
-    - метаданные 1.0 (тексты в `appstore/metadata.md`), 6 скриншотов 1206×2622 (`appstore/screenshots/`);
+    - метаданные 1.0 (тексты 1.0 в репозиторий не попали; с 1.0.1 — `appstore/metadata/`), 6 скриншотов 1206×2622 (`appstore/screenshots/`);
     - категория Games → Casual + Family, Content Rights «нет чужого контента», возрастной рейтинг 9+
       (мультяшное насилие «иногда»), App Privacy: «Data Not Collected»;
     - цена $0, 17 стран: RUS BLR UKR KAZ KGZ UZB TJK TKM ARM AZE GEO MDA ISR LVA LTU EST POL;
@@ -193,6 +193,16 @@
     (`save.mute`, новое поле). `#nophaser` — старый путь: осциллятор на каждый звук, с тем же разбросом. +4,6 KB.
     Смоук-тест проверяет звук через Phaser, кнопку 🔊 (Phaser mute и сохранение), фон и `#nophaser`.
     iPhone 15 Pro Max, сезон ny, автопилот: 59,9 FPS, ошибок JS нет, звук разблокирован, 10 буферов, звуки и фон играют.
+32. Тот же запрос, задача «App Store: описания на всех языках и страница поддержки». `appstore/metadata/<локаль>.json` —
+    название, подзаголовок, промо-текст, ключевые слова, описание и «Что нового» 1.0.1 на 13 языках (ru, en-US, es-ES,
+    pt-BR, fr-FR, de-DE, it, pl, tr, uk, ja, ko, zh-Hans). Названия — как в игре («Bunya at Home», «Bunia w domu»,
+    «おうちのブーニャ», «집순이 부냐», «布妞在家»…). `docs/index.html` — поддержка и политика конфиденциальности одной
+    страницей на 13 языках (язык браузера или `?lang=`, `#privacy` — якорь политики), без внешних ресурсов; контакт —
+    константа `CONTACT`, личных данных нет. `tools/check.py` проверяет длины App Store (30/30/170/4000, ключевые слова
+    ≤ 100 байт), что у каждого языка игры есть тексты и язык на странице. Что вносить в App Store Connect —
+    `appstore/README.md`. GitHub Pages для приватного `bunia` на бесплатном тарифе недоступен (API: «Your current plan
+    does not support GitHub Pages»), поэтому сайт ждёт решения владельца: отдельный публичный репозиторий только с
+    сайтом (рекомендация, `CONTACT` уже на его Issues) или GitHub Pro + адрес почты для поддержки.
 
 ---
 
@@ -234,9 +244,11 @@ bunia/
 │   └── prototype-tap.tpl.html — первый прототип (тап по фото), для истории
 ├── CLAUDE.md                  — короткая памятка для Claude Code
 ├── .claude/skills/            — скиллы bunia-dev, bunia-feature, bunia-test, bunia-refactor, bunia-release
+├── appstore/                  — тексты App Store по языкам (metadata/), скриншоты, памятка для App Store Connect
+├── docs/index.html            — страница поддержки и приватности (GitHub Pages), 13 языков
 ├── tools/
 │   ├── build.py               — src/ → Bunia/Game/index.html
-│   ├── check.py               — быстрые проверки без браузера (сборка, синтаксис JS, Game Center)
+│   ├── check.py               — быстрые проверки без браузера (сборка, синтаксис JS, Game Center, словари, тексты App Store)
 │   ├── shot.py                — скриншот режима/сезона/даты (Playwright)
 │   ├── level_test.py          — эталонный тест генератора квартир (level_golden.json)
 │   ├── iphone_test.py         — прогон на подключённом iPhone: сборка, установка, автопилот, FPS, скриншоты
