@@ -1,0 +1,205 @@
+{
+ "_about": "Game Center texts in Polish for App Store Connect. Titles/descriptions must match ach.<id> / ach.<id>.d in src/js/i18n/pl.js (tools/check.py checks). How to enter them: gamecenter/README.md, \"Localization\".",
+ "language": "Polish",
+ "leaderboards": {
+  "bunia.time.classic": {
+   "name": "Najszybsza wygrana: Klasyka"
+  },
+  "bunia.time.owners": {
+   "name": "Najszybsza wygrana: Mama w domu"
+  },
+  "bunia.time.neighbor": {
+   "name": "Najszybsza wygrana: U sąsiada"
+  },
+  "bunia.daily": {
+   "name": "Mieszkanie dnia"
+  },
+  "bunia.score": {
+   "name": "Najlepszy wynik",
+   "suffixSingular": " pkt",
+   "suffixPlural": " pkt"
+  }
+ },
+ "achievements": {
+  "bunia.ach.poke": {
+   "title": "Pierwszy szturchaniec",
+   "preEarnedDescription": "Szturchnij Lizik",
+   "earnedDescription": "Zrobione! Szturchnij Lizik"
+  },
+  "bunia.ach.combo5": {
+   "title": "Kombo-kotka",
+   "preEarnedDescription": "Zrób kombo z 5 psot z rzędu",
+   "earnedDescription": "Zrobione! Zrób kombo z 5 psot z rzędu"
+  },
+  "bunia.ach.rage": {
+   "title": "Do białej gorączki!",
+   "preEarnedDescription": "Doprowadź Lizik do szału",
+   "earnedDescription": "Zrobione! Doprowadź Lizik do szału"
+  },
+  "bunia.ach.rage3": {
+   "title": "Potrójny szał",
+   "preEarnedDescription": "Doprowadź Lizik do szału 3 razy w jednej grze",
+   "earnedDescription": "Zrobione! Doprowadź Lizik do szału 3 razy w jednej grze"
+  },
+  "bunia.ach.drop": {
+   "title": "Brzdęk",
+   "preEarnedDescription": "Zrzuć dowolną rzecz",
+   "earnedDescription": "Zrobione! Zrzuć dowolną rzecz"
+  },
+  "bunia.ach.drop_all": {
+   "title": "Wielkie sprzątanie",
+   "preEarnedDescription": "Zrzuć wszystkie 5 rzeczy w jednej grze",
+   "earnedDescription": "Zrobione! Zrzuć wszystkie 5 rzeczy w jednej grze"
+  },
+  "bunia.ach.counter": {
+   "title": "Rewanż",
+   "preEarnedDescription": "Oddaj złej Lizik",
+   "earnedDescription": "Zrobione! Oddaj złej Lizik"
+  },
+  "bunia.ach.counter3": {
+   "title": "Bokserka",
+   "preEarnedDescription": "Oddaj 3 razy w jednej grze",
+   "earnedDescription": "Zrobione! Oddaj 3 razy w jednej grze"
+  },
+  "bunia.ach.survive": {
+   "title": "Ucieczka",
+   "preEarnedDescription": "Przetrwaj szał Lizik",
+   "earnedDescription": "Zrobione! Przetrwaj szał Lizik"
+  },
+  "bunia.ach.survive_clean": {
+   "title": "Nieuchwytna",
+   "preEarnedDescription": "Przetrwaj pościg bez ani jednego ciosu",
+   "earnedDescription": "Zrobione! Przetrwaj pościg bez ani jednego ciosu"
+  },
+  "bunia.ach.neighbor": {
+   "title": "Cześć, sąsiedzie",
+   "preEarnedDescription": "Doprowadź sąsiada do walenia w ścianę",
+   "earnedDescription": "Zrobione! Doprowadź sąsiada do walenia w ścianę"
+  },
+  "bunia.ach.win": {
+   "title": "Sąsiad wkurzony",
+   "preEarnedDescription": "Wygraj grę",
+   "earnedDescription": "Zrobione! Wygraj grę"
+  },
+  "bunia.ach.win_fast": {
+   "title": "Ekspresowa psota",
+   "preEarnedDescription": "Wygraj w mniej niż 2:30",
+   "earnedDescription": "Zrobione! Wygraj w mniej niż 2:30"
+  },
+  "bunia.ach.win_full": {
+   "title": "Bez zadrapania",
+   "preEarnedDescription": "Wygraj, nie tracąc ani jednego życia",
+   "earnedDescription": "Zrobione! Wygraj, nie tracąc ani jednego życia"
+  },
+  "bunia.ach.angel": {
+   "title": "Aniołek",
+   "preEarnedDescription": "Myj się, gdy Mama patrzy",
+   "earnedDescription": "Zrobione! Myj się, gdy Mama patrzy"
+  },
+  "bunia.ach.frame_lizik": {
+   "title": "Wrobiona",
+   "preEarnedDescription": "Mama przyłapuje złą Lizik i ją beszta",
+   "earnedDescription": "Zrobione! Mama przyłapuje złą Lizik i ją beszta"
+  },
+  "bunia.ach.dare": {
+   "title": "Tupet",
+   "preEarnedDescription": "Napsoć za plecami Mamy",
+   "earnedDescription": "Zrobione! Napsoć za plecami Mamy"
+  },
+  "bunia.ach.owner_win": {
+   "title": "Mama nic nie wie",
+   "preEarnedDescription": "Wygraj w trybie „Mama w domu”",
+   "earnedDescription": "Zrobione! Wygraj w trybie „Mama w domu”"
+  },
+  "bunia.ach.owner_clean": {
+   "title": "Idealne alibi",
+   "preEarnedDescription": "Wygraj przy Mamie bez ani jednej uwagi",
+   "earnedDescription": "Zrobione! Wygraj przy Mamie bez ani jednej uwagi"
+  },
+  "bunia.ach.tree": {
+   "title": "Wesołych Świąt!",
+   "preEarnedDescription": "Przewróć choinkę (grudzień i styczeń)",
+   "earnedDescription": "Zrobione! Przewróć choinkę (grudzień i styczeń)"
+  },
+  "bunia.ach.roll": {
+   "title": "Papierowa zadyma",
+   "preEarnedDescription": "Rozwiń papier toaletowy w łazience",
+   "earnedDescription": "Zrobione! Rozwiń papier toaletowy w łazience"
+  },
+  "bunia.ach.slippers": {
+   "title": "Koniec kapci",
+   "preEarnedDescription": "Rozrzuć kapcie w przedpokoju",
+   "earnedDescription": "Zrobione! Rozrzuć kapcie w przedpokoju"
+  },
+  "bunia.ach.daily": {
+   "title": "Mieszkanie dnia",
+   "preEarnedDescription": "Wygraj „Mieszkanie dnia”",
+   "earnedDescription": "Zrobione! Wygraj „Mieszkanie dnia”"
+  },
+  "bunia.ach.streak3": {
+   "title": "Trzy dni z rzędu",
+   "preEarnedDescription": "Wygrywaj „Mieszkanie dnia” 3 dni z rzędu (prezent: szalik)",
+   "earnedDescription": "Zrobione! Wygrywaj „Mieszkanie dnia” 3 dni z rzędu (prezent: szalik)"
+  },
+  "bunia.ach.aqua": {
+   "title": "Na ryby",
+   "preEarnedDescription": "Złów rybkę w akwarium (+🐟 do skarbonki)",
+   "earnedDescription": "Zrobione! Złów rybkę w akwarium (+🐟 do skarbonki)"
+  },
+  "bunia.ach.fisher": {
+   "title": "Rybaczka",
+   "preEarnedDescription": "Złów 3 rybki w jednej grze",
+   "earnedDescription": "Zrobione! Złów 3 rybki w jednej grze"
+  },
+  "bunia.ach.pigeons": {
+   "title": "Postrach gołębi",
+   "preEarnedDescription": "Przepłosz 5 gołębi na balkonie w jednej grze",
+   "earnedDescription": "Zrobione! Przepłosz 5 gołębi na balkonie w jednej grze"
+  },
+  "bunia.ach.season": {
+   "title": "Świąteczna demolka",
+   "preEarnedDescription": "Zrzuć świąteczną ozdobę (dynia, cukierki, bukiet)",
+   "earnedDescription": "Zrobione! Zrzuć świąteczną ozdobę (dynia, cukierki, bukiet)"
+  },
+  "bunia.ach.upstairs": {
+   "title": "Piętro wyżej",
+   "preEarnedDescription": "Wejdź po schodach w dwupoziomowym mieszkaniu",
+   "earnedDescription": "Zrobione! Wejdź po schodach w dwupoziomowym mieszkaniu"
+  },
+  "bunia.ach.visit": {
+   "title": "Nieproszony gość",
+   "preEarnedDescription": "Wkurz sąsiada w jego własnym mieszkaniu",
+   "earnedDescription": "Zrobione! Wkurz sąsiada w jego własnym mieszkaniu"
+  },
+  "bunia.ach.visit_clean": {
+   "title": "Duch",
+   "preEarnedDescription": "Wygraj u sąsiada bez ani jednej uwagi",
+   "earnedDescription": "Zrobione! Wygraj u sąsiada bez ani jednej uwagi"
+  },
+  "bunia.ach.explorer": {
+   "title": "Parapetówka",
+   "preEarnedDescription": "Odwiedź 10 różnych mieszkań",
+   "earnedDescription": "Zrobione! Odwiedź 10 różnych mieszkań"
+  },
+  "bunia.ach.groom": {
+   "title": "Czas na urodę",
+   "preEarnedDescription": "Umyj się (postój 4 sekundy)",
+   "earnedDescription": "Zrobione! Umyj się (postój 4 sekundy)"
+  },
+  "bunia.ach.groom_near": {
+   "title": "Bezczelność",
+   "preEarnedDescription": "Myj się obok śpiącej Lizik",
+   "earnedDescription": "Zrobione! Myj się obok śpiącej Lizik"
+  },
+  "bunia.ach.nap": {
+   "title": "Drzemka",
+   "preEarnedDescription": "Zaśnij w trakcie gry",
+   "earnedDescription": "Zrobione! Zaśnij w trakcie gry"
+  },
+  "bunia.ach.climb_all": {
+   "title": "Zdobywczyni szczytów",
+   "preEarnedDescription": "Wejdź na wszystkie wysokie miejsca w mieszkaniu w jednej grze",
+   "earnedDescription": "Zrobione! Wejdź na wszystkie wysokie miejsca w mieszkaniu w jednej grze"
+  }
+ }
+}

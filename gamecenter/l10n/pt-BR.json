@@ -1,0 +1,205 @@
+{
+ "_about": "Textos do Game Center em português do Brasil para o App Store Connect. Títulos e descrições devem ser iguais a ach.<id> / ach.<id>.d em src/js/i18n/pt-BR.js (o tools/check.py confere). Como cadastrar: gamecenter/README.md, \"Localization\".",
+ "language": "Portuguese (Brazil)",
+ "leaderboards": {
+  "bunia.time.classic": {
+   "name": "Vitória mais rápida: Clássico"
+  },
+  "bunia.time.owners": {
+   "name": "Vitória mais rápida: Mamãe em casa"
+  },
+  "bunia.time.neighbor": {
+   "name": "Vitória mais rápida: Casa do vizinho"
+  },
+  "bunia.daily": {
+   "name": "Apê do dia"
+  },
+  "bunia.score": {
+   "name": "Recorde de pontos",
+   "suffixSingular": " ponto",
+   "suffixPlural": " pontos"
+  }
+ },
+ "achievements": {
+  "bunia.ach.poke": {
+   "title": "Primeira cutucada",
+   "preEarnedDescription": "Cutucar a Lizik",
+   "earnedDescription": "Feito! Cutucar a Lizik"
+  },
+  "bunia.ach.combo5": {
+   "title": "Gata combo",
+   "preEarnedDescription": "Fazer um combo de 5 travessuras",
+   "earnedDescription": "Feito! Fazer um combo de 5 travessuras"
+  },
+  "bunia.ach.rage": {
+   "title": "Tirei do sério!",
+   "preEarnedDescription": "Deixar a Lizik furiosa",
+   "earnedDescription": "Feito! Deixar a Lizik furiosa"
+  },
+  "bunia.ach.rage3": {
+   "title": "Encrenca tripla",
+   "preEarnedDescription": "Deixar a Lizik furiosa 3 vezes numa partida",
+   "earnedDescription": "Feito! Deixar a Lizik furiosa 3 vezes numa partida"
+  },
+  "bunia.ach.drop": {
+   "title": "Cabrum",
+   "preEarnedDescription": "Derrubar qualquer coisa",
+   "earnedDescription": "Feito! Derrubar qualquer coisa"
+  },
+  "bunia.ach.drop_all": {
+   "title": "Faxina geral",
+   "preEarnedDescription": "Derrubar as 5 coisas numa partida",
+   "earnedDescription": "Feito! Derrubar as 5 coisas numa partida"
+  },
+  "bunia.ach.counter": {
+   "title": "Troco",
+   "preEarnedDescription": "Revidar contra a Lizik brava",
+   "earnedDescription": "Feito! Revidar contra a Lizik brava"
+  },
+  "bunia.ach.counter3": {
+   "title": "Boxeadora",
+   "preEarnedDescription": "Revidar 3 vezes numa partida",
+   "earnedDescription": "Feito! Revidar 3 vezes numa partida"
+  },
+  "bunia.ach.survive": {
+   "title": "Escapei",
+   "preEarnedDescription": "Aguentar a fúria da Lizik",
+   "earnedDescription": "Feito! Aguentar a fúria da Lizik"
+  },
+  "bunia.ach.survive_clean": {
+   "title": "Intocável",
+   "preEarnedDescription": "Sobreviver a uma perseguição sem levar nenhum golpe",
+   "earnedDescription": "Feito! Sobreviver a uma perseguição sem levar nenhum golpe"
+  },
+  "bunia.ach.neighbor": {
+   "title": "Oi, vizinho",
+   "preEarnedDescription": "Fazer o vizinho bater na parede",
+   "earnedDescription": "Feito! Fazer o vizinho bater na parede"
+  },
+  "bunia.ach.win": {
+   "title": "Vizinho surtado",
+   "preEarnedDescription": "Vencer uma partida",
+   "earnedDescription": "Feito! Vencer uma partida"
+  },
+  "bunia.ach.win_fast": {
+   "title": "Travessura expressa",
+   "preEarnedDescription": "Vencer em menos de 2:30",
+   "earnedDescription": "Feito! Vencer em menos de 2:30"
+  },
+  "bunia.ach.win_full": {
+   "title": "Nem um arranhão",
+   "preEarnedDescription": "Vencer sem perder nenhuma vida",
+   "earnedDescription": "Feito! Vencer sem perder nenhuma vida"
+  },
+  "bunia.ach.angel": {
+   "title": "Anjinho",
+   "preEarnedDescription": "Se lamber enquanto a Mamãe olha",
+   "earnedDescription": "Feito! Se lamber enquanto a Mamãe olha"
+  },
+  "bunia.ach.frame_lizik": {
+   "title": "A culpa é dela",
+   "preEarnedDescription": "A Mamãe pega a Lizik brava e dá bronca nela",
+   "earnedDescription": "Feito! A Mamãe pega a Lizik brava e dá bronca nela"
+  },
+  "bunia.ach.dare": {
+   "title": "Ousadia",
+   "preEarnedDescription": "Aprontar pelas costas da Mamãe",
+   "earnedDescription": "Feito! Aprontar pelas costas da Mamãe"
+  },
+  "bunia.ach.owner_win": {
+   "title": "Mamãe nem sabe",
+   "preEarnedDescription": "Vencer no modo “Mamãe em casa”",
+   "earnedDescription": "Feito! Vencer no modo “Mamãe em casa”"
+  },
+  "bunia.ach.owner_clean": {
+   "title": "Álibi perfeito",
+   "preEarnedDescription": "Vencer com a Mamãe em casa sem levar nenhuma bronca",
+   "earnedDescription": "Feito! Vencer com a Mamãe em casa sem levar nenhuma bronca"
+  },
+  "bunia.ach.tree": {
+   "title": "Feliz Natal!",
+   "preEarnedDescription": "Derrubar a árvore de Natal (dezembro e janeiro)",
+   "earnedDescription": "Feito! Derrubar a árvore de Natal (dezembro e janeiro)"
+  },
+  "bunia.ach.roll": {
+   "title": "Rolou!",
+   "preEarnedDescription": "Desenrolar o papel higiênico no banheiro",
+   "earnedDescription": "Feito! Desenrolar o papel higiênico no banheiro"
+  },
+  "bunia.ach.slippers": {
+   "title": "Adeus, chinelos",
+   "preEarnedDescription": "Espalhar os chinelos na entrada",
+   "earnedDescription": "Feito! Espalhar os chinelos na entrada"
+  },
+  "bunia.ach.daily": {
+   "title": "Apê do dia",
+   "preEarnedDescription": "Vencer o Apê do dia",
+   "earnedDescription": "Feito! Vencer o Apê do dia"
+  },
+  "bunia.ach.streak3": {
+   "title": "Três seguidas",
+   "preEarnedDescription": "Vencer o Apê do dia 3 dias seguidos (presente: um cachecol)",
+   "earnedDescription": "Feito! Vencer o Apê do dia 3 dias seguidos (presente: um cachecol)"
+  },
+  "bunia.ach.aqua": {
+   "title": "Pescaria",
+   "preEarnedDescription": "Pescar um peixe do aquário (+🐟 pro cofrinho)",
+   "earnedDescription": "Feito! Pescar um peixe do aquário (+🐟 pro cofrinho)"
+  },
+  "bunia.ach.fisher": {
+   "title": "Gata pescadora",
+   "preEarnedDescription": "Pescar 3 peixes numa partida",
+   "earnedDescription": "Feito! Pescar 3 peixes numa partida"
+  },
+  "bunia.ach.pigeons": {
+   "title": "Terror dos pombos",
+   "preEarnedDescription": "Espantar 5 pombos na varanda numa partida",
+   "earnedDescription": "Feito! Espantar 5 pombos na varanda numa partida"
+  },
+  "bunia.ach.season": {
+   "title": "Festa da bagunça",
+   "preEarnedDescription": "Derrubar um enfeite de festa (abóbora, doces, flores)",
+   "earnedDescription": "Feito! Derrubar um enfeite de festa (abóbora, doces, flores)"
+  },
+  "bunia.ach.upstairs": {
+   "title": "Lá em cima",
+   "preEarnedDescription": "Subir a escada num apê de dois andares",
+   "earnedDescription": "Feito! Subir a escada num apê de dois andares"
+  },
+  "bunia.ach.visit": {
+   "title": "Visita surpresa",
+   "preEarnedDescription": "Tirar o vizinho do sério no apê dele",
+   "earnedDescription": "Feito! Tirar o vizinho do sério no apê dele"
+  },
+  "bunia.ach.visit_clean": {
+   "title": "Fantasma",
+   "preEarnedDescription": "Vencer na casa do vizinho sem levar nenhuma bronca",
+   "earnedDescription": "Feito! Vencer na casa do vizinho sem levar nenhuma bronca"
+  },
+  "bunia.ach.explorer": {
+   "title": "Casa nova",
+   "preEarnedDescription": "Visitar 10 apês diferentes",
+   "earnedDescription": "Feito! Visitar 10 apês diferentes"
+  },
+  "bunia.ach.groom": {
+   "title": "Hora da beleza",
+   "preEarnedDescription": "Se lamber (ficar parada por 4 segundos)",
+   "earnedDescription": "Feito! Se lamber (ficar parada por 4 segundos)"
+  },
+  "bunia.ach.groom_near": {
+   "title": "Cara de pau",
+   "preEarnedDescription": "Se lamber do lado da Lizik dormindo",
+   "earnedDescription": "Feito! Se lamber do lado da Lizik dormindo"
+  },
+  "bunia.ach.nap": {
+   "title": "Soneca",
+   "preEarnedDescription": "Dormir no meio da partida",
+   "earnedDescription": "Feito! Dormir no meio da partida"
+  },
+  "bunia.ach.climb_all": {
+   "title": "Alpinista",
+   "preEarnedDescription": "Subir em todos os lugares altos do apê numa partida",
+   "earnedDescription": "Feito! Subir em todos os lugares altos do apê numa partida"
+  }
+ }
+}

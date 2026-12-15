@@ -1,0 +1,205 @@
+{
+ "_about": "Game Center texts in Turkish for App Store Connect. Titles/descriptions must match ach.<id> / ach.<id>.d in src/js/i18n/tr.js (tools/check.py checks). How to enter them: gamecenter/README.md, \"Localization\".",
+ "language": "Turkish",
+ "leaderboards": {
+  "bunia.time.classic": {
+   "name": "En Hızlı Galibiyet: Klasik"
+  },
+  "bunia.time.owners": {
+   "name": "En Hızlı Galibiyet: Anne Evde"
+  },
+  "bunia.time.neighbor": {
+   "name": "En Hızlı Galibiyet: Komşuya"
+  },
+  "bunia.daily": {
+   "name": "Günün Dairesi"
+  },
+  "bunia.score": {
+   "name": "En Yüksek Skor",
+   "suffixSingular": " puan",
+   "suffixPlural": " puan"
+  }
+ },
+ "achievements": {
+  "bunia.ach.poke": {
+   "title": "İlk Dürtme",
+   "preEarnedDescription": "Lizik'i dürt",
+   "earnedDescription": "Başardın! Lizik'i dürt"
+  },
+  "bunia.ach.combo5": {
+   "title": "Kombo Kedi",
+   "preEarnedDescription": "Arka arkaya 5 yaramazlıkla kombo yap",
+   "earnedDescription": "Başardın! Arka arkaya 5 yaramazlıkla kombo yap"
+  },
+  "bunia.ach.rage": {
+   "title": "Kızdırdın!",
+   "preEarnedDescription": "Lizik'i çıldırt",
+   "earnedDescription": "Başardın! Lizik'i çıldırt"
+  },
+  "bunia.ach.rage3": {
+   "title": "Üçlü Bela",
+   "preEarnedDescription": "Bir oyunda Lizik'i 3 kez çıldırt",
+   "earnedDescription": "Başardın! Bir oyunda Lizik'i 3 kez çıldırt"
+  },
+  "bunia.ach.drop": {
+   "title": "Şangır",
+   "preEarnedDescription": "Herhangi bir eşyayı düşür",
+   "earnedDescription": "Başardın! Herhangi bir eşyayı düşür"
+  },
+  "bunia.ach.drop_all": {
+   "title": "Büyük Temizlik",
+   "preEarnedDescription": "Bir oyunda 5 eşyanın hepsini düşür",
+   "earnedDescription": "Başardın! Bir oyunda 5 eşyanın hepsini düşür"
+  },
+  "bunia.ach.counter": {
+   "title": "Rövanş",
+   "preEarnedDescription": "Kızgın Lizik'e karşılık ver",
+   "earnedDescription": "Başardın! Kızgın Lizik'e karşılık ver"
+  },
+  "bunia.ach.counter3": {
+   "title": "Boksör",
+   "preEarnedDescription": "Bir oyunda 3 kez karşılık ver",
+   "earnedDescription": "Başardın! Bir oyunda 3 kez karşılık ver"
+  },
+  "bunia.ach.survive": {
+   "title": "Paçayı Kurtardı",
+   "preEarnedDescription": "Lizik'in öfkesini atlat",
+   "earnedDescription": "Başardın! Lizik'in öfkesini atlat"
+  },
+  "bunia.ach.survive_clean": {
+   "title": "Dokunulmaz",
+   "preEarnedDescription": "Kovalamacayı tek darbe almadan atlat",
+   "earnedDescription": "Başardın! Kovalamacayı tek darbe almadan atlat"
+  },
+  "bunia.ach.neighbor": {
+   "title": "Merhaba Komşu",
+   "preEarnedDescription": "Komşuya duvarı yumruklat",
+   "earnedDescription": "Başardın! Komşuya duvarı yumruklat"
+  },
+  "bunia.ach.win": {
+   "title": "Komşu Çıldırdı",
+   "preEarnedDescription": "Bir oyun kazan",
+   "earnedDescription": "Başardın! Bir oyun kazan"
+  },
+  "bunia.ach.win_fast": {
+   "title": "Hızlı Yaramaz",
+   "preEarnedDescription": "2:30'dan kısa sürede kazan",
+   "earnedDescription": "Başardın! 2:30'dan kısa sürede kazan"
+  },
+  "bunia.ach.win_full": {
+   "title": "Tek Çizik Yok",
+   "preEarnedDescription": "Hiç can kaybetmeden kazan",
+   "earnedDescription": "Başardın! Hiç can kaybetmeden kazan"
+  },
+  "bunia.ach.angel": {
+   "title": "Melekçik",
+   "preEarnedDescription": "Anne bakarken kendini temizle",
+   "earnedDescription": "Başardın! Anne bakarken kendini temizle"
+  },
+  "bunia.ach.frame_lizik": {
+   "title": "Tuzak",
+   "preEarnedDescription": "Anne kızgın Lizik'i yakalayıp azarlar",
+   "earnedDescription": "Başardın! Anne kızgın Lizik'i yakalayıp azarlar"
+  },
+  "bunia.ach.dare": {
+   "title": "Cüret",
+   "preEarnedDescription": "Annenin arkasından yaramazlık yap",
+   "earnedDescription": "Başardın! Annenin arkasından yaramazlık yap"
+  },
+  "bunia.ach.owner_win": {
+   "title": "Annenin Haberi Yok",
+   "preEarnedDescription": "“Anne Evde” modunda kazan",
+   "earnedDescription": "Başardın! “Anne Evde” modunda kazan"
+  },
+  "bunia.ach.owner_clean": {
+   "title": "Sağlam Mazeret",
+   "preEarnedDescription": "Anne evdeyken tek uyarı almadan kazan",
+   "earnedDescription": "Başardın! Anne evdeyken tek uyarı almadan kazan"
+  },
+  "bunia.ach.tree": {
+   "title": "Mutlu Yıllar!",
+   "preEarnedDescription": "Yılbaşı ağacını devir (aralık ve ocak)",
+   "earnedDescription": "Başardın! Yılbaşı ağacını devir (aralık ve ocak)"
+  },
+  "bunia.ach.roll": {
+   "title": "Rulo Rulo",
+   "preEarnedDescription": "Banyoda tuvalet kağıdını aç",
+   "earnedDescription": "Başardın! Banyoda tuvalet kağıdını aç"
+  },
+  "bunia.ach.slippers": {
+   "title": "Terlik Avcısı",
+   "preEarnedDescription": "Antredeki terlikleri dağıt",
+   "earnedDescription": "Başardın! Antredeki terlikleri dağıt"
+  },
+  "bunia.ach.daily": {
+   "title": "Günün Dairesi",
+   "preEarnedDescription": "Günün Dairesi'ni kazan",
+   "earnedDescription": "Başardın! Günün Dairesi'ni kazan"
+  },
+  "bunia.ach.streak3": {
+   "title": "Üst Üste Üç",
+   "preEarnedDescription": "Günün Dairesi'ni 3 gün üst üste kazan (hediye: atkı)",
+   "earnedDescription": "Başardın! Günün Dairesi'ni 3 gün üst üste kazan (hediye: atkı)"
+  },
+  "bunia.ach.aqua": {
+   "title": "Balık Avı",
+   "preEarnedDescription": "Akvaryumdan balık yakala (+🐟 kumbaraya)",
+   "earnedDescription": "Başardın! Akvaryumdan balık yakala (+🐟 kumbaraya)"
+  },
+  "bunia.ach.fisher": {
+   "title": "Balıkçı Kedi",
+   "preEarnedDescription": "Bir oyunda 3 balık yakala",
+   "earnedDescription": "Başardın! Bir oyunda 3 balık yakala"
+  },
+  "bunia.ach.pigeons": {
+   "title": "Güvercin Paniği",
+   "preEarnedDescription": "Bir oyunda balkondaki 5 güvercini kaçır",
+   "earnedDescription": "Başardın! Bir oyunda balkondaki 5 güvercini kaçır"
+  },
+  "bunia.ach.season": {
+   "title": "Şenlik Yıkımı",
+   "preEarnedDescription": "Bir özel gün süsünü devir (balkabağı, şeker, buket)",
+   "earnedDescription": "Başardın! Bir özel gün süsünü devir (balkabağı, şeker, buket)"
+  },
+  "bunia.ach.upstairs": {
+   "title": "Üst Kat",
+   "preEarnedDescription": "Dubleks dairede merdivenden çık",
+   "earnedDescription": "Başardın! Dubleks dairede merdivenden çık"
+  },
+  "bunia.ach.visit": {
+   "title": "Davetsiz Misafir",
+   "preEarnedDescription": "Komşuyu kendi evinde çıldırt",
+   "earnedDescription": "Başardın! Komşuyu kendi evinde çıldırt"
+  },
+  "bunia.ach.visit_clean": {
+   "title": "Hayalet",
+   "preEarnedDescription": "Komşuda tek uyarı almadan kazan",
+   "earnedDescription": "Başardın! Komşuda tek uyarı almadan kazan"
+  },
+  "bunia.ach.explorer": {
+   "title": "Ev Hayırlı Olsun",
+   "preEarnedDescription": "10 farklı daireyi gez",
+   "earnedDescription": "Başardın! 10 farklı daireyi gez"
+  },
+  "bunia.ach.groom": {
+   "title": "Güzellik Vakti",
+   "preEarnedDescription": "Kendini temizle (4 saniye kıpırdama)",
+   "earnedDescription": "Başardın! Kendini temizle (4 saniye kıpırdama)"
+  },
+  "bunia.ach.groom_near": {
+   "title": "Pişkin",
+   "preEarnedDescription": "Uyuyan Lizik'in yanında kendini temizle",
+   "earnedDescription": "Başardın! Uyuyan Lizik'in yanında kendini temizle"
+  },
+  "bunia.ach.nap": {
+   "title": "Şekerleme",
+   "preEarnedDescription": "Oyunun ortasında uyuya kal",
+   "earnedDescription": "Başardın! Oyunun ortasında uyuya kal"
+  },
+  "bunia.ach.climb_all": {
+   "title": "Zirve Avcısı",
+   "preEarnedDescription": "Bir oyunda dairedeki tüm yüksek yerlere tırman",
+   "earnedDescription": "Başardın! Bir oyunda dairedeki tüm yüksek yerlere tırman"
+  }
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "_about": "Game Center texts in Chinese (Simplified) for App Store Connect. Titles/descriptions must match ach.<id> / ach.<id>.d in src/js/i18n/zh-Hans.js (tools/check.py checks). How to enter them: gamecenter/README.md, \"Localization\".",
+ "language": "Chinese (Simplified)",
+ "leaderboards": {
+  "bunia.time.classic": {
+   "name": "最快获胜：经典"
+  },
+  "bunia.time.owners": {
+   "name": "最快获胜：铲屎官在家"
+  },
+  "bunia.time.neighbor": {
+   "name": "最快获胜：去邻居家"
+  },
+  "bunia.daily": {
+   "name": "今日公寓"
+  },
+  "bunia.score": {
+   "name": "最高分",
+   "suffixSingular": "分",
+   "suffixPlural": "分"
+  }
+ },
+ "achievements": {
+  "bunia.ach.poke": {
+   "title": "初次招惹",
+   "preEarnedDescription": "惹一下莉齐",
+   "earnedDescription": "已达成！惹一下莉齐"
+  },
+  "bunia.ach.combo5": {
+   "title": "连击猫",
+   "preEarnedDescription": "连续捣蛋5次打出连击",
+   "earnedDescription": "已达成！连续捣蛋5次打出连击"
+  },
+  "bunia.ach.rage": {
+   "title": "惹毛了！",
+   "preEarnedDescription": "把莉齐惹毛",
+   "earnedDescription": "已达成！把莉齐惹毛"
+  },
+  "bunia.ach.rage3": {
+   "title": "三连惹毛",
+   "preEarnedDescription": "一局内把莉齐惹毛3次",
+   "earnedDescription": "已达成！一局内把莉齐惹毛3次"
+  },
+  "bunia.ach.drop": {
+   "title": "哐当",
+   "preEarnedDescription": "推下任意东西",
+   "earnedDescription": "已达成！推下任意东西"
+  },
+  "bunia.ach.drop_all": {
+   "title": "大扫除",
+   "preEarnedDescription": "一局内推下全部5件东西",
+   "earnedDescription": "已达成！一局内推下全部5件东西"
+  },
+  "bunia.ach.counter": {
+   "title": "还手",
+   "preEarnedDescription": "对生气的莉齐还手",
+   "earnedDescription": "已达成！对生气的莉齐还手"
+  },
+  "bunia.ach.counter3": {
+   "title": "拳击手",
+   "preEarnedDescription": "一局内还手3次",
+   "earnedDescription": "已达成！一局内还手3次"
+  },
+  "bunia.ach.survive": {
+   "title": "成功逃脱",
+   "preEarnedDescription": "熬过莉齐的怒火",
+   "earnedDescription": "已达成！熬过莉齐的怒火"
+  },
+  "bunia.ach.survive_clean": {
+   "title": "抓不到我",
+   "preEarnedDescription": "被追时一下都没挨打",
+   "earnedDescription": "已达成！被追时一下都没挨打"
+  },
+  "bunia.ach.neighbor": {
+   "title": "大爷你好",
+   "preEarnedDescription": "让邻居大爷捶墙",
+   "earnedDescription": "已达成！让邻居大爷捶墙"
+  },
+  "bunia.ach.win": {
+   "title": "气疯大爷",
+   "preEarnedDescription": "赢一局",
+   "earnedDescription": "已达成！赢一局"
+  },
+  "bunia.ach.win_fast": {
+   "title": "极速捣蛋",
+   "preEarnedDescription": "2:30内获胜",
+   "earnedDescription": "已达成！2:30内获胜"
+  },
+  "bunia.ach.win_full": {
+   "title": "毫发无伤",
+   "preEarnedDescription": "一条命都不丢获胜",
+   "earnedDescription": "已达成！一条命都不丢获胜"
+  },
+  "bunia.ach.angel": {
+   "title": "小乖乖",
+   "preEarnedDescription": "铲屎官看着时舔毛",
+   "earnedDescription": "已达成！铲屎官看着时舔毛"
+  },
+  "bunia.ach.frame_lizik": {
+   "title": "甩锅",
+   "preEarnedDescription": "铲屎官撞见生气的莉齐并骂了她",
+   "earnedDescription": "已达成！铲屎官撞见生气的莉齐并骂了她"
+  },
+  "bunia.ach.dare": {
+   "title": "偷偷捣蛋",
+   "preEarnedDescription": "在铲屎官背后捣蛋",
+   "earnedDescription": "已达成！在铲屎官背后捣蛋"
+  },
+  "bunia.ach.owner_win": {
+   "title": "铲屎官啥也不知道",
+   "preEarnedDescription": "在“铲屎官在家”模式获胜",
+   "earnedDescription": "已达成！在“铲屎官在家”模式获胜"
+  },
+  "bunia.ach.owner_clean": {
+   "title": "完美不在场证明",
+   "preEarnedDescription": "铲屎官在家时零警告获胜",
+   "earnedDescription": "已达成！铲屎官在家时零警告获胜"
+  },
+  "bunia.ach.tree": {
+   "title": "圣诞快乐！",
+   "preEarnedDescription": "推倒圣诞树（12月和1月）",
+   "earnedDescription": "已达成！推倒圣诞树（12月和1月）"
+  },
+  "bunia.ach.roll": {
+   "title": "卷纸滚滚",
+   "preEarnedDescription": "在浴室扯开卷纸",
+   "earnedDescription": "已达成！在浴室扯开卷纸"
+  },
+  "bunia.ach.slippers": {
+   "title": "拖鞋大劫",
+   "preEarnedDescription": "在门厅把拖鞋扔得到处都是",
+   "earnedDescription": "已达成！在门厅把拖鞋扔得到处都是"
+  },
+  "bunia.ach.daily": {
+   "title": "今日公寓",
+   "preEarnedDescription": "赢下“今日公寓”",
+   "earnedDescription": "已达成！赢下“今日公寓”"
+  },
+  "bunia.ach.streak3": {
+   "title": "连胜三天",
+   "preEarnedDescription": "连续3天赢下“今日公寓”（礼物：围巾）",
+   "earnedDescription": "已达成！连续3天赢下“今日公寓”（礼物：围巾）"
+  },
+  "bunia.ach.aqua": {
+   "title": "捞鱼",
+   "preEarnedDescription": "从鱼缸里抓一条小鱼（🐟 存进小金库）",
+   "earnedDescription": "已达成！从鱼缸里抓一条小鱼（🐟 存进小金库）"
+  },
+  "bunia.ach.fisher": {
+   "title": "捕鱼猫",
+   "preEarnedDescription": "一局内抓3条小鱼",
+   "earnedDescription": "已达成！一局内抓3条小鱼"
+  },
+  "bunia.ach.pigeons": {
+   "title": "鸽子克星",
+   "preEarnedDescription": "一局内吓跑阳台上的5只鸽子",
+   "earnedDescription": "已达成！一局内吓跑阳台上的5只鸽子"
+  },
+  "bunia.ach.season": {
+   "title": "节日大破坏",
+   "preEarnedDescription": "推下节日装饰（南瓜、糖果、花束）",
+   "earnedDescription": "已达成！推下节日装饰（南瓜、糖果、花束）"
+  },
+  "bunia.ach.upstairs": {
+   "title": "上二楼",
+   "preEarnedDescription": "在复式公寓里爬楼梯",
+   "earnedDescription": "已达成！在复式公寓里爬楼梯"
+  },
+  "bunia.ach.visit": {
+   "title": "不速之客",
+   "preEarnedDescription": "在邻居大爷家把他气疯",
+   "earnedDescription": "已达成！在邻居大爷家把他气疯"
+  },
+  "bunia.ach.visit_clean": {
+   "title": "幽灵",
+   "preEarnedDescription": "在邻居家零警告获胜",
+   "earnedDescription": "已达成！在邻居家零警告获胜"
+  },
+  "bunia.ach.explorer": {
+   "title": "乔迁之喜",
+   "preEarnedDescription": "去过10个不同的公寓",
+   "earnedDescription": "已达成！去过10个不同的公寓"
+  },
+  "bunia.ach.groom": {
+   "title": "美容时间",
+   "preEarnedDescription": "舔毛（静止4秒）",
+   "earnedDescription": "已达成！舔毛（静止4秒）"
+  },
+  "bunia.ach.groom_near": {
+   "title": "厚脸皮",
+   "preEarnedDescription": "在熟睡的莉齐旁边舔毛",
+   "earnedDescription": "已达成！在熟睡的莉齐旁边舔毛"
+  },
+  "bunia.ach.nap": {
+   "title": "午睡时间",
+   "preEarnedDescription": "游戏中途睡着",
+   "earnedDescription": "已达成！游戏中途睡着"
+  },
+  "bunia.ach.climb_all": {
+   "title": "登高达人",
+   "preEarnedDescription": "一局内爬上公寓里所有高处",
+   "earnedDescription": "已达成！一局内爬上公寓里所有高处"
+  }
+ }
+}

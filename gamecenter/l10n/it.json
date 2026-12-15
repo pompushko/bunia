@@ -1,0 +1,205 @@
+{
+ "_about": "Testi di Game Center in italiano per App Store Connect. Titoli e descrizioni devono coincidere con ach.<id> / ach.<id>.d in src/js/i18n/it.js (lo controlla tools/check.py). Come inserirli: gamecenter/README.md, \"Localization\".",
+ "language": "Italian",
+ "leaderboards": {
+  "bunia.time.classic": {
+   "name": "Vittoria più rapida: Classica"
+  },
+  "bunia.time.owners": {
+   "name": "Vittoria più rapida: Mamma in casa"
+  },
+  "bunia.time.neighbor": {
+   "name": "Vittoria più rapida: Dal vicino"
+  },
+  "bunia.daily": {
+   "name": "Casa del giorno"
+  },
+  "bunia.score": {
+   "name": "Punteggio record",
+   "suffixSingular": " punto",
+   "suffixPlural": " punti"
+  }
+ },
+ "achievements": {
+  "bunia.ach.poke": {
+   "title": "Primo colpetto",
+   "preEarnedDescription": "Stuzzicare Lizik",
+   "earnedDescription": "Fatto! Stuzzicare Lizik"
+  },
+  "bunia.ach.combo5": {
+   "title": "Gatta combo",
+   "preEarnedDescription": "Fare una combo di 5 marachelle",
+   "earnedDescription": "Fatto! Fare una combo di 5 marachelle"
+  },
+  "bunia.ach.rage": {
+   "title": "Esasperata!",
+   "preEarnedDescription": "Far infuriare Lizik",
+   "earnedDescription": "Fatto! Far infuriare Lizik"
+  },
+  "bunia.ach.rage3": {
+   "title": "Tripla grana",
+   "preEarnedDescription": "Far infuriare Lizik 3 volte in una partita",
+   "earnedDescription": "Fatto! Far infuriare Lizik 3 volte in una partita"
+  },
+  "bunia.ach.drop": {
+   "title": "Sbadabam",
+   "preEarnedDescription": "Buttare giù qualcosa",
+   "earnedDescription": "Fatto! Buttare giù qualcosa"
+  },
+  "bunia.ach.drop_all": {
+   "title": "Pulizie di primavera",
+   "preEarnedDescription": "Buttare giù tutte e 5 le cose in una partita",
+   "earnedDescription": "Fatto! Buttare giù tutte e 5 le cose in una partita"
+  },
+  "bunia.ach.counter": {
+   "title": "Rivincita",
+   "preEarnedDescription": "Reagire a Lizik arrabbiata",
+   "earnedDescription": "Fatto! Reagire a Lizik arrabbiata"
+  },
+  "bunia.ach.counter3": {
+   "title": "Pugile",
+   "preEarnedDescription": "Reagire 3 volte in una partita",
+   "earnedDescription": "Fatto! Reagire 3 volte in una partita"
+  },
+  "bunia.ach.survive": {
+   "title": "Scampata",
+   "preEarnedDescription": "Resistere alla furia di Lizik",
+   "earnedDescription": "Fatto! Resistere alla furia di Lizik"
+  },
+  "bunia.ach.survive_clean": {
+   "title": "Intoccabile",
+   "preEarnedDescription": "Sopravvivere a un inseguimento senza prendere colpi",
+   "earnedDescription": "Fatto! Sopravvivere a un inseguimento senza prendere colpi"
+  },
+  "bunia.ach.neighbor": {
+   "title": "Ciao, vicino",
+   "preEarnedDescription": "Far battere il vicino sul muro",
+   "earnedDescription": "Fatto! Far battere il vicino sul muro"
+  },
+  "bunia.ach.win": {
+   "title": "Vicino impazzito",
+   "preEarnedDescription": "Vincere una partita",
+   "earnedDescription": "Fatto! Vincere una partita"
+  },
+  "bunia.ach.win_fast": {
+   "title": "Marachella lampo",
+   "preEarnedDescription": "Vincere in meno di 2:30",
+   "earnedDescription": "Fatto! Vincere in meno di 2:30"
+  },
+  "bunia.ach.win_full": {
+   "title": "Senza un graffio",
+   "preEarnedDescription": "Vincere senza perdere vite",
+   "earnedDescription": "Fatto! Vincere senza perdere vite"
+  },
+  "bunia.ach.angel": {
+   "title": "Angioletto",
+   "preEarnedDescription": "Lavarsi mentre la Mamma guarda",
+   "earnedDescription": "Fatto! Lavarsi mentre la Mamma guarda"
+  },
+  "bunia.ach.frame_lizik": {
+   "title": "Incastrata",
+   "preEarnedDescription": "La Mamma becca Lizik arrabbiata e la sgrida",
+   "earnedDescription": "Fatto! La Mamma becca Lizik arrabbiata e la sgrida"
+  },
+  "bunia.ach.dare": {
+   "title": "Sfacciata",
+   "preEarnedDescription": "Combinare marachelle alle spalle della Mamma",
+   "earnedDescription": "Fatto! Combinare marachelle alle spalle della Mamma"
+  },
+  "bunia.ach.owner_win": {
+   "title": "La Mamma non sa niente",
+   "preEarnedDescription": "Vincere in modalità «Mamma in casa»",
+   "earnedDescription": "Fatto! Vincere in modalità «Mamma in casa»"
+  },
+  "bunia.ach.owner_clean": {
+   "title": "Alibi perfetto",
+   "preEarnedDescription": "Vincere con la Mamma in casa senza una sgridata",
+   "earnedDescription": "Fatto! Vincere con la Mamma in casa senza una sgridata"
+  },
+  "bunia.ach.tree": {
+   "title": "Buon Natale!",
+   "preEarnedDescription": "Abbattere l'albero di Natale (dicembre e gennaio)",
+   "earnedDescription": "Fatto! Abbattere l'albero di Natale (dicembre e gennaio)"
+  },
+  "bunia.ach.roll": {
+   "title": "Srotolata",
+   "preEarnedDescription": "Srotolare la carta igienica in bagno",
+   "earnedDescription": "Fatto! Srotolare la carta igienica in bagno"
+  },
+  "bunia.ach.slippers": {
+   "title": "Addio ciabatte",
+   "preEarnedDescription": "Sparpagliare le ciabatte nell'ingresso",
+   "earnedDescription": "Fatto! Sparpagliare le ciabatte nell'ingresso"
+  },
+  "bunia.ach.daily": {
+   "title": "Casa del giorno",
+   "preEarnedDescription": "Vincere la Casa del giorno",
+   "earnedDescription": "Fatto! Vincere la Casa del giorno"
+  },
+  "bunia.ach.streak3": {
+   "title": "Tre di fila",
+   "preEarnedDescription": "Vincere la Casa del giorno 3 giorni di fila (regalo: una sciarpa)",
+   "earnedDescription": "Fatto! Vincere la Casa del giorno 3 giorni di fila (regalo: una sciarpa)"
+  },
+  "bunia.ach.aqua": {
+   "title": "A pesca",
+   "preEarnedDescription": "Pescare un pesce dall'acquario (+🐟 nel salvadanaio)",
+   "earnedDescription": "Fatto! Pescare un pesce dall'acquario (+🐟 nel salvadanaio)"
+  },
+  "bunia.ach.fisher": {
+   "title": "Gatta pescatrice",
+   "preEarnedDescription": "Pescare 3 pesci in una partita",
+   "earnedDescription": "Fatto! Pescare 3 pesci in una partita"
+  },
+  "bunia.ach.pigeons": {
+   "title": "Terrore dei piccioni",
+   "preEarnedDescription": "Spaventare 5 piccioni sul balcone in una partita",
+   "earnedDescription": "Fatto! Spaventare 5 piccioni sul balcone in una partita"
+  },
+  "bunia.ach.season": {
+   "title": "Feste a soqquadro",
+   "preEarnedDescription": "Buttare giù una decorazione delle feste (zucca, caramelle, fiori)",
+   "earnedDescription": "Fatto! Buttare giù una decorazione delle feste (zucca, caramelle, fiori)"
+  },
+  "bunia.ach.upstairs": {
+   "title": "Al piano di sopra",
+   "preEarnedDescription": "Salire le scale in una casa su due piani",
+   "earnedDescription": "Fatto! Salire le scale in una casa su due piani"
+  },
+  "bunia.ach.visit": {
+   "title": "Ospite indesiderata",
+   "preEarnedDescription": "Far impazzire il vicino a casa sua",
+   "earnedDescription": "Fatto! Far impazzire il vicino a casa sua"
+  },
+  "bunia.ach.visit_clean": {
+   "title": "Fantasma",
+   "preEarnedDescription": "Vincere dal vicino senza una sgridata",
+   "earnedDescription": "Fatto! Vincere dal vicino senza una sgridata"
+  },
+  "bunia.ach.explorer": {
+   "title": "Nuova inquilina",
+   "preEarnedDescription": "Visitare 10 case diverse",
+   "earnedDescription": "Fatto! Visitare 10 case diverse"
+  },
+  "bunia.ach.groom": {
+   "title": "Ora di bellezza",
+   "preEarnedDescription": "Lavarsi (stare ferma 4 secondi)",
+   "earnedDescription": "Fatto! Lavarsi (stare ferma 4 secondi)"
+  },
+  "bunia.ach.groom_near": {
+   "title": "Faccia tosta",
+   "preEarnedDescription": "Lavarsi accanto a Lizik che dorme",
+   "earnedDescription": "Fatto! Lavarsi accanto a Lizik che dorme"
+  },
+  "bunia.ach.nap": {
+   "title": "Pisolino",
+   "preEarnedDescription": "Addormentarsi a metà partita",
+   "earnedDescription": "Fatto! Addormentarsi a metà partita"
+  },
+  "bunia.ach.climb_all": {
+   "title": "Scalatrice",
+   "preEarnedDescription": "Salire su tutti i punti alti della casa in una partita",
+   "earnedDescription": "Fatto! Salire su tutti i punti alti della casa in una partita"
+  }
+ }
+}

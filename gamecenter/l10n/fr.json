@@ -1,0 +1,205 @@
+{
+ "_about": "Game Center texts in French for App Store Connect. Titles/descriptions must match ach.<id> / ach.<id>.d in src/js/i18n/fr.js (tools/check.py checks). How to enter them: gamecenter/README.md, \"Localization\".",
+ "language": "French (France)",
+ "leaderboards": {
+  "bunia.time.classic": {
+   "name": "Victoire express : Classique"
+  },
+  "bunia.time.owners": {
+   "name": "Victoire express : Maman est là"
+  },
+  "bunia.time.neighbor": {
+   "name": "Victoire express : Chez le voisin"
+  },
+  "bunia.daily": {
+   "name": "Appart du jour"
+  },
+  "bunia.score": {
+   "name": "Meilleur score",
+   "suffixSingular": " point",
+   "suffixPlural": " points"
+  }
+ },
+ "achievements": {
+  "bunia.ach.poke": {
+   "title": "Premier coup de patte",
+   "preEarnedDescription": "Taquiner Lizik",
+   "earnedDescription": "Lizik a été taquinée"
+  },
+  "bunia.ach.combo5": {
+   "title": "Combo-chat",
+   "preEarnedDescription": "Enchaîner un combo de 5 bêtises",
+   "earnedDescription": "Un combo de 5 bêtises enchaîné"
+  },
+  "bunia.ach.rage": {
+   "title": "À bout de nerfs!",
+   "preEarnedDescription": "Mettre Lizik en rogne",
+   "earnedDescription": "Lizik est en rogne"
+  },
+  "bunia.ach.rage3": {
+   "title": "Triple dose",
+   "preEarnedDescription": "Mettre Lizik en rogne 3 fois dans une partie",
+   "earnedDescription": "Lizik mise en rogne 3 fois dans une partie"
+  },
+  "bunia.ach.drop": {
+   "title": "Patatras",
+   "preEarnedDescription": "Faire tomber n'importe quoi",
+   "earnedDescription": "Quelque chose est tombé, oups"
+  },
+  "bunia.ach.drop_all": {
+   "title": "Grand ménage",
+   "preEarnedDescription": "Faire tomber les 5 objets dans une partie",
+   "earnedDescription": "Les 5 objets sont par terre"
+  },
+  "bunia.ach.counter": {
+   "title": "Riposte",
+   "preEarnedDescription": "Rendre les coups à Lizik en colère",
+   "earnedDescription": "Lizik a reçu la monnaie de sa pièce"
+  },
+  "bunia.ach.counter3": {
+   "title": "Boxeuse",
+   "preEarnedDescription": "Riposter 3 fois dans une partie",
+   "earnedDescription": "3 ripostes dans une seule partie"
+  },
+  "bunia.ach.survive": {
+   "title": "Sauvée!",
+   "preEarnedDescription": "Survivre à la colère de Lizik",
+   "earnedDescription": "Tu as survécu à la colère de Lizik"
+  },
+  "bunia.ach.survive_clean": {
+   "title": "Intouchable",
+   "preEarnedDescription": "Survivre à une poursuite sans prendre un coup",
+   "earnedDescription": "Poursuite survécue sans une égratignure"
+  },
+  "bunia.ach.neighbor": {
+   "title": "Coucou, voisin",
+   "preEarnedDescription": "Faire taper le voisin au mur",
+   "earnedDescription": "Le voisin a tapé au mur"
+  },
+  "bunia.ach.win": {
+   "title": "Voisin embêté",
+   "preEarnedDescription": "Gagner une partie",
+   "earnedDescription": "Le voisin est à bout"
+  },
+  "bunia.ach.win_fast": {
+   "title": "Bêtise express",
+   "preEarnedDescription": "Gagner en moins de 2:30",
+   "earnedDescription": "Victoire en moins de 2:30"
+  },
+  "bunia.ach.win_full": {
+   "title": "Pas une égratignure",
+   "preEarnedDescription": "Gagner sans perdre de vie",
+   "earnedDescription": "Victoire sans perdre une seule vie"
+  },
+  "bunia.ach.angel": {
+   "title": "Petit ange",
+   "preEarnedDescription": "Faire sa toilette sous les yeux de Maman",
+   "earnedDescription": "Toilette faite sous les yeux de Maman"
+  },
+  "bunia.ach.frame_lizik": {
+   "title": "Piégée",
+   "preEarnedDescription": "Maman surprend Lizik en colère et la gronde",
+   "earnedDescription": "Maman a grondé Lizik, pas toi"
+  },
+  "bunia.ach.dare": {
+   "title": "Culottée",
+   "preEarnedDescription": "Faire une bêtise dans le dos de Maman",
+   "earnedDescription": "Bêtise faite dans le dos de Maman"
+  },
+  "bunia.ach.owner_win": {
+   "title": "Maman n'a rien vu",
+   "preEarnedDescription": "Gagner en mode « Maman est là »",
+   "earnedDescription": "Victoire en mode « Maman est là »"
+  },
+  "bunia.ach.owner_clean": {
+   "title": "Alibi parfait",
+   "preEarnedDescription": "Gagner avec Maman à la maison sans une seule remarque",
+   "earnedDescription": "Victoire avec Maman à la maison, sans une remarque"
+  },
+  "bunia.ach.tree": {
+   "title": "Joyeux Noël!",
+   "preEarnedDescription": "Renverser le sapin (décembre et janvier)",
+   "earnedDescription": "Le sapin est par terre. Joyeux Noël!"
+  },
+  "bunia.ach.roll": {
+   "title": "Ça déroule",
+   "preEarnedDescription": "Dérouler le papier toilette dans la salle de bain",
+   "earnedDescription": "Le papier toilette est déroulé"
+  },
+  "bunia.ach.slippers": {
+   "title": "Chasse aux chaussons",
+   "preEarnedDescription": "Éparpiller les chaussons dans l'entrée",
+   "earnedDescription": "Les chaussons sont éparpillés"
+  },
+  "bunia.ach.daily": {
+   "title": "Appart du jour",
+   "preEarnedDescription": "Gagner l'Appart du jour",
+   "earnedDescription": "Appart du jour gagné"
+  },
+  "bunia.ach.streak3": {
+   "title": "Trois d'affilée",
+   "preEarnedDescription": "Gagner l'Appart du jour 3 jours d'affilée (cadeau : une écharpe)",
+   "earnedDescription": "Appart du jour gagné 3 jours d'affilée, l'écharpe est à toi"
+  },
+  "bunia.ach.aqua": {
+   "title": "Partie de pêche",
+   "preEarnedDescription": "Pêcher un poisson dans l'aquarium (+🐟 dans ta réserve)",
+   "earnedDescription": "Un poisson pêché dans l'aquarium"
+  },
+  "bunia.ach.fisher": {
+   "title": "Pêcheuse",
+   "preEarnedDescription": "Pêcher 3 poissons dans une partie",
+   "earnedDescription": "3 poissons pêchés dans une partie"
+  },
+  "bunia.ach.pigeons": {
+   "title": "Panique chez les pigeons",
+   "preEarnedDescription": "Effrayer 5 pigeons sur le balcon dans une partie",
+   "earnedDescription": "5 pigeons ont pris la fuite"
+  },
+  "bunia.ach.season": {
+   "title": "Fête gâchée",
+   "preEarnedDescription": "Renverser une déco de fête (citrouille, bonbons, fleurs)",
+   "earnedDescription": "Une déco de fête est par terre"
+  },
+  "bunia.ach.upstairs": {
+   "title": "À l'étage",
+   "preEarnedDescription": "Monter l'escalier dans un duplex",
+   "earnedDescription": "Tu es montée à l'étage"
+  },
+  "bunia.ach.visit": {
+   "title": "Invitée surprise",
+   "preEarnedDescription": "Embêter le voisin chez lui",
+   "earnedDescription": "Le voisin embêté chez lui"
+  },
+  "bunia.ach.visit_clean": {
+   "title": "Fantôme",
+   "preEarnedDescription": "Gagner chez le voisin sans une seule remarque",
+   "earnedDescription": "Victoire chez le voisin sans une remarque"
+  },
+  "bunia.ach.explorer": {
+   "title": "Crémaillère",
+   "preEarnedDescription": "Visiter 10 apparts différents",
+   "earnedDescription": "10 apparts visités"
+  },
+  "bunia.ach.groom": {
+   "title": "Séance beauté",
+   "preEarnedDescription": "Faire sa toilette (rester immobile 4 secondes)",
+   "earnedDescription": "Toilette faite, beauté parfaite"
+  },
+  "bunia.ach.groom_near": {
+   "title": "Gonflée",
+   "preEarnedDescription": "Faire sa toilette à côté de Lizik endormie",
+   "earnedDescription": "Toilette faite à côté de Lizik endormie"
+  },
+  "bunia.ach.nap": {
+   "title": "Sieste",
+   "preEarnedDescription": "S'endormir en pleine partie",
+   "earnedDescription": "Tu t'es endormie en pleine partie"
+  },
+  "bunia.ach.climb_all": {
+   "title": "Reine des sommets",
+   "preEarnedDescription": "Grimper sur tous les points hauts de l'appart dans une partie",
+   "earnedDescription": "Tous les sommets de l'appart conquis"
+  }
+ }
+}

@@ -148,6 +148,14 @@
     растёт только вниз. Кнопку в строку HUD не ставили: на 320 px английский HUD в режиме хозяев тогда не влезает.
     Проверка: все реплики словарей и стартовые реплики 40 квартир каждого режима на 390×844, 375×667, 320×568 (ru, en) —
     перекрытий 0; 🔊 нажимается мышью и касанием, обучение и 🌐 не задеты. iPhone 15 Pro Max: 59,9 FPS, ошибок JS нет.
+27. Тот же запрос, задача «Основные языки» → ещё 11 языков: es, pt-BR, fr, de, it, pl, tr, uk, ja, ko, zh-Hans (всего 13).
+    Словари `src/js/i18n/<язык>.js` переведены по смыслу, с шутками и местными реалиями, формы числа — `Intl.PluralRules`.
+    Шрифт: Press Start 2P дополнен буквами pl/tr из того же шрифта (`font_latinx`), для ja/ko/zh — пиксельный
+    Fusion Pixel 12px (OFL-1.1), только знаки своего словаря (13–23 KB на язык); собирает `tools/fonts.py`, лицензии —
+    `licenses/fonts/`. Новый `tools/fit_test.py`: все тексты влезают в кнопки, панели и HUD на 390/375/320 pt (в CI).
+    `check.py` проверяет шрифт по каждому языку, название под иконкой и `knownRegions`; смоук-тест — все языки и выбор
+    по языку iOS. Game Center — `gamecenter/l10n/*.json` (внести в App Store Connect, `gamecenter/README.md`).
+    iPhone 15 Pro Max: de, ja, zh-Hans — 59,6–59,8 FPS, ошибок JS нет, сохранение цело, русский выбрался сам.
 
 ---
 
@@ -183,8 +191,9 @@ bunia/
 │   ├── game.html              — каркас страницы: разметка + строки «@@include css/… | js/…»
 │   ├── css/*.css              — стили
 │   ├── js/NN-*.js             — части игрового скрипта (склеиваются по порядку в один IIFE)
-│   ├── js/i18n/<язык>.js      — словари перевода (ru — эталон, en)
-│   ├── assets/*.b64           — мордочки 240×240 и шрифт в base64 (метки __BUNYA_FACE__, __FONT_CYR__…)
+│   ├── js/i18n/<язык>.js      — словари перевода (ru — эталон, ещё 12 языков)
+│   ├── css/fonts.css          — @font-face шрифтов (генерирует tools/fonts.py)
+│   ├── assets/*.b64           — мордочки 240×240 и шрифты в base64 (метки __BUNYA_FACE__, __FONT_CYR__…)
 │   └── prototype-tap.tpl.html — первый прототип (тап по фото), для истории
 ├── CLAUDE.md                  — короткая памятка для Claude Code
 ├── .claude/skills/            — скиллы bunia-dev, bunia-feature, bunia-test, bunia-refactor, bunia-release
@@ -195,7 +204,10 @@ bunia/
 │   ├── level_test.py          — эталонный тест генератора квартир (level_golden.json)
 │   ├── iphone_test.py         — прогон на подключённом iPhone: сборка, установка, автопилот, FPS, скриншоты
 │   ├── make_faces.py          — пересоздать src/assets из art/*.jpg
+│   ├── fonts.py               — шрифты под словари: подмножества Press Start 2P и Fusion Pixel → src/assets, css/fonts.css
+│   ├── fit_test.py            — тексты всех языков влезают в рамки на 390/375/320 pt (Playwright)
 │   └── smoke_test.py          — проверка в безголовом Chromium (Playwright)
+├── licenses/fonts/            — лицензии встроенных шрифтов (OFL-1.1)
 └── art/                       — исходные фото котов
 ```
 
@@ -300,8 +312,16 @@ bunia/
   пакостей и нарядов в `ACH`/`COSTUMES`). Первый полный `applyLang()` — в `src/js/17-lang.js` (там же панель выбора языка).
 - Язык: `#lang=xx` в адресе (тесты) → `save.lang` (кнопка 🌐 в углу меню) → языки iOS (`window.BUNIA_LANGS`,
   `GameView.swift` кладёт `Locale.preferredLanguages`) / `navigator.languages` → английский.
-- Новый язык: файл `src/js/i18n/<код>.js` (`I18N.<код>={_name:'Самоназвание',…}` со всеми ключами ru.js) + строка `@@include`
-  в `src/game.html` + `gamecenter/l10n/<код>.json` + язык в `Bunia/InfoPlist.xcstrings`. `tools/check.py` скажет, чего не хватает:
+- Языки (13): ru, en, de, fr, es, it, pt-BR, pl, tr, uk, ja, ko, zh-Hans. Порядок в панели выбора = порядок `@@include`.
+  Язык iOS сводится к ближайшему: `pt-PT` → pt-BR, `zh-Hant`/`zh-TW` → zh-Hans, незнакомый → английский.
+- Шрифты: Press Start 2P — Latin-1 и кириллица как были (`font_latin`, `font_cyr`), буквы pl/tr (ą ł ğ ş İ …) —
+  `font_latinx`; ja/ko/zh-Hans — Fusion Pixel 12px (`font_ja`/`font_ko`/`font_zh`, семейства `Bunia ja`…), включается
+  правилом `html[lang=…]` в `src/css/fonts.css` и `fontFam()` для текста Phaser; `size-adjust` делает 9px = 12px пикселя
+  шрифта. Самоназвания 日本語/한국어/简体中文 в панели — `font_names`. В каждом шрифте только знаки словарей: поменял
+  словарь и `check.py` пишет «в шрифте нет …» → `python3 tools/fonts.py` (исходники качаются в `~/.cache/bunia-fonts`).
+- Новый язык: файл `src/js/i18n/<код>.js` (`I18N['<код>']={_name:'Самоназвание',…}` со всеми ключами ru.js) + строка `@@include`
+  в `src/game.html` + `gamecenter/l10n/<код>.json` + язык в `Bunia/InfoPlist.xcstrings` и `knownRegions` проекта +
+  `tools/fonts.py` (для нового CJK-языка — ещё строка в `CJK` там и в `FONT_CJK` в `00-i18n.js`) + `tools/fit_test.py`. `tools/check.py` скажет, чего не хватает:
   ключи, подстановки, ключи-сироты, русские строки в коде мимо словаря, буквы, которых нет в шрифте (нужен `pip install fonttools brotli`).
 - Имена в английском: **Bunya** и **Lizik** — транслитерация, как в названии приложения и Game Center; обе — she/her.
   Хозяйка — **Mom** (так в англоязычных играх и мемах называют хозяйку кота; короче, чем Owner, и сразу понятно, кто это),

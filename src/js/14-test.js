@@ -22,6 +22,7 @@
  if(TEST)window.__bunia={
   start:function(mode,seed){if(mode==='daily')start('classic',dailySeed(),true);else start(mode,seed)},
   level:function(seed){buildLevel(seed);return {seed:seed,hash:fnv(levelPrint()),rooms:ROOMS.map(function(r){return r.type}).join(',')}},
+  t:function(k,p){return T(k,p)},langs:function(){return Object.keys(I18N)},keys:function(){return Object.keys(I18N.ru)},
   state:function(){return {run:run,mode:MODE,seed:SEED,score:score,hp:hp,nb:Math.round(nb),nbCount:nbCount,liz:L.state,x:r6(B.x),z:r6(B.z),t:Math.round(R.t*10)/10}}};
 
  // автопилот: подменяет джойстик (jx,jy) и жмёт действие

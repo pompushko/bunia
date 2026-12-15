@@ -1,0 +1,205 @@
+{
+ "_about": "Game Center texts in Ukrainian for App Store Connect. Titles/descriptions must match ach.<id> / ach.<id>.d in src/js/i18n/uk.js (tools/check.py checks). How to enter them: gamecenter/README.md, \"Localization\".",
+ "language": "Ukrainian",
+ "leaderboards": {
+  "bunia.time.classic": {
+   "name": "Найшвидша перемога: Класика"
+  },
+  "bunia.time.owners": {
+   "name": "Найшвидша перемога: Хазяї вдома"
+  },
+  "bunia.time.neighbor": {
+   "name": "Найшвидша перемога: До сусіда"
+  },
+  "bunia.daily": {
+   "name": "Квартира дня"
+  },
+  "bunia.score": {
+   "name": "Рекорд",
+   "suffixSingular": " очко",
+   "suffixPlural": " очок"
+  }
+ },
+ "achievements": {
+  "bunia.ach.poke": {
+   "title": "Перший штурхан",
+   "preEarnedDescription": "Штурхнути Лізик",
+   "earnedDescription": "Готово! Штурхнути Лізик"
+  },
+  "bunia.ach.combo5": {
+   "title": "Комбо-кішка",
+   "preEarnedDescription": "Зробити комбо з 5 бешкетів поспіль",
+   "earnedDescription": "Готово! Зробити комбо з 5 бешкетів поспіль"
+  },
+  "bunia.ach.rage": {
+   "title": "Довела!",
+   "preEarnedDescription": "Довести Лізик до люті",
+   "earnedDescription": "Готово! Довести Лізик до люті"
+  },
+  "bunia.ach.rage3": {
+   "title": "Тричі довела",
+   "preEarnedDescription": "Довести Лізик до люті 3 рази за гру",
+   "earnedDescription": "Готово! Довести Лізик до люті 3 рази за гру"
+  },
+  "bunia.ach.drop": {
+   "title": "Бряк",
+   "preEarnedDescription": "Скинути будь-яку річ",
+   "earnedDescription": "Готово! Скинути будь-яку річ"
+  },
+  "bunia.ach.drop_all": {
+   "title": "Генеральне прибирання",
+   "preEarnedDescription": "Скинути всі 5 речей за гру",
+   "earnedDescription": "Готово! Скинути всі 5 речей за гру"
+  },
+  "bunia.ach.counter": {
+   "title": "Здачі",
+   "preEarnedDescription": "Дати здачі злій Лізик",
+   "earnedDescription": "Готово! Дати здачі злій Лізик"
+  },
+  "bunia.ach.counter3": {
+   "title": "Боксерка",
+   "preEarnedDescription": "Дати здачі 3 рази за гру",
+   "earnedDescription": "Готово! Дати здачі 3 рази за гру"
+  },
+  "bunia.ach.survive": {
+   "title": "Утекла",
+   "preEarnedDescription": "Пережити лють Лізик",
+   "earnedDescription": "Готово! Пережити лють Лізик"
+  },
+  "bunia.ach.survive_clean": {
+   "title": "Невловима",
+   "preEarnedDescription": "Пережити погоню без жодного удару",
+   "earnedDescription": "Готово! Пережити погоню без жодного удару"
+  },
+  "bunia.ach.neighbor": {
+   "title": "Привіт, сусіде",
+   "preEarnedDescription": "Довести сусіда до стукоту в стіну",
+   "earnedDescription": "Готово! Довести сусіда до стукоту в стіну"
+  },
+  "bunia.ach.win": {
+   "title": "Сусіда дістали",
+   "preEarnedDescription": "Виграти гру",
+   "earnedDescription": "Готово! Виграти гру"
+  },
+  "bunia.ach.win_fast": {
+   "title": "Швидкісний бешкет",
+   "preEarnedDescription": "Виграти швидше ніж за 2:30",
+   "earnedDescription": "Готово! Виграти швидше ніж за 2:30"
+  },
+  "bunia.ach.win_full": {
+   "title": "Ані подряпини",
+   "preEarnedDescription": "Виграти, не втративши жодного життя",
+   "earnedDescription": "Готово! Виграти, не втративши жодного життя"
+  },
+  "bunia.ach.angel": {
+   "title": "Янголятко",
+   "preEarnedDescription": "Хазяйка дивиться, а ти вмиваєшся",
+   "earnedDescription": "Готово! Хазяйка дивиться, а ти вмиваєшся"
+  },
+  "bunia.ach.frame_lizik": {
+   "title": "Підставила",
+   "preEarnedDescription": "Хазяйка застала злу Лізик і насварила її",
+   "earnedDescription": "Готово! Хазяйка застала злу Лізик і насварила її"
+  },
+  "bunia.ach.dare": {
+   "title": "Зухвалість",
+   "preEarnedDescription": "Набешкетувати за спиною в хазяйки",
+   "earnedDescription": "Готово! Набешкетувати за спиною в хазяйки"
+  },
+  "bunia.ach.owner_win": {
+   "title": "Хазяї нічого не знають",
+   "preEarnedDescription": "Виграти в режимі «Хазяї вдома»",
+   "earnedDescription": "Готово! Виграти в режимі «Хазяї вдома»"
+  },
+  "bunia.ach.owner_clean": {
+   "title": "Ідеальне алібі",
+   "preEarnedDescription": "Виграти при хазяях без жодного зауваження",
+   "earnedDescription": "Готово! Виграти при хазяях без жодного зауваження"
+  },
+  "bunia.ach.tree": {
+   "title": "З Новим роком!",
+   "preEarnedDescription": "Повалити ялинку (грудень і січень)",
+   "earnedDescription": "Готово! Повалити ялинку (грудень і січень)"
+  },
+  "bunia.ach.roll": {
+   "title": "Рулон-рулон",
+   "preEarnedDescription": "Розмотати туалетний папір у ванній",
+   "earnedDescription": "Готово! Розмотати туалетний папір у ванній"
+  },
+  "bunia.ach.slippers": {
+   "title": "Капцям гаплик",
+   "preEarnedDescription": "Розкидати капці в передпокої",
+   "earnedDescription": "Готово! Розкидати капці в передпокої"
+  },
+  "bunia.ach.daily": {
+   "title": "Квартира дня",
+   "preEarnedDescription": "Виграти «Квартиру дня»",
+   "earnedDescription": "Готово! Виграти «Квартиру дня»"
+  },
+  "bunia.ach.streak3": {
+   "title": "Три дні поспіль",
+   "preEarnedDescription": "Вигравати «Квартиру дня» 3 дні поспіль (подарунок: шарф)",
+   "earnedDescription": "Готово! Вигравати «Квартиру дня» 3 дні поспіль (подарунок: шарф)"
+  },
+  "bunia.ach.aqua": {
+   "title": "Риболовля",
+   "preEarnedDescription": "Спіймати рибку в акваріумі (+🐟 у скарбничку)",
+   "earnedDescription": "Готово! Спіймати рибку в акваріумі (+🐟 у скарбничку)"
+  },
+  "bunia.ach.fisher": {
+   "title": "Рибалка",
+   "preEarnedDescription": "Спіймати 3 рибки за гру",
+   "earnedDescription": "Готово! Спіймати 3 рибки за гру"
+  },
+  "bunia.ach.pigeons": {
+   "title": "Гроза голубів",
+   "preEarnedDescription": "Сполохати 5 голубів на балконі за гру",
+   "earnedDescription": "Готово! Сполохати 5 голубів на балконі за гру"
+  },
+  "bunia.ach.season": {
+   "title": "Святковий погром",
+   "preEarnedDescription": "Скинути святкову прикрасу (гарбуз, цукерки, букет)",
+   "earnedDescription": "Готово! Скинути святкову прикрасу (гарбуз, цукерки, букет)"
+  },
+  "bunia.ach.upstairs": {
+   "title": "Другий поверх",
+   "preEarnedDescription": "Піднятися сходами в дворівневій квартирі",
+   "earnedDescription": "Готово! Піднятися сходами в дворівневій квартирі"
+  },
+  "bunia.ach.visit": {
+   "title": "Непрохана гостя",
+   "preEarnedDescription": "Дістати сусіда в його ж квартирі",
+   "earnedDescription": "Готово! Дістати сусіда в його ж квартирі"
+  },
+  "bunia.ach.visit_clean": {
+   "title": "Привид",
+   "preEarnedDescription": "Перемогти в сусіда без жодного зауваження",
+   "earnedDescription": "Готово! Перемогти в сусіда без жодного зауваження"
+  },
+  "bunia.ach.explorer": {
+   "title": "Новосілля",
+   "preEarnedDescription": "Побувати в 10 різних квартирах",
+   "earnedDescription": "Готово! Побувати в 10 різних квартирах"
+  },
+  "bunia.ach.groom": {
+   "title": "Краса",
+   "preEarnedDescription": "Умитися (постояти 4 секунди)",
+   "earnedDescription": "Готово! Умитися (постояти 4 секунди)"
+  },
+  "bunia.ach.groom_near": {
+   "title": "Нахабство",
+   "preEarnedDescription": "Умиватися поруч зі сплячою Лізик",
+   "earnedDescription": "Готово! Умиватися поруч зі сплячою Лізик"
+  },
+  "bunia.ach.nap": {
+   "title": "Тиха година",
+   "preEarnedDescription": "Заснути посеред гри",
+   "earnedDescription": "Готово! Заснути посеред гри"
+  },
+  "bunia.ach.climb_all": {
+   "title": "Підкорювачка висот",
+   "preEarnedDescription": "Залізти на всі височини квартири за гру",
+   "earnedDescription": "Готово! Залізти на всі височини квартири за гру"
+  }
+ }
+}
