@@ -3,6 +3,7 @@
 Прогон на каждом языке из src/js/i18n/ (#test&lang=xx): кроме ru и uk, на экране не должно остаться кириллицы,
 в украинском — русских букв ы э ъ ё. Полный прогон режима хозяев — на ru и en, на остальных короче.
 Плюс переключатель языка в меню: выбор сохраняется в save.lang и переживает перезапуск.
+Звук: играет через Phaser, кнопка 🔊 сохраняется в save.mute, сезонный фон, #nophaser без ошибок.
 pip3 install playwright && python3 -m playwright install chromium
 python3 tools/smoke_test.py   -> печатает ошибки и сохраняет tools/smoke.png (ru) и tools/smoke_<язык>.png
 """
@@ -35,6 +36,16 @@ def run_lang(b, lang):
         pg.keyboard.down(d); pg.wait_for_timeout(400); pg.keyboard.up(d); pg.keyboard.press("Space")
         seen.append(pg.inner_text("body"))
     print(f"[{lang}] Кнопка:", pg.inner_text("#actL"), "| Реплика:", pg.inner_text("#say"))
+    if lang == "ru":  # звук идёт через Phaser: буферы готовы, звуки играли
+        s = pg.evaluate("window.__bunia.snd()"); n = s["total"]
+        print("[ru] Звук:", s)
+        if not (s["phaser"] and s["keys"] == n and s["played"] > 0 and not s["locked"]):
+            fails.append(f"звук через Phaser не работает: {s}")
+        pg.click("#mute"); pg.wait_for_timeout(100); m = pg.evaluate("window.__bunia.snd()")
+        pg.click("#mute"); pg.wait_for_timeout(100); u = pg.evaluate("window.__bunia.snd()")
+        print("[ru] 🔇 → Phaser mute:", m["mute"], "| 🔊 → mute:", u["mute"])
+        if (m["mute"], m["muted"], u["mute"], u["muted"]) != (True, True, False, False):
+            fails.append("кнопка звука не выключает звук Phaser")
     pg.evaluate("document.getElementById('start').classList.remove('hide')")
     pg.click("#go2"); pg.wait_for_timeout(8000 if lang in ("ru", "en") else 2500)                                           # режим «Хозяева дома»
     seen.append(pg.inner_text("body"))
@@ -72,6 +83,41 @@ AUTO = {"de-DE": "de", "fr-CA": "fr", "es-MX": "es", "it-IT": "it", "pt-PT": "pt
         "nl-NL": "en", "ru-RU": "ru"}
 
 
+def run_mute(b):
+    """Кнопка 🔊: выключенный звук помнится после перезапуска (save.mute) и выключает звук Phaser."""
+    pg = b.new_page(); pg.on("pageerror", lambda e: errs.append(f"[mute] {e}"))
+    pg.goto(url); pg.wait_for_timeout(300)
+    pg.click("#go"); pg.click("#mute"); pg.wait_for_timeout(100)
+    pg.reload(); pg.wait_for_timeout(300)
+    icon, saved = pg.inner_text("#mute"), pg.evaluate("JSON.parse(localStorage.bunia_v1).mute")
+    pg.click("#go"); pg.wait_for_timeout(200)
+    off = pg.inner_text("#mute") == "🔇"  # во время партии всё ещё выключен
+    pg.click("#mute"); pg.wait_for_timeout(100)
+    back = pg.inner_text("#mute"), pg.evaluate("JSON.parse(localStorage.bunia_v1).mute")
+    print(f"Звук выкл.: после перезапуска {icon} (save.mute={saved}, muted={off}) → включили {back[0]} (save.mute={back[1]})")
+    if (icon, saved, off, back) != ("🔇", 1, True, ("🔊", 0)):
+        fails.append("кнопка звука не работает или выбор не сохраняется")
+    pg.close()
+
+
+def run_season_nophaser(b):
+    """Сезонный фон играет во время партии; #nophaser — старый звук без ошибок."""
+    pg = b.new_page(); pg.on("pageerror", lambda e: errs.append(f"[season] {e}"))
+    pg.goto(url + "#test&season=ny"); pg.wait_for_timeout(300); pg.click("#go"); pg.wait_for_timeout(600)
+    s = pg.evaluate("window.__bunia.snd()"); print("Фон (ny):", s)
+    if not s["amb"]:
+        fails.append(f"сезонный фон не играет: {s}")
+    pg.close()
+    pg = b.new_page(); pg.on("pageerror", lambda e: errs.append(f"[nophaser] {e}"))
+    pg.goto(url + "#test&nophaser"); pg.wait_for_timeout(300); pg.click("#go")
+    for d in ["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown"]:
+        pg.keyboard.down(d); pg.wait_for_timeout(300); pg.keyboard.up(d); pg.keyboard.press("Space")
+    s = pg.evaluate("window.__bunia.snd()"); print("#nophaser:", s)
+    if s["phaser"] or not s["oldCtx"]:
+        fails.append(f"#nophaser: звук не идёт старым путём: {s}")
+    pg.close()
+
+
 def run_auto(b):
     """Без сохранения язык берётся из языков iOS: подставляем window.BUNIA_LANGS до запуска игры."""
     pg = b.new_page()
@@ -95,6 +141,8 @@ with sync_playwright() as p:
     for lang in langs:
         run_lang(b, lang)
     run_switch(b)
+    run_mute(b)
+    run_season_nophaser(b)
     run_auto(b)
     b.close()
 for f in fails:

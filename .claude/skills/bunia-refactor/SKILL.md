@@ -12,7 +12,7 @@ description: Безопасный рефакторинг «Буня дома» �
 | Что | Почему | Как не сломать |
 |---|---|---|
 | `buildLevel(seed)` даёт ту же квартиру для того же seed | Квартира дня (seed ГГГГММДД) и таблица `bunia.daily`, кнопка «Та же ещё раз», пакость «Новосёл» по `save.flats` | Не меняй порядок и число вызовов `RNG`/`rr`/`ri`/`pick`/`shuffle`. Сравни скриншоты `tools/shot.py --mode daily --date ...` для 2–3 дат до и после |
-| Сохранение `localStorage['bunia_v1']` | Прогресс игроков: рыбки, пакости, наряды, рекорды, серия, язык | Поля `fish, best, bestO, bestN, wins, games, ach, own, wear, daily, lastDaily, streak, flats, tut, lang` не переименовывать и не менять тип. Новое — только с дефолтом |
+| Сохранение `localStorage['bunia_v1']` | Прогресс игроков: рыбки, пакости, наряды, рекорды, серия, язык | Поля `fish, best, bestO, bestN, wins, games, ach, own, wear, daily, lastDaily, streak, flats, tut, lang, mute` не переименовывать и не менять тип. Новое — только с дефолтом |
 | ID пакостей (`ACH[].id`), нарядов (`COSTUMES[].id`) | Ключи в сохранениях и `bunia.ach.<id>` в Game Center | Не переименовывать |
 | ID таблиц `GCID` | Заведены в App Store Connect | Не менять. Время — в сотых секунды (`gcTime`), очки — целое |
 | Мосты: `window.webkit.messageHandlers.haptic` / `.gc`, формат `{cmd:'submit'|'achieve'|'show'|'status', ...}`, `window.onGameCenter(ok, name)` | Контракт с `Bunia/GameView.swift` и `Bunia/GameCenter.swift` | Меняешь одну сторону — меняй и другую в том же коммите |
@@ -49,7 +49,7 @@ description: Безопасный рефакторинг «Буня дома» �
 
 Следующие шаги, каждый — отдельный PR, после каждого `check.py`, `smoke_test.py`, `level_test.py`, `iphone_test.py`:
 1. ~~Эффекты~~ — сделано: `fx()` — текст Phaser с твином, тряска — `cameras.main.shake`, вспышка при ударе Лизика, надпись «КОМБО ×N», hit-stop на ударе лапой (свои часы `vt` в `15-phaser.js`). `banner()` и `toast()` пока DOM.
-2. Звук: `tone()` оставить синтезом, но через Phaser Sound / WebAudio-контекст Phaser (скилл `audio-and-sound`). Проверить беззвучный режим на iPhone.
+2. ~~Звук~~ — сделано: `SFX` рендерится в буферы (`OfflineAudioContext`) и играет через `this.sound` с разбросом питча и громкости, сезонный фон `AMB`, mute — `snd.setMute` по `muted`/`save.mute`. `tone()` остался только для `#nophaser`.
 3. Отрисовка мира: спрайты, которые уже кешируются в canvas (`furnSprite`, `catSet`, `mkHuman`), регистрировать как текстуры (`textures.addCanvas`) и рисовать Image/Sprite с `setDepth(z)` вместо ручной сортировки. Камера Phaser вместо `camX/camY`. Это самый большой шаг: делать по слоям (пол и стены → мебель → вещи → коты и люди).
 4. Ввод: джойстик и кнопку оставить DOM или перенести в Phaser (скилл `input-keyboard-mouse-touch`) — только если будет выигрыш.
 5. Когда `frame()` перестанет рисовать в `cv` — убрать `cv` и `#nophaser`.

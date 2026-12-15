@@ -45,7 +45,7 @@ src/js/03-world.js       — add, furnSprite, PAL/DEC
 src/js/04-level.js       — buildLevel(seed), furnish, put, fits, вещи, SPOTS/OSP, полы и стены
 src/js/05-collision.js   — gh, resolve
 src/js/06-items.js       — item, drawItem, resetItems
-src/js/07-sound.js       — tone и звуки
+src/js/07-sound.js       — SFX (таблица звуков), sfx(имя), AMB (фон сезонов), setMuted; tone — путь #nophaser
 src/js/08-state.js       — BAL (баланс), B, L, hud, resetGame, реплики, fx, banner
 src/js/09-input.js       — джойстик, клавиатура, act, slap, addNb, bumpCombo, рыбалка
 src/js/10-progress.js    — save, persist, ACH, COSTUMES

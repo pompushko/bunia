@@ -37,7 +37,7 @@ function ownerUpdate(dt){
    if(O.item){var it=O.item;it.knocked=false;it.fall=false;it.x=it.x0;it.z=it.z0;it.y=it.y0;O.item=null;say(T(OS('who.owner','who.nb')),T(OS('owner.clean','nbr.clean')));O.state='busy';O.t=1.5}
    else if(O.go){O.act=O.go.act;O.state='busy';O.t=O.go.t;O.go=null}
    else{var s=OSP[O.spot];O.act=s.act;if(s.face)O.dir=s.face;O.state='busy';O.t=4+Math.random()*3}}}
- else if(O.state==='busy'&&O.t<=0){O.state='warn';O.t=1.2;say(T(OS('who.owner','who.nb')),T(OS('owner.warn','nbr.warn')));tone(440,660,.2,'square',.05);if(oRoomSame())haptic('light')}
+ else if(O.state==='busy'&&O.t<=0){O.state='warn';O.t=1.2;say(T(OS('who.owner','who.nb')),T(OS('owner.warn','nbr.warn')));sfx('warn');if(oRoomSame())haptic('light')}
  else if(O.state==='warn'&&O.t<=0){O.state='look';O.t=2.2;O.sawAngel=false}
  else if(O.state==='look'){
   if(L.state==='chase'&&room(L.x)===room(O.x)&&O.cool<=0){flee();score+=80;fx(T('fx.frame',{n:80}),L.x,L.z,50);unlock('frame_lizik');say(T('who.owner'),T('owner.frame'));O.cool=1.2}

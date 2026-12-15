@@ -1,6 +1,7 @@
 // ---------- прогресс: сохранение, пакости (достижения), рыбки, гардероб
 var SAVE_KEY='bunia_v1',save={fish:0,best:0,wins:0,games:0,ach:{},own:{},wear:''};
 if(!TEST)try{var sv=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(sv&&sv.ach){for(var sk in sv)save[sk]=sv[sk]}}catch(e){}
+muted=!!save.mute;$('mute').textContent=muted?'🔇':'🔊';  // выключенный звук помнится между запусками
 function persist(){if(TEST)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(save))}catch(e){}}
 var ACH=[
  {id:'poke',i:'👆',f:5},

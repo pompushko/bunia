@@ -23,6 +23,7 @@
  if(TEST)window.__bunia={
   start:function(mode,seed){if(mode==='daily')start('classic',dailySeed(),true);else start(mode,seed)},
   level:function(seed){buildLevel(seed);return {seed:seed,hash:fnv(levelPrint()),rooms:ROOMS.map(function(r){return r.type}).join(',')}},
+  snd:function(){return {phaser:false,total:Object.keys(SFX).length,muted:muted,oldCtx:!!ac}},  // с Phaser подменяется в 15-phaser.js
   t:function(k,p){return T(k,p)},langs:function(){return Object.keys(I18N)},keys:function(){return Object.keys(I18N.ru)},
   dbg:function(){return {B:B,L:L,O:O,VAC:VAC,BOX:BOX,act:act}},   // живые объекты для тестов событий (19-events.js)
   state:function(){return {run:run,mode:MODE,seed:SEED,score:score,hp:hp,nb:Math.round(nb),nbCount:nbCount,liz:L.state,x:r6(B.x),z:r6(B.z),t:Math.round(R.t*10)/10,ev:evInfo()}}};
