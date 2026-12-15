@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Буня достаёт Лизика</title>
+<meta name="claude:search" content="Смешная тап-игра для телефона: кошка-сфинкс Буня достаёт старую кошку Лизика. Нужно быстро тапать по появляющимся точкам на Лизике (ухо, нос, лапа), копить комбо и доводить Лизика до обиды. Между раундами можно прокачивать Буню. Мультяшный стиль с фотографиями двух кошек; похожа на кликер или whack-a-mole.">
+<style>
+:root{--bg:#f6efe3;--ink:#2b2a33;--card:#fffaf0;--accent:#e8572f;--accent2:#3b7f8c;--line:#e3d6c0}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1b22;--ink:#f4ecde;--card:#2a2731;--accent:#ff7a4d;--accent2:#6bc0cf;--line:#3b3743}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,"SF Pro Rounded",system-ui,sans-serif;overscroll-behavior:none;touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));gap:8px;position:relative;overflow:hidden}
+.hud{display:flex;align-items:center;gap:10px}
+.avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);flex:none}
+.hud .mid{flex:1;min-width:0}
+.hud .row{display:flex;justify-content:space-between;font-weight:800;font-size:15px}
+.hud .row small{font-weight:600;opacity:.7;font-size:12px}
+.bar{height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f5b73b,var(--accent));border-radius:9px;transition:width .15s}
+.pill{font-weight:800;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 10px;font-size:15px;white-space:nowrap}
+.bubble{min-height:44px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.bubble b{color:var(--accent2)}
+</style>
+<div id="app">
+  <div class="hud">
+    <img class="avatar" id="av" alt="Буня" src="data:image/jpeg;base64,__BUNYA_FACE__">
+    <div class="mid">
+      <div class="row"><span>Буня</span><span id="score">0</span></div>
+      <div class="bar"><i id="irr"></i></div>
+      <div class="row"><small>Раздражение Лизика</small><small id="combo">комбо ×1</small></div>
+    </div>
+    <div class="pill" id="time">45</div>
+  </div>
+  <div class="bubble"><span>😾</span><span id="say"><b>Лизик:</b> Что? Я тут сплю.</span></div>
+</div>
+<style>
+.stage{position:relative;width:100%;aspect-ratio:740/850;max-height:55dvh;margin:0 auto;border-radius:22px;overflow:hidden;border:3px solid var(--line);background:#999;flex:none}
+.stage .wrap{position:absolute;inset:0;transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.stage img.liz{width:100%;height:100%;object-fit:cover;display:block}
+.stage .tint{position:absolute;inset:0;background:#ff2a10;mix-blend-mode:multiply;opacity:0;transition:opacity .2s;pointer-events:none}
+.stage.gone .wrap{transform:translateX(-115%) rotate(-8deg)}
+.shake{animation:shake .28s}
+@keyframes shake{0%{transform:translate(0,0)}20%{transform:translate(-9px,3px) rotate(-1.5deg)}40%{transform:translate(8px,-4px) rotate(1.5deg)}60%{transform:translate(-6px,2px)}80%{transform:translate(4px,-2px)}100%{transform:translate(0,0)}}
+.spot{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;border:4px solid #fff;background:rgba(232,87,47,.9);font-size:34px;display:flex;align-items:center;justify-content:center;animation:pop .18s ease-out,pulse .7s .18s infinite;box-shadow:0 4px 14px rgba(0,0,0,.35);padding:0;color:#fff;cursor:pointer}
+.spot span{position:absolute;top:78px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:800;white-space:nowrap;background:rgba(0,0,0,.65);color:#fff;border-radius:8px;padding:2px 7px}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.float{position:absolute;font-weight:900;font-size:26px;color:#fff;text-shadow:0 2px 0 #c33,0 0 8px #000;pointer-events:none;animation:up .8s forwards;transform:translateX(-50%)}
+@keyframes up{to{transform:translate(-50%,-70px);opacity:0}}
+.bpop{position:absolute;bottom:-70px;width:84px;height:84px;border-radius:50%;object-fit:cover;border:4px solid #fff;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.bpop.l{left:6px;animation:bl .5s}
+.bpop.r{right:6px;animation:br .5s}
+@keyframes bl{0%{transform:translate(-30px,40px) rotate(-30deg)}40%{transform:translate(0,-80px) rotate(10deg)}100%{transform:translate(0,40px)}}
+@keyframes br{0%{transform:translate(30px,40px) rotate(30deg)}40%{transform:translate(0,-80px) rotate(-10deg)}100%{transform:translate(0,40px)}}
+.name{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-weight:800;border-radius:10px;padding:3px 9px;font-size:13px}
+</style>
+<script>
+document.getElementById('app').insertAdjacentHTML('beforeend',
+ '<div class="stage" id="stage"><div class="wrap" id="wrap"><img class="liz" alt="Лизик" src="data:image/jpeg;base64,__LIZIK_BODY__"><div class="tint" id="tint"></div></div><div class="name">Лизик 😑</div></div>');
+</script>
+<style>
+.foot{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:13px;font-weight:700}
+.foot button{font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:6px 10px}
+.ov{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;z-index:5;overflow:auto}
+.ov.hide{display:none}
+.ov h1{margin:0;font-size:30px;line-height:1.1}
+.ov p{margin:0;opacity:.85;font-size:15px;max-width:340px}
+.duo{display:flex;gap:14px}
+.duo img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid var(--accent)}
+.duo img+img{border-color:var(--accent2)}
+.big{font:inherit;font-weight:900;font-size:20px;background:var(--accent);color:#fff;border:0;border-radius:18px;padding:14px 34px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.shop{display:flex;flex-direction:column;gap:8px;width:100%;max-width:360px}
+.shop button{font:inherit;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.shop button small{display:block;opacity:.7;font-weight:500}
+.shop button:disabled{opacity:.45}
+.shop b.c{color:var(--accent);white-space:nowrap}
+.stats{font-weight:800;font-size:17px}
+</style>
+<script>
+document.getElementById('app').insertAdjacentHTML('beforeend',
+ '<div class="foot"><span id="coins">🐟 0</span><span id="best">Рекорд: 0</span><button id="mute">🔊</button></div>'+
+ '<div class="ov" id="start"><div class="duo"><img alt="" src="data:image/jpeg;base64,__BUNYA_FACE__"><img alt="" src="data:image/jpeg;base64,__LIZIK_FACE__"></div><h1>Буня достаёт Лизика</h1><p>Лизик хочет покоя. Буня не даст. Тапай по красным кружочкам на Лизике как можно быстрее: ухо, нос, лапа. Чем длиннее комбо, тем больше очков. Доведи Лизика до обиды!</p><button class="big" id="go">Начать</button></div>'+
+ '<div class="ov hide" id="end"><h1 id="endT">Раунд окончен</h1><div class="stats" id="endS"></div><div class="shop" id="shop"></div><button class="big" id="again">Ещё раз</button></div>');
+</script>
+<script>
+(function(){
+var BUNYA='data:image/jpeg;base64,__BUNYA_FACE__';
+var $=function(i){return document.getElementById(i)};
+var ACTS=[
+ {e:'👂',l:'Мяу в ухо',x:13,y:12,s:['Ай! Моё ухо!','Не мяукай мне в ухо!','Я всё слышу, представь себе!']},
+ {e:'👂',l:'Укусить ухо',x:38,y:11,s:['Буня! Это не игрушка!','Уши не трогать!','Я тебе сейчас покажу!']},
+ {e:'👃',l:'Лапой по носу',x:26,y:31,s:['Нос! Мой нос!','Отстань со своими лапами!','Я вообще-то хозяйка тут!']},
+ {e:'🌀',l:'Прыжок на спину',x:54,y:41,s:['Слезь с меня сейчас же!','Я не лошадь!','У меня спина больная!']},
+ {e:'🍑',l:'Лечь на живот',x:68,y:58,s:['Ты тяжёлая!','Я тут грелась вообще-то!','Дай пожить спокойно!']},
+ {e:'🐾',l:'Хвать за лапу',x:32,y:76,s:['Лапу отдай!','Я старше, имей совесть!','Не тяни, они же хрупкие!']}
+];
+var STAGES=[[30,'Что? Я тут сплю.'],[60,'Буня, отстань, пожалуйста.'],[90,'Я старше! Имей уважение!'],[101,'Всё, я ухожу. Навсегда.']];
+var save={coins:0,best:0,up:{pow:0,life:0,dbl:0}};
+try{var s=JSON.parse(localStorage.getItem('bunya_v1')||'null');if(s&&s.up)save=s}catch(e){}
+function persist(){try{localStorage.setItem('bunya_v1',JSON.stringify(save))}catch(e){}}
+var st={run:false,t:45,score:0,irr:0,combo:0,last:0,hits:0,offs:0,spots:[],side:0,earned:0};
+var muted=false,ac=null;
+function sound(kind){
+ if(muted)return;
+ try{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.type=kind==='hiss'?'sawtooth':'triangle';
+  var f=kind==='hiss'?300:520+Math.random()*260;
+  o.frequency.setValueAtTime(f,t);
+  o.frequency.linearRampToValueAtTime(f*1.6,t+.12);
+  o.frequency.linearRampToValueAtTime(f*.8,t+.3);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.03);g.gain.linearRampToValueAtTime(0,t+.32);
+  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.35);
+ }catch(e){}
+}
+function say(txt){$('say').innerHTML='<b>Лизик:</b> '+txt}
+function stageSay(){for(var i=0;i<STAGES.length;i++){if(st.irr<STAGES[i][0])return STAGES[i][1]}}
+function hud(){
+ $('score').textContent=st.score;
+ $('irr').style.width=Math.min(100,st.irr)+'%';
+ $('tint').style.opacity=(Math.min(100,st.irr)/100*.5).toFixed(2);
+ $('combo').textContent='комбо ×'+mult().toFixed(1).replace('.0','');
+ $('time').textContent=Math.ceil(st.t);
+ $('coins').textContent='🐟 '+save.coins;
+ $('best').textContent='Рекорд: '+save.best;
+}
+function mult(){return 1+Math.min(st.combo,20)/5}
+function maxSpots(){return 1+save.up.dbl}
+function life(){return 1700+save.up.life*300}
+function spawn(){
+ if(!st.run||st.spots.length>=maxSpots())return;
+ var used=st.spots.map(function(s){return s.a});
+ var free=ACTS.filter(function(a){return used.indexOf(a)<0});
+ var a=free[Math.floor(Math.random()*free.length)];
+ var b=document.createElement('button');
+ b.className='spot';b.style.left=a.x+'%';b.style.top=a.y+'%';
+ b.innerHTML=a.e+'<span>'+a.l+'</span>';
+ var sp={a:a,el:b,to:null};
+ sp.to=setTimeout(function(){miss(sp)},life());
+ b.addEventListener('pointerdown',function(ev){ev.preventDefault();hit(sp)});
+ $('stage').appendChild(b);st.spots.push(sp);
+}
+function drop(sp){clearTimeout(sp.to);if(sp.el.parentNode)sp.el.parentNode.removeChild(sp.el);st.spots=st.spots.filter(function(x){return x!==sp})}
+function floatTxt(txt,x,y){
+ var f=document.createElement('div');f.className='float';f.textContent=txt;f.style.left=x+'%';f.style.top=y+'%';
+ $('stage').appendChild(f);setTimeout(function(){f.remove()},850);
+}
+function bpop(){
+ var im=document.createElement('img');im.src=BUNYA;im.alt='';im.className='bpop '+(st.side++%2?'r':'l');
+ $('stage').appendChild(im);setTimeout(function(){im.remove()},520);
+}
+function hit(sp){
+ if(!st.run||st.spots.indexOf(sp)<0)return;
+ var a=sp.a;drop(sp);
+ st.combo++;st.hits++;
+ var pts=Math.round((10+5*save.up.pow)*mult());
+ st.score+=pts;
+ st.irr+=7;
+ floatTxt('+'+pts,a.x,a.y);
+ bpop();sound('meow');
+ var w=$('wrap');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');
+ if(st.irr>=100){leave();return}
+ say(Math.random()<.6?a.s[Math.floor(Math.random()*a.s.length)]:stageSay());
+ hud();
+ setTimeout(spawn,150);
+}
+function miss(sp){
+ if(!st.run)return;
+ drop(sp);
+ st.combo=0;st.irr=Math.max(0,st.irr-5);
+ say('Ха, промахнулась. Так-то лучше.');
+ hud();spawn();
+}
+function leave(){
+ st.offs++;st.score+=100;
+ st.spots.slice().forEach(drop);
+ say('Всё, я ухожу. Навсегда. (+100 за обиду)');
+ floatTxt('ОБИДА! +100',50,45);
+ sound('hiss');
+ $('stage').classList.add('gone');
+ st.irr=100;hud();
+ setTimeout(function(){
+  $('stage').classList.remove('gone');
+  st.irr=35;say('...ладно, вернулась. Но я всё помню.');hud();
+  setTimeout(spawn,300);
+ },1100);
+}
+var timer=null,spawner=null;
+function start(){
+ st={run:true,t:45,score:0,irr:0,combo:0,last:0,hits:0,offs:0,spots:[],side:0,earned:0};
+ $('start').classList.add('hide');$('end').classList.add('hide');
+ say('Что? Я тут сплю.');hud();
+ clearInterval(timer);clearInterval(spawner);
+ timer=setInterval(function(){
+  st.t-=.1;
+  if(st.t<=0){finish();return}
+  hud();
+ },100);
+ spawner=setInterval(spawn,600);
+ spawn();
+}
+function finish(){
+ st.run=false;clearInterval(timer);clearInterval(spawner);
+ st.spots.slice().forEach(drop);
+ var gain=Math.round(st.score/10);
+ save.coins+=gain;
+ var rec=st.score>save.best;if(rec)save.best=st.score;
+ persist();hud();
+ $('endT').textContent=rec?'Новый рекорд!':'Раунд окончен';
+ $('endS').innerHTML='Очки: '+st.score+'<br>Попаданий: '+st.hits+' · Обид: '+st.offs+'<br>Заработано рыбок: 🐟 '+gain;
+ shop();
+ $('end').classList.remove('hide');
+}
+var UPS=[
+ {k:'pow',n:'Громкое мяу',d:'+5 очков за каждое попадание',max:5,cost:function(l){return 15+l*20}},
+ {k:'life',n:'Ниндзя-лапа',d:'Кружочки висят дольше',max:4,cost:function(l){return 20+l*25}},
+ {k:'dbl',n:'Буня зовёт подмогу',d:'Одновременно ещё один кружок',max:2,cost:function(l){return 60+l*80}}
+];
+function shop(){
+ var h='';
+ UPS.forEach(function(u){
+  var l=save.up[u.k],c=u.cost(l),maxed=l>=u.max;
+  h+='<button data-k="'+u.k+'"'+((maxed||save.coins<c)?' disabled':'')+'><span>'+u.n+' ('+l+'/'+u.max+')<small>'+u.d+'</small></span><b class="c">'+(maxed?'макс':'🐟 '+c)+'</b></button>';
+ });
+ $('shop').innerHTML=h;
+}
+$('shop').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b||b.disabled)return;
+ var u=UPS.filter(function(x){return x.k===b.dataset.k})[0];
+ var c=u.cost(save.up[u.k]);
+ if(save.coins<c||save.up[u.k]>=u.max)return;
+ save.coins-=c;save.up[u.k]++;persist();hud();shop();
+});
+$('go').addEventListener('click',start);
+$('again').addEventListener('click',start);
+$('mute').addEventListener('click',function(){muted=!muted;this.textContent=muted?'🔇':'🔊'});
+hud();
+})();
+</script>
+</body>
+</html>

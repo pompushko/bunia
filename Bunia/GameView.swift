@@ -1,0 +1,62 @@
+import SwiftUI
+import WebKit
+import AVFoundation
+
+/// Показывает игру (Game/index.html) во весь экран, передаёт из неё вибрацию и команды Game Center.
+struct GameView: UIViewRepresentable {
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeUIView(context: Context) -> WKWebView {
+        // Звуки игры не перебивают музыку и слушаются беззвучного режима.
+        try? AVAudioSession.sharedInstance().setCategory(.ambient)
+
+        let config = WKWebViewConfiguration()
+        config.allowsInlineMediaPlayback = true
+        config.mediaTypesRequiringUserActionForPlayback = []
+        // JS: window.webkit.messageHandlers.haptic.postMessage("light" | "medium" | "heavy")
+        config.userContentController.add(context.coordinator, name: "haptic")
+        // JS: window.webkit.messageHandlers.gc.postMessage({cmd: ...}) — см. GameCenter.swift
+        config.userContentController.add(context.coordinator, name: "gc")
+
+        let web = WKWebView(frame: .zero, configuration: config)
+        web.isOpaque = false
+        web.backgroundColor = UIColor(red: 0.114, green: 0.094, blue: 0.133, alpha: 1)
+        web.scrollView.isScrollEnabled = false
+        web.scrollView.bounces = false
+        web.scrollView.contentInsetAdjustmentBehavior = .never
+        web.navigationDelegate = context.coordinator
+        #if DEBUG
+        if #available(iOS 16.4, *) { web.isInspectable = true }
+        #endif
+
+        if let url = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Game")
+            ?? Bundle.main.url(forResource: "index", withExtension: "html") {
+            web.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
+        }
+        GameCenter.shared.web = web
+        GameCenter.shared.authenticate()
+        return web
+    }
+
+    func updateUIView(_ uiView: WKWebView, context: Context) {}
+
+    final class Coordinator: NSObject, WKScriptMessageHandler, WKNavigationDelegate {
+        func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+            if message.name == "gc" {
+                GameCenter.shared.handle(message.body)
+                return
+            }
+            let style: UIImpactFeedbackGenerator.FeedbackStyle
+            switch message.body as? String {
+            case "heavy": style = .heavy
+            case "medium": style = .medium
+            default: style = .light
+            }
+            UIImpactFeedbackGenerator(style: style).impactOccurred()
+        }
+
+        func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            GameCenter.shared.notifyJS()   // игра загрузилась — сообщить, вошёл ли игрок
+        }
+    }
+}
