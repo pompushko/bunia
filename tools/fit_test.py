@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Тексты влезают в рамки на всех языках: меню, панели, итоги, кнопка действия (все act.* и drop.*), HUD.
+Вёрстка меню: кнопка 🌐 ничего не закрывает, каждая панель .ov прокручивается до первого элемента (и в горизонтали 844×390).
 
 Для каждого языка из src/js/i18n/ и ширины экрана 390 / 375 (SE) / 320 pt открывает игру (#test&lang=xx) и ищет
 элементы, у которых текст вылез за край (scrollWidth/scrollHeight больше видимого) или кнопка ушла за экран.
@@ -16,6 +17,7 @@ from playwright.sync_api import sync_playwright
 root = pathlib.Path(__file__).resolve().parent.parent
 url = (root / "Bunia/Game/index.html").as_uri()
 SIZES = [(390, 844), (375, 667), (320, 568)]
+LANDSCAPE = (844, 390)  # только вёрстка панелей меню: в горизонтали меню выше экрана
 
 # JS: вернуть список вылезших элементов внутри sel (только видимые). Допуск 1px на округление.
 OVER = """sel => {
@@ -42,6 +44,49 @@ ACT = """() => {
  lab.textContent = old;
  return out;
 }"""
+# JS: панель .ov с id прокручена в начало — первый элемент не выше её верха (при justify-content:center верх
+# уезжал за край и не прокручивался), а кнопка 🌐 в меню не пересекается с другими элементами
+LAYOUT = """id => {
+ const p = document.getElementById(id), out = [];
+ p.scrollTop = 0;
+ const top = p.getBoundingClientRect().top, kids = [...p.children].filter(c => c.getBoundingClientRect().height);
+ if (kids.length && Math.min(...kids.map(c => c.getBoundingClientRect().top)) < top - 1) out.push(id + ': верх панели не прокручивается');
+ if (id === 'start') {
+  const l = document.getElementById('bLang').getBoundingClientRect();
+  p.querySelectorAll('h1, p, button, canvas, .small').forEach(e => {
+   if (e.closest('#bLang')) return;
+   const r = e.getBoundingClientRect();
+   if (r.width && r.left < l.right && r.right > l.left && r.top < l.bottom && r.bottom > l.top)
+    out.push('кнопка 🌐 закрывает: ' + (e.innerText || e.id).trim().slice(0, 40));
+  });
+ }
+ return out;
+}"""
+
+
+def layout(pg):
+    """Вёрстка всех панелей меню на открытой странице: меню, достижения, гардероб, языки, итоги."""
+    bad = pg.evaluate(LAYOUT, "start")
+    for btn, panel in (("#bAch", "pAch"), ("#bShop", "pShop"), ("#bLang", "pLang")):
+        pg.click(btn)
+        pg.wait_for_timeout(80)
+        bad += pg.evaluate(LAYOUT, panel)
+        pg.click("#" + panel + " [data-back]")
+    pg.evaluate("document.getElementById('win').classList.remove('hide')")
+    bad += pg.evaluate(LAYOUT, "win")
+    pg.evaluate("document.getElementById('win').classList.add('hide')")
+    return bad
+
+
+def check_landscape(b, lang):
+    w, h = LANDSCAPE
+    pg = b.new_page(viewport={"width": w, "height": h}, device_scale_factor=2)
+    pg.goto(url + "#test&lang=" + lang)
+    pg.evaluate("document.fonts.ready")
+    pg.wait_for_timeout(200)
+    bad = layout(pg)
+    pg.close()
+    return [f"[{lang} {w}×{h}] {x}" for x in dict.fromkeys(bad)]
 
 
 def check(b, lang, w, h):
@@ -51,7 +96,8 @@ def check(b, lang, w, h):
     pg.goto(url + "#test&lang=" + lang)
     pg.evaluate("document.fonts.ready")
     pg.wait_for_timeout(200)
-    bad = pg.evaluate(OVER, "#start button, #start h1")
+    bad = layout(pg)
+    bad += pg.evaluate(OVER, "#start button, #start h1")
     for btn, panel in (("#bAch", "#pAch"), ("#bShop", "#pShop"), ("#bLang", "#pLang")):
         pg.click(btn)
         pg.wait_for_timeout(80)
@@ -79,6 +125,7 @@ with sync_playwright() as p:
         n = len(fails)
         for w, h in SIZES:
             fails += check(b, lang, w, h)
+        fails += check_landscape(b, lang)
         print(f"{lang}: {'OK' if len(fails) == n else f'{len(fails) - n} проблем'}")
     b.close()
 for f in fails:
