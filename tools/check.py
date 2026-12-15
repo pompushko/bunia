@@ -202,6 +202,8 @@ for lang, d in dicts.items():
     for lb in lb_ids:
         if not g.get("leaderboards", {}).get(lb, {}).get("name"):
             errors.append(f"gamecenter/l10n/{lang}.json: нет названия таблицы {lb}")
+        elif len(g["leaderboards"][lb]["name"]) > 30:
+            errors.append(f"gamecenter/l10n/{lang}.json: название таблицы {lb} длиннее 30 символов (лимит App Store Connect)")
     for a in gc_list:
         e = g.get("achievements", {}).get(a["id"], {})
         if not all(e.get(x) for x in ("title", "preEarnedDescription", "earnedDescription")):

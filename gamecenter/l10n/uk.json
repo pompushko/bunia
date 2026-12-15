@@ -3,13 +3,13 @@
  "language": "Ukrainian",
  "leaderboards": {
   "bunia.time.classic": {
-   "name": "Найшвидша перемога: Класика"
+   "name": "Найкращий час: Класика"
   },
   "bunia.time.owners": {
-   "name": "Найшвидша перемога: Хазяї вдома"
+   "name": "Найкращий час: Хазяї вдома"
   },
   "bunia.time.neighbor": {
-   "name": "Найшвидша перемога: До сусіда"
+   "name": "Найкращий час: До сусіда"
   },
   "bunia.daily": {
    "name": "Квартира дня"

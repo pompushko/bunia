@@ -3,13 +3,13 @@
  "language": "French (France)",
  "leaderboards": {
   "bunia.time.classic": {
-   "name": "Victoire express : Classique"
+   "name": "Chrono : Classique"
   },
   "bunia.time.owners": {
-   "name": "Victoire express : Maman est là"
+   "name": "Chrono : Maman est là"
   },
   "bunia.time.neighbor": {
-   "name": "Victoire express : Chez le voisin"
+   "name": "Chrono : Chez le voisin"
   },
   "bunia.daily": {
    "name": "Appart du jour"

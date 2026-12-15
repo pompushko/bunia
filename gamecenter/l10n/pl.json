@@ -3,13 +3,13 @@
  "language": "Polish",
  "leaderboards": {
   "bunia.time.classic": {
-   "name": "Najszybsza wygrana: Klasyka"
+   "name": "Najlepszy czas: Klasyka"
   },
   "bunia.time.owners": {
-   "name": "Najszybsza wygrana: Mama w domu"
+   "name": "Najlepszy czas: Mama w domu"
   },
   "bunia.time.neighbor": {
-   "name": "Najszybsza wygrana: U sąsiada"
+   "name": "Najlepszy czas: U sąsiada"
   },
   "bunia.daily": {
    "name": "Mieszkanie dnia"

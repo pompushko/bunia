@@ -32,6 +32,11 @@ French (France), German, Italian, Polish, Turkish, Ukrainian, Japanese, Korean, 
 - Отдельная версия игры для этого не нужна: локализации Game Center подхватываются с ближайшей отправкой на проверку.
 
 ## Состояние
+16.12.2026: локализации на всех 13 языках внесены в App Store Connect — 36 достижений × 13 языков (медали те же,
+что у русских) и 5 таблиц. Название таблицы — не длиннее 30 символов (`tools/check.py` проверяет). Внесено через
+веб-API App Store Connect (`/iris/v1/gameCenterAchievementLocalizations`, `…Images`, `gameCenterLeaderboardLocalizations`)
+из открытой сессии браузера; скрипт идемпотентный: пропускает уже заведённые языки и догружает недостающие медали.
+
 Всё заведено в App Store Connect (статус «Prepare for Submission»). Development-сборки из Xcode уже видят таблицы
 и достижения (среда Game Center sandbox). Для игроков из App Store они заработают, когда при первой отправке версии
 на проверку будут добавлены в неё (кнопка «Add for Review» у каждого элемента или галочка Game Center у версии).
