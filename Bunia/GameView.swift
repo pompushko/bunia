@@ -17,6 +17,13 @@ struct GameView: UIViewRepresentable {
         config.userContentController.add(context.coordinator, name: "haptic")
         // JS: window.webkit.messageHandlers.gc.postMessage({cmd: ...}) — см. GameCenter.swift
         config.userContentController.add(context.coordinator, name: "gc")
+        // Языки iOS по порядку (Настройки → Основные → Язык и регион) → window.BUNIA_LANGS до загрузки игры.
+        // Игра берёт первый, на который есть перевод (src/js/00-i18n.js), иначе английский; выбор в меню важнее.
+        if let data = try? JSONSerialization.data(withJSONObject: Locale.preferredLanguages),
+           let langs = String(data: data, encoding: .utf8) {
+            config.userContentController.addUserScript(WKUserScript(
+                source: "window.BUNIA_LANGS=\(langs);", injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         #if DEBUG
         // Только Debug: строки из тестового режима игры (#test) → консоль Xcode / devicectl --console.
         config.userContentController.add(context.coordinator, name: "log")

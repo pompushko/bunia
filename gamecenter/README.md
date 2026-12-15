@@ -19,6 +19,15 @@
 Новая пакость в игре = новое достижение в App Store Connect с ID `bunia.ach.<id>`, иначе Game Center её проигнорирует
 (в игре она всё равно засчитается). Живое достижение нельзя удалить, а сумма очков не больше 1000.
 
+## Перевод (Localization)
+Русские тексты — `achievements.json`, английские — `l10n/en.json` (названия совпадают с игрой: ключи `ach.<id>` в
+`src/js/i18n/en.js`, `tools/check.py` следит). Внести в App Store Connect → приложение → Game Center:
+- **Достижения:** открыть каждое → Localization → «+» → English (U.S.) → Title = `title`, Pre-earned Description =
+  `preEarnedDescription`, Earned Description = `earnedDescription`, Image — та же медаль `achievements/<id>.png`.
+- **Таблицы:** открыть каждую → Localization → «+» → English (U.S.) → Name = `name`; у `bunia.score` ещё Formatter Suffix
+  (singular / plural) = `suffixSingular` / `suffixPlural`; у таблиц времени суффикс не нужен.
+- Отдельная версия игры для этого не нужна: локализации Game Center подхватываются с ближайшей отправкой на проверку.
+
 ## Состояние
 Всё заведено в App Store Connect (статус «Prepare for Submission»). Development-сборки из Xcode уже видят таблицы
 и достижения (среда Game Center sandbox). Для игроков из App Store они заработают, когда при первой отправке версии

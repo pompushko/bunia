@@ -7,11 +7,11 @@ var EASY=false;
  var arrow=document.createElement('div');arrow.className='tutArrow';document.body.appendChild(arrow);
  var step=-1,stepT=0,timer=null;
  var STEPS=[
-  {t:'Найди Лизика — она где-то спит. Веди Буню джойстиком.',to:function(){return lizOn()?[L.x,L.z,L.y*11+26]:null},done:function(){return nearLizik()||L.pokes>0||L.state==='chase'}},
-  {t:'Жми «Достать Лизика». Три раза — и она разозлится!',el:'act',done:function(){return L.state==='chase'}},
-  {t:'Беги! Убегай джойстиком или жми «Дать сдачи».',done:function(){return L.state!=='chase'}},
-  {t:'Скинь вещь со стола: подойди и жми «Скинуть».',to:function(){var it=items.filter(function(i){return !i.knocked})[0];return it?[it.x,it.z,it.y*11+18]:null},done:function(){return R.drops>0}},
-  {t:'Шкала сверху — терпение соседа. Достань его 3 раза — и победа!',el:'nb',done:function(){return stepT>5}}];
+  {t:'tut.find',to:function(){return lizOn()?[L.x,L.z,L.y*11+26]:null},done:function(){return nearLizik()||L.pokes>0||L.state==='chase'}},
+  {t:'tut.poke',el:'act',done:function(){return L.state==='chase'}},
+  {t:'tut.run',done:function(){return L.state!=='chase'}},
+  {t:'tut.drop',to:function(){var it=items.filter(function(i){return !i.knocked})[0];return it?[it.x,it.z,it.y*11+18]:null},done:function(){return R.drops>0}},
+  {t:'tut.nb',el:'nb',done:function(){return stepT>5}}];
  function show(s){box.textContent=s;box.style.display=s?'block':'none'}
  function finish(){clearInterval(timer);timer=null;step=-1;show('');arrow.style.display='none';if(!save.tut){save.tut=1;persist()}}
  function point(){var s=STEPS[step],x,y;
@@ -23,12 +23,12 @@ var EASY=false;
   if(s.el==='nb')ch='▲';
   arrow.textContent=ch;arrow.style.left=cx+'px';arrow.style.top=cy+'px';arrow.style.display='block'}
  function tick(){if(!run)return;stepT+=.15;
-  while(step<STEPS.length&&STEPS[step].done()){step++;stepT=0;if(step<STEPS.length)show(STEPS[step].t)}
+  while(step<STEPS.length&&STEPS[step].done()){step++;stepT=0;if(step<STEPS.length)show(T(STEPS[step].t))}
   if(step>=STEPS.length){finish();return}
   point()}
  var start0=start;start=function(m){var r=start0.apply(this,arguments);
   if(timer)finish();EASY=false;
-  if(MODE==='classic'&&!DAILY&&!save.tut&&!(save.games>0)&&!HQ.notut){EASY=true;step=0;stepT=0;show(STEPS[0].t);timer=setInterval(tick,150)}
+  if(MODE==='classic'&&!DAILY&&!save.tut&&!(save.games>0)&&!HQ.notut){EASY=true;step=0;stepT=0;show(T(STEPS[0].t));timer=setInterval(tick,150)}
   return r};
  var end0=endGame;endGame=function(){if(timer)finish();EASY=false;return end0.apply(this,arguments)};
 })();

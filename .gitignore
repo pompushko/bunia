@@ -3,6 +3,6 @@ xcuserdata/
 DerivedData/
 build/
 *.xcuserstate
-tools/smoke.png
+tools/smoke*.png
 tools/shot.png
 __pycache__/

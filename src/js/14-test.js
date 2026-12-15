@@ -44,7 +44,7 @@
   var fr=[],lastT=performance.now(),rep=performance.now();
   (function tick(now){requestAnimationFrame(tick);fr.push(now-lastT);lastT=now;
    if(now-rep>=5000){var a=fr.slice(1).sort(function(x,y){return x-y}),n=a.length,avg=a.reduce(function(s,v){return s+v},0)/n,p95=a[Math.floor(n*.95)];
-    var line='FPS avg '+(1000/avg).toFixed(1)+' | кадр p95 '+p95.toFixed(1)+' мс, max '+a[n-1].toFixed(1)+' мс | n='+n;el.textContent=line;log(line);fr=[];rep=now}})(lastT)}
+    var line='FPS avg '+(1000/avg).toFixed(1)+' | frame p95 '+p95.toFixed(1)+' ms, max '+a[n-1].toFixed(1)+' ms | n='+n;el.textContent=line;log(line);fr=[];rep=now}})(lastT)}
 
  if(HQ.seed!==undefined||HQ.mode!==undefined){var sd=HQ.seed!==undefined?parseInt(HQ.seed,10):undefined;
   if(HQ.mode==='daily')start('classic',dailySeed(),true);else start(HQ.mode||'classic',sd)}

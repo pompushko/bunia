@@ -41,7 +41,7 @@
   scene.tweens.add({targets:o,y:s[1]-48,alpha:0,delay:420,duration:600,ease:'Quad.easeIn',onComplete:function(){o.destroy()}})};
  // крупная надпись комбо от ×3
  var combo0=bumpCombo;bumpCombo=function(){var r=combo0.apply(this,arguments);if(scene&&combo>=3){
-  var o=scene.add.text(innerWidth/2,innerHeight*.3,'КОМБО ×'+combo,{fontFamily:'"Press Start 2P"',fontSize:'16px',color:'#ffd166',stroke:'#1d1822',strokeThickness:5}).setOrigin(.5).setScale(.3).setAngle(-6).setDepth(21);
+  var o=scene.add.text(innerWidth/2,innerHeight*.3,T('fx.combo',{n:combo}),{fontFamily:'"Press Start 2P"',fontSize:'16px',color:'#ffd166',stroke:'#1d1822',strokeThickness:5}).setOrigin(.5).setScale(.3).setAngle(-6).setDepth(21);
   scene.tweens.add({targets:o,scale:1+Math.min(combo,10)*.06,angle:4,duration:220,ease:'Back.easeOut'});
   scene.tweens.add({targets:o,alpha:0,y:innerHeight*.3-24,delay:650,duration:350,onComplete:function(){o.destroy()}})}return r};
  var bang0=bang;bang=function(){var r=bang0.apply(this,arguments);if(confetti)confetti.explode(60,innerWidth/2,innerHeight*.42);return r};

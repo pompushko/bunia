@@ -22,12 +22,12 @@ python3 tools/check.py
 python3 tools/smoke_test.py
 ```
 
-Запускает игру, бегает по кругу, жмёт действие, включает «Хозяева дома». Ожидается `Ошибки JS: нет`. Снимок — `tools/smoke.png` (в `.gitignore`).
+Запускает игру на каждом языке (`#test&lang=ru`, `#test&lang=en`): открывает панели меню, бегает по кругу, жмёт действие, включает «Хозяева дома». В английском на экране не должно быть русских букв. Потом проверяет переключатель языка: выбор сохраняется в `save.lang` и переживает перезапуск. Ожидается `Ошибки JS: нет` и код выхода 0. Снимки — `tools/smoke.png`, `tools/smoke_en.png` (в `.gitignore`).
 
 Playwright ставь в venv вне репозитория:
 
 ```
-python3 -m venv ../.venv && ../.venv/bin/pip install playwright && ../.venv/bin/python -m playwright install chromium
+python3 -m venv ../.venv && ../.venv/bin/pip install playwright fonttools brotli && ../.venv/bin/python -m playwright install chromium
 ../.venv/bin/python tools/smoke_test.py
 ```
 
@@ -57,6 +57,7 @@ python3 tools/shot.py --mode daily --date 2026-12-20 --walk right:1200,act:0 --o
 ```
 
 - `--mode menu|classic|owners|nb|daily` — какую кнопку меню нажать.
+- `--lang ru|en` — язык игры. Длинные строки проверяй на ширине iPhone SE: `--lang en` + свой `viewport` 375×667 (тексты на кнопке действия должны влезать в 124×124, HUD — в одну строку).
 - `--date ГГГГ-ММ-ДД` подменяет `Date` (таймеры идут как обычно). С `--mode daily` даёт **одну и ту же квартиру** — так сравнивают «до» и «после». Обычные режимы берут случайную квартиру.
 - `--season ny|hw|val|mar|none` — сезон через хэш адреса (ёлка, тыква, конфеты, букет).
 - `--walk right:1500,up:400,act:0` — зажать стрелку на N мс, `act` — пробел (кнопка действия).
