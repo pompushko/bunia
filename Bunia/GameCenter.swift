@@ -82,11 +82,17 @@ final class GameCenter: NSObject, GKGameCenterControllerDelegate {
         gameCenterViewController.dismiss(animated: true)
     }
 
-    private func present(_ vc: UIViewController) {
+    /// Показать экран поверх игры (Game Center, лист «Поделиться» из GameView). На iPad лист — поповер по центру.
+    func present(_ vc: UIViewController) {
         DispatchQueue.main.async {
             guard var top = UIApplication.shared.connectedScenes
                 .compactMap({ ($0 as? UIWindowScene)?.keyWindow?.rootViewController }).first else { return }
             while let next = top.presentedViewController { top = next }
+            if let pop = vc.popoverPresentationController {
+                pop.sourceView = top.view
+                pop.sourceRect = CGRect(x: top.view.bounds.midX, y: top.view.bounds.midY, width: 0, height: 0)
+                pop.permittedArrowDirections = []
+            }
             top.present(vc, animated: true)
         }
     }

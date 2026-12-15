@@ -39,7 +39,7 @@ $('winLB').addEventListener('click',function(){gc({cmd:'show',what:'lb:'+(DAILY?
 function endGame(won){
  run=false;var gain=Math.floor(score/BAL.fishPer),rec=false;gc({cmd:'submit',id:GCID.score,value:score});if(won)gc({cmd:'submit',id:GCID[MODE]||GCID.classic,value:gcTime(R.t)});save.fish+=gain;save.games=(save.games||0)+1;
  if(won){save.wins=(save.wins||0)+1;var bk=MODE==='nb'?'bestN':(MODE==='owners'?'bestO':'best');if(!save[bk]||R.t<save[bk]){save[bk]=R.t;rec=true}}
- persist();
+ persist();CARD=cardData(won);
  $('winF').textContent=[T(DAILY?'flat.daily':'flat.no',{n:SEED}),T('end.gain',{n:gain}),T('end.total',{n:save.fish}),T('end.time',{t:fmtT(R.t)})].concat(rec?[T('end.record')]:[]).join('   ·   ');
  $('winA').innerHTML=R.got.length?R.got.map(function(a){return '<div class="ach on"><i>'+a.i+'</i><span>'+a.n+'<small>'+a.d+'</small></span><span class="f">+'+a.f+' 🐟</span></div>'}).join(''):'<div class="small">'+T('end.none')+'</div>';
  $('winLB').style.display=GC.app?'':'none';

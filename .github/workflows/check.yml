@@ -35,3 +35,5 @@ jobs:
           grep -q "Ошибки JS: нет" smoke.log
       - name: Тексты влезают в рамки (все языки, 390/375/320 pt)
         run: python3 tools/fit_test.py
+      - name: Карточка для сторис (все языки и сезоны)
+        run: python3 tools/card_test.py
