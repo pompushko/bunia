@@ -379,6 +379,8 @@ function resolve(p,R){
  p.x=Math.max(WX0+.6,Math.min(WX1-.6,p.x));p.z=Math.max(-7.5,Math.min(7.6,p.z))}
 // ---------- items
 var items=[],NAMES={cup:'кружка',glass:'стакан',book:'книга',remote:'пульт',plant:'цветок',roll:'рулон бумаги',slippers:'тапки',tree:'ёлка',pumpkin:'тыква',candy:'конфеты',bouquet:'букет'};
+// винительный падеж для кнопки «Скинуть …» (где отличается от NAMES)
+var NAMES_ACC={cup:'кружку',book:'книгу',tree:'ёлку',pumpkin:'тыкву'};
 function item(kind,x,z,y){items.push({kind:kind,x0:x,z0:z,y0:y,x:x,z:z,y:y,knocked:false,fall:false,vx:0,vz:0,vy:0,rot:0})}
 function resetItems(){items.forEach(function(it){it.knocked=false;it.fall=false;it.x=it.x0;it.z=it.z0;it.y=it.y0;it.rot=0})}
 function drawItem(it,sx,sy){var c=ctx,flat=it.knocked&&!it.fall;
@@ -706,7 +708,7 @@ function frame(now){
   if(LV.duplex){var bf=ROOMS[room(B.x)].fl;if(bf&&bf!==R.floor){R.floor=bf;banner(bf===2?'2 ЭТАЖ':'1 ЭТАЖ');if(bf===2)unlock('upstairs')}}
   var na=nearAngry(),nl=!na&&nearLizik(),ni=!na&&!nl&&nearItem();
   var naq=!na&&nearAqua()&&!nearLizik();
-  $('actL').textContent=naq?'Ловить рыбку':na?'Дать сдачи':(L.state==='chase'?'Беги!':nl?'Достать Лизика':(ni?'Скинуть '+NAMES[ni.kind]:'Мяу'));$('actE').textContent=naq?'🎣':na?'🥊':(L.state==='chase'?'💨':nl?'😾':(ni?'🫳':'😼'));
+  $('actL').textContent=naq?'Ловить рыбку':na?'Дать сдачи':(L.state==='chase'?'Беги!':nl?'Достать Лизика':(ni?'Скинуть '+(NAMES_ACC[ni.kind]||NAMES[ni.kind]):'Мяу'));$('actE').textContent=naq?'🎣':na?'🥊':(L.state==='chase'?'💨':nl?'😾':(ni?'🫳':'😼'));
   if(owners()&&(O.state==='warn'||O.state==='look')&&oRoomSame()&&L.state!=='chase'){$('actL').textContent=angel()?'Ты ангел 😇':'Прикинуться ангелом';$('actE').textContent='😇'}
   hud();
  }

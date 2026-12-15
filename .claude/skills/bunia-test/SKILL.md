@@ -94,7 +94,19 @@ python3 tools/iphone_test.py --no-build --plain  # обычный запуск: 
 
 Как это устроено: `xcodebuild` с `-allowProvisioningUpdates` (подпись автоматическая), `xcrun devicectl device install app`, запуск с аргументом `-BuniaHash "<хэш>"` и `--console`. В Debug-сборке `GameView.swift` добавляет хэш к адресу игры и печатает сообщения моста `log` как `[bunia] …`. В Release этого кода нет. Скриншоты — `xcrun devicectl device capture screenshot` (лежат в `../phone/`, смотри их Read-ом).
 
-Ограничения: тапать по экрану телефона агент не может (mobile-mcp не запускает агент на устройстве), поэтому всё, что требует действий, делается автопилотом или параметрами хэша. Тестовый режим не трогает сохранение игрока — после прогона проверь `--plain`-скриншотом меню, что рыбки и пакости на месте.
+Тестовый режим не трогает сохранение игрока — после прогона проверь `--plain`-скриншотом меню, что рыбки и пакости на месте.
+
+### Ручное управление через mobile-mcp (тапы, джойстик)
+
+mobile-mcp умеет тапать и водить пальцем по реальному iPhone. Так проверяют то, чего не видит автопилот: кнопки меню, джойстик, кнопку действия, тексты на кнопках.
+
+1. Запуск в тестовом режиме, чтобы не трогать сохранение: `mobile_launch_app` с `packageName: com.pupa.bunia` и `arguments: ["-BuniaHash", "test&season=none&fps"]` (сначала `mobile_terminate_app`).
+2. `mobile_take_screenshot` с `maxSize: 600` возвращает множители перевода в координаты экрана (430×932 точек на iPhone 15 Pro Max): умножай x и y снимка на них.
+3. Тап — `mobile_click_on_screen_at_coordinates`. Джойстик — `mobile_drag_on_screen` из центра круга (≈62, 823) в нужную сторону на 40–60 точек, `hold: 100`; Буня идёт, пока палец ведёт. Кнопка действия ≈ (357, 831).
+4. Цепочки «тап → пауза → снимок» собирай в `mobile_batch_commands` (шаг `delay`).
+5. Элементы страницы внутри WKWebView `mobile_list_elements_on_screen` не видит — ориентируйся по скриншоту.
+
+Если mobile-mcp пишет `timed out waiting for DeviceKit agent`: телефон должен быть разблокирован; проверь агент `mobilecli agent status --device <udid>` (бинарник лежит в `~/.npm/_npx/*/node_modules/@mobilenext/mobilecli-darwin-arm64/`), затем один раз сделай `mobilecli screenshot --device <udid> --output /tmp/x.png -v` — холодный старт агента (XCUITest-раннер) дольше таймаута mobile-mcp, после него mobile-mcp работает. Если агента нет — `mobilecli agent install --device <udid> --provisioning-profile <профиль разработчика>.mobileprovision`.
 
 Что проверять глазами владельцу: вибрация, звук в беззвучном режиме (должен молчать), плашки Game Center, вырез экрана. Норма производительности сейчас: 60 FPS, кадр p95 ≈17 мс на iPhone 15 Pro Max.
 
