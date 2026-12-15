@@ -1,0 +1,23 @@
+# Буня дома
+
+Пиксельная 2D-игра для iPhone: HTML5 canvas + JS в одном файле, приложение — SwiftUI-обёртка с WKWebView, Game Center. Игра на русском, общение с владельцем тоже на русском.
+
+Сначала прочитай `DEVELOPMENT.md` (история, решения, устройство кода, баланс) и `README.md`.
+
+## Главное
+
+- Игру правь в `src/game.tpl.html`. `Bunia/Game/index.html` — результат сборки, руками не правится, но коммитится.
+- После правки: `python3 tools/build.py` → `python3 tools/check.py` → `python3 tools/smoke_test.py` (Playwright).
+- Не ломай: порядок `RNG` в `buildLevel` (квартира дня), формат сохранения `bunia_v1`, ID пакостей и таблиц Game Center, мосты `haptic`/`gc`.
+- Никакой сети, зависимостей и CDN: игра офлайн, в App Store заявлено «Data Not Collected».
+- В конце работы допиши в `DEVELOPMENT.md` запрос и что сделано.
+
+## Скиллы (`.claude/skills/`)
+
+| Скилл | Когда |
+|---|---|
+| `bunia-dev` | Любая правка игры: карта кода, цикл, стиль |
+| `bunia-feature` | Новая пакость, наряд, вещь, мебель, комната, сезон, режим, баланс |
+| `bunia-test` | Проверки, смоук-тест, скриншоты (`tools/shot.py`), сборка iOS |
+| `bunia-refactor` | Рефакторинг, инварианты, список техдолга |
+| `bunia-release` | Новая версия в App Store, Game Center |
