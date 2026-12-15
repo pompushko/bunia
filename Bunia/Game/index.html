@@ -64,6 +64,9 @@ canvas.px{image-rendering:pixelated}
 .toast{position:fixed;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 100px);transform:translateX(-50%);background:#ffd166;color:#1d1822;border:3px solid #1d1822;box-shadow:3px 3px 0 #1d1822;font-size:9px;line-height:1.6;padding:7px 10px;z-index:12;display:none;max-width:90vw;text-align:center;pointer-events:none}
 .toast.on{display:block}
 .big:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #000}
+.tut{position:fixed;left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 150px);transform:translateX(-50%);background:#fff3d6;color:#1d1822;border:3px solid #1d1822;box-shadow:3px 3px 0 #1d1822;font-size:9px;line-height:1.7;padding:8px 10px;z-index:11;display:none;width:min(320px,88vw);text-align:center;pointer-events:none}
+.tutArrow{position:fixed;z-index:11;display:none;transform:translate(-50%,-100%);color:#ffd166;font-size:22px;text-shadow:2px 2px 0 #1d1822,-2px -2px 0 #1d1822,2px -2px 0 #1d1822,-2px 2px 0 #1d1822;pointer-events:none;animation:tutBob .7s steps(2) infinite}
+@keyframes tutBob{50%{margin-top:-6px}}
 </style>
 <div id="ui">
   <div class="top">
@@ -417,7 +420,17 @@ function hud(){var s=score+'|'+Math.round(nb)+'|'+nbCount+'|'+combo+'|'+hp+'|'+M
 function resetGame(){resetRun();PG.forEach(function(g){g.x=g.hx;g.z=g.hz;g.y=0;g.st='walk'});AQF.forEach(function(f){f.gone=false});aqCool=0;B.x=LV.bstart[0];B.z=LV.bstart[1];R.floor=(ROOMS[room(B.x)]||{}).fl||1;B.y=0;B.idle=0;B.dir=1;hp=3;B.inv=0;
  L={x:lizOn()?SPOTS[0][0]:-999,z:lizOn()?SPOTS[0][1]:-999,y:.7,dir:-1,state:'rest',path:[],pi:0,pokes:0,hop:0,spot:0,ph:0,chaseT:0,hitCd:0,swat:0,stun:0,restT:0};
  score=0;nb=0;nbCount=0;combo=0;resetItems();lastHud='';hud();say('Подсказка','найди Лизика и жми «Достать».')}
-var lines=['Что? Отстань, я сплю.','Буня, не трогай меня!','Я старше! Имей уважение!','Всё, я ухожу. Навсегда.'];
+// варианты реплик, чтобы не повторялись; rline не берёт ту же фразу два раза подряд
+var LINES={
+ poke1:['Что? Отстань, я сплю.','М-м-м... Кто здесь?','Я только задремала!','Буня, иди играй в другом месте.','Не трогай мой хвост.'],
+ poke2:['Буня, не трогай меня!','Я старше! Имей уважение!','Ещё раз — и пожалеешь.','Ш-ш-ш! Я предупреждаю!','Последний раз прошу по-хорошему.'],
+ poke3:['Всё! Моё терпение лопнуло!','Ты сама напросилась!','Ну держись, мелкая!'],
+ rage:['Ну всё, Буня! Сейчас получишь!','Ах так?! Держись!','Догоню — уши надеру!','Кто здесь главная кошка?!'],
+ hit:['Получай, хулиганка!','Вот тебе!','Будешь знать!','Это за мой хвост!','Не дразни старших!'],
+ nb:['Да сколько можно?! Я полицию вызову!','Опять эта кошка! Тишина после 23:00!','Я сейчас поднимусь к вам!','Мне завтра на работу! Прекратите!','Я управляющей компании пожалуюсь!'],
+ nbHome:['Да что ж это такое! Чья это кошка?!','Кто пустил сюда кошку?!','Мой халат! Мои тапки!','Брысь из моей квартиры!']};
+var lastLine={};
+function rline(k){var a=LINES[k],s;do{s=a[Math.floor(Math.random()*a.length)]}while(a.length>1&&s===lastLine[k]);lastLine[k]=s;return s}
 var tagB=mkTag('БУНЯ'),tagL=mkTag('ЛИЗИК'),tagO=mkTag('ХОЗЯЙКА');
 function mkTag(t){var d=document.createElement('div');d.className='tag';d.textContent=t;document.body.appendChild(d);return d}
 var camX=0,camY=0;
@@ -462,7 +475,7 @@ function drawAquaFish(cx,cy){var a=LV.aq;if(!a||!a.f)return;var f=a.f,W=Math.rou
 function nearItem(){var best=null,bd=2;items.forEach(function(it){if(it.knocked)return;var d=dist(B.x,B.z,it.x,it.z);if(d<bd&&Math.abs(B.y-it.y)<.9){bd=d;best=it}});return best}
 function nearAngry(){return lizOn()&&L.state==='chase'&&L.stun<=0&&dist(B.x,B.z,L.x,L.z)<1.9&&Math.abs(B.y-L.y)<1.2}
 function nearLizik(){return lizOn()&&dist(B.x,B.z,L.x,L.z)<2.2&&Math.abs(B.y-L.y)<1.1&&L.state!=='chase'}
-function addNb(v){nb+=v;if(nb>=100){nb=0;nbCount++;score+=200;banner(MODE==='nb'?'СОСЕД В ЯРОСТИ!\n+200':'СОСЕД СТУЧИТ\nВ СТЕНУ! +200');bang();shake=.5;unlock('neighbor');say('Сосед',MODE==='nb'?'Да что ж это такое! Чья это кошка?!':'Да сколько можно?! Я полицию вызову!');if(nbCount>=3)setTimeout(win,1700)}}
+function addNb(v){nb+=v;if(nb>=100){nb=0;nbCount++;score+=200;banner(MODE==='nb'?'СОСЕД В ЯРОСТИ!\n+200':'СОСЕД СТУЧИТ\nВ СТЕНУ! +200');bang();shake=.5;unlock('neighbor');say('Сосед',rline(MODE==='nb'?'nbHome':'nb'));if(nbCount>=3)setTimeout(win,1700)}}
 function bumpCombo(){var n=performance.now();combo=(n-lastAct<3500)?combo+1:1;lastAct=n;if(combo>=5)unlock('combo5');var dm=dareMult();if(dm>1)fx('ДЕРЗОСТЬ ×2',B.x,B.z,62);return (1+Math.min(combo,10)*.25)*dm}
 function act(){
  if(!run||cd>0)return;
@@ -474,7 +487,7 @@ function act(){
  if(nearAqua()&&!nearLizik()){B.lunge=1;fishAct();return}
  if(nearLizik()){
   slap();var m=bumpCombo(),pts=Math.round(25*m);score+=pts;L.pokes++;unlock('poke');L.hop=1;meow();hiss();
-  fx('+'+pts,L.x,L.z,40+L.y*11);addNb(15);say('Лизик',lines[Math.min(L.pokes-1,3)]);
+  fx('+'+pts,L.x,L.z,40+L.y*11);addNb(15);say('Лизик',rline(['poke1','poke2','poke3'][Math.min(L.pokes,3)-1]));
   if(L.pokes>=3){L.pokes=0;score+=100;fx('ЗЛАЯ! +100',L.x,L.z,56);startChase()}
  }else{
   var it=nearItem();
@@ -653,8 +666,8 @@ function drawOwner(cx,cy){
 function drawRoomGlow(cx,cy){if(O.state!=='warn'&&O.state!=='look'&&O.state!=='scold')return;var RM=ROOMS[room(O.x)],rx=[RM.x0,RM.x1];
  ctx.fillStyle=O.state==='warn'?(Math.floor(tNow*6)%2?'rgba(255,90,40,.16)':'rgba(255,90,40,.05)'):O.state==='scold'?'rgba(255,40,40,.2)':'rgba(255,230,90,.2)';
  ctx.fillRect(X(rx[0])-cx,Y(-8)-cy,(rx[1]-rx[0])*U,16*U)}
-function startChase(){R.rages++;R.chaseHits=0;unlock('rage');if(R.rages>=3)unlock('rage3');L.state='chase';L.chaseT=9;L.hitCd=.7;banner('ЛИЗИК В ЯРОСТИ!\nБЕГИ!');say('Лизик','Ну всё, Буня! Сейчас получишь!');hiss()}
-function hit(){slap();haptic('heavy');hp--;R.hits++;R.chaseHits++;L.hitCd=1.1;B.inv=1.4;L.hop=1;shake=.25;hiss();bang();var dx=B.x-L.x,dz=B.z-L.z,l=Math.hypot(dx,dz)||1;B.x+=dx/l*1.1;B.z+=dz/l*1.1;resolve(B,.38);fx('ШЛЁП!',B.x,B.z,50);say('Лизик','Получай, хулиганка!');lastHud='';hud();if(hp<=0){run=false;setTimeout(lose,600)}}
+function startChase(){R.rages++;R.chaseHits=0;unlock('rage');if(R.rages>=3)unlock('rage3');L.state='chase';L.chaseT=EASY?7:9;L.hitCd=.7;banner('ЛИЗИК В ЯРОСТИ!\nБЕГИ!');say('Лизик',rline('rage'));hiss()}
+function hit(){slap();haptic('heavy');hp--;R.hits++;R.chaseHits++;L.hitCd=1.1;B.inv=1.4;L.hop=1;shake=.25;hiss();bang();var dx=B.x-L.x,dz=B.z-L.z,l=Math.hypot(dx,dz)||1;B.x+=dx/l*1.1;B.z+=dz/l*1.1;resolve(B,.38);fx('ШЛЁП!',B.x,B.z,50);say('Лизик',rline('hit'));lastHud='';hud();if(hp<=0){run=false;setTimeout(lose,600)}}
 function lose(){$('winH').textContent='ЛИЗИК ПОБЕДИЛА';$('winT').textContent='Лизик загоняла Буню. Счёт: '+score+'. Не дразни старших!';endGame(false)}
 function win(){run=false;unlock('win');if(DAILY)dailyWin();if(MODE==='owners'){unlock('owner_win');if(!strikes)unlock('owner_clean')}if(MODE==='nb'){unlock('visit');if(!strikes)unlock('visit_clean')}if(R.t<150)unlock('win_fast');if(!R.hits)unlock('win_full');$('winH').textContent='СОСЕД ДОСТАН!';$('winT').textContent='Счёт: '+score+'. '+(MODE==='nb'?'Сосед побежал жаловаться хозяйке, а Буня тихо вернулась домой через балкон.':'Лизик бегает от тебя по всей квартире, а сосед написал заявление в управляющую компанию.');endGame(true)}
 function start(m,seed,daily){MODE=(m==='owners'||m==='nb')?m:'classic';HUM={};lastMode=MODE;DAILY=!!daily;buildLevel(seed||(1000+Math.floor(Math.random()*9000)));
@@ -689,7 +702,7 @@ function frame(now){
    var rl=room(L.x),rb=room(B.x),tgt=[B.x,B.z];
    if(rl!==rb){var pp=pathTo(L,[B.x,B.z]),right=rb>rl;pp=pp.filter(function(n,i){return i===pp.length-1||(right?n[0]>L.x:n[0]<L.x)});tgt=pp[0]}
    var cdx=tgt[0]-L.x,cdz=tgt[1]-L.z,cd2=Math.hypot(cdx,cdz);
-   if(cd2>.05){var cs=Math.min(4.4*dt,cd2);L.x+=cdx/cd2*cs;L.z+=cdz/cd2*cs;if(Math.abs(cdx)>.1)L.dir=cdx>0?1:-1;L.ph+=dt*13}
+   if(cd2>.05){var cs=Math.min((EASY?3.6:4.4)*dt,cd2);L.x+=cdx/cd2*cs;L.z+=cdz/cd2*cs;if(Math.abs(cdx)>.1)L.dir=cdx>0?1:-1;L.ph+=dt*13}
    resolve(L,.38);}
    if(L.stun<=0&&L.hitCd<=0&&B.inv<=0&&dist(L.x,L.z,B.x,B.z)<1.05&&Math.abs(L.y-B.y)<1.3)hit();
    if(run&&L.chaseT<=0){score+=150;fx('ПЕРЕЖИЛА! +150',B.x,B.z,50);unlock('survive');if(!R.chaseHits)unlock('survive_clean');say('Лизик','Фух... всё, ухожу спать. Не трогай меня.');flee()}
@@ -865,6 +878,40 @@ buildLevel(1000+Math.floor(Math.random()*9000));resetGame();resetOwner();meta();
   scene.tweens.add({targets:o,scale:1+Math.min(combo,10)*.06,angle:4,duration:220,ease:'Back.easeOut'});
   scene.tweens.add({targets:o,alpha:0,y:innerHeight*.3-24,delay:650,duration:350,onComplete:function(){o.destroy()}})}return r};
  var bang0=bang;bang=function(){var r=bang0.apply(this,arguments);if(confetti)confetti.explode(60,innerWidth/2,innerHeight*.42);return r};
+})();
+// ---------- обучение в первой партии и мягкая сложность
+// Первая классическая партия нового игрока (в сохранении нет tut и ещё не было партий): подсказки по шагам и стрелка к цели,
+// всю первую партию Лизик в погоне медленнее (3,6 вместо 4,4) и успокаивается быстрее (7 с вместо 9). #notut — выключить.
+var EASY=false;
+(function(){
+ var box=document.createElement('div');box.className='tut';document.body.appendChild(box);
+ var arrow=document.createElement('div');arrow.className='tutArrow';document.body.appendChild(arrow);
+ var step=-1,stepT=0,timer=null;
+ var STEPS=[
+  {t:'Найди Лизика — она где-то спит. Веди Буню джойстиком.',to:function(){return lizOn()?[L.x,L.z,L.y*11+26]:null},done:function(){return nearLizik()||L.pokes>0||L.state==='chase'}},
+  {t:'Жми «Достать Лизика». Три раза — и она разозлится!',el:'act',done:function(){return L.state==='chase'}},
+  {t:'Беги! Убегай джойстиком или жми «Дать сдачи».',done:function(){return L.state!=='chase'}},
+  {t:'Скинь вещь со стола: подойди и жми «Скинуть».',to:function(){var it=items.filter(function(i){return !i.knocked})[0];return it?[it.x,it.z,it.y*11+18]:null},done:function(){return R.drops>0}},
+  {t:'Шкала сверху — терпение соседа. Достань его 3 раза — и победа!',el:'nb',done:function(){return stepT>5}}];
+ function show(s){box.textContent=s;box.style.display=s?'block':'none'}
+ function finish(){clearInterval(timer);timer=null;step=-1;show('');arrow.style.display='none';if(!save.tut){save.tut=1;persist()}}
+ function point(){var s=STEPS[step],x,y;
+  if(s.to){var p=s.to();if(!p){arrow.style.display='none';return}var q=w2s(X(p[0]),Y(p[1])-p[2]);x=q[0];y=q[1]}
+  else if(s.el){var r=$(s.el).getBoundingClientRect();x=r.left+r.width/2;y=s.el==='nb'?r.bottom+22:r.top-8}
+  else{arrow.style.display='none';return}
+  var m=24,cx=Math.max(m,Math.min(innerWidth-m,x)),cy=Math.max(m+60,Math.min(innerHeight-m,y)),ch='▼';
+  if(x<m)ch='◀';else if(x>innerWidth-m)ch='▶';else if(y<m+60)ch='▲';
+  if(s.el==='nb')ch='▲';
+  arrow.textContent=ch;arrow.style.left=cx+'px';arrow.style.top=cy+'px';arrow.style.display='block'}
+ function tick(){if(!run)return;stepT+=.15;
+  while(step<STEPS.length&&STEPS[step].done()){step++;stepT=0;if(step<STEPS.length)show(STEPS[step].t)}
+  if(step>=STEPS.length){finish();return}
+  point()}
+ var start0=start;start=function(m){var r=start0.apply(this,arguments);
+  if(timer)finish();EASY=false;
+  if(MODE==='classic'&&!DAILY&&!save.tut&&!(save.games>0)&&!HQ.notut){EASY=true;step=0;stepT=0;show(STEPS[0].t);timer=setInterval(tick,150)}
+  return r};
+ var end0=endGame;endGame=function(){if(timer)finish();EASY=false;return end0.apply(this,arguments)};
 })();
 })();
 </script>

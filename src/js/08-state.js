@@ -7,7 +7,17 @@ function hud(){var s=score+'|'+Math.round(nb)+'|'+nbCount+'|'+combo+'|'+hp+'|'+M
 function resetGame(){resetRun();PG.forEach(function(g){g.x=g.hx;g.z=g.hz;g.y=0;g.st='walk'});AQF.forEach(function(f){f.gone=false});aqCool=0;B.x=LV.bstart[0];B.z=LV.bstart[1];R.floor=(ROOMS[room(B.x)]||{}).fl||1;B.y=0;B.idle=0;B.dir=1;hp=3;B.inv=0;
  L={x:lizOn()?SPOTS[0][0]:-999,z:lizOn()?SPOTS[0][1]:-999,y:.7,dir:-1,state:'rest',path:[],pi:0,pokes:0,hop:0,spot:0,ph:0,chaseT:0,hitCd:0,swat:0,stun:0,restT:0};
  score=0;nb=0;nbCount=0;combo=0;resetItems();lastHud='';hud();say('Подсказка','найди Лизика и жми «Достать».')}
-var lines=['Что? Отстань, я сплю.','Буня, не трогай меня!','Я старше! Имей уважение!','Всё, я ухожу. Навсегда.'];
+// варианты реплик, чтобы не повторялись; rline не берёт ту же фразу два раза подряд
+var LINES={
+ poke1:['Что? Отстань, я сплю.','М-м-м... Кто здесь?','Я только задремала!','Буня, иди играй в другом месте.','Не трогай мой хвост.'],
+ poke2:['Буня, не трогай меня!','Я старше! Имей уважение!','Ещё раз — и пожалеешь.','Ш-ш-ш! Я предупреждаю!','Последний раз прошу по-хорошему.'],
+ poke3:['Всё! Моё терпение лопнуло!','Ты сама напросилась!','Ну держись, мелкая!'],
+ rage:['Ну всё, Буня! Сейчас получишь!','Ах так?! Держись!','Догоню — уши надеру!','Кто здесь главная кошка?!'],
+ hit:['Получай, хулиганка!','Вот тебе!','Будешь знать!','Это за мой хвост!','Не дразни старших!'],
+ nb:['Да сколько можно?! Я полицию вызову!','Опять эта кошка! Тишина после 23:00!','Я сейчас поднимусь к вам!','Мне завтра на работу! Прекратите!','Я управляющей компании пожалуюсь!'],
+ nbHome:['Да что ж это такое! Чья это кошка?!','Кто пустил сюда кошку?!','Мой халат! Мои тапки!','Брысь из моей квартиры!']};
+var lastLine={};
+function rline(k){var a=LINES[k],s;do{s=a[Math.floor(Math.random()*a.length)]}while(a.length>1&&s===lastLine[k]);lastLine[k]=s;return s}
 var tagB=mkTag('БУНЯ'),tagL=mkTag('ЛИЗИК'),tagO=mkTag('ХОЗЯЙКА');
 function mkTag(t){var d=document.createElement('div');d.className='tag';d.textContent=t;document.body.appendChild(d);return d}
 var camX=0,camY=0;
