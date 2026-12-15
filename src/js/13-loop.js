@@ -2,7 +2,7 @@
 var last=performance.now();
 function clampCam(v,lo,hi){return hi<lo?(lo+hi)/2:Math.max(lo,Math.min(hi,v))}
 function frame(now){
- requestAnimationFrame(frame);
+ if(!EXT_LOOP)requestAnimationFrame(frame);
  var dt=Math.min(.05,(now-last)/1000);last=now;tNow+=dt;if(cd>0)cd-=dt;
  var moving=false;
  if(run){
@@ -93,4 +93,4 @@ function idleSpr(set,idle,seed){
 var ZG=[[1,1,1,1,1],[0,0,0,1,0],[0,0,1,0,0],[0,1,0,0,0],[1,1,1,1,1]];
 function zzz(sx,sy,seed){for(var i=0;i<3;i++){var p=((tNow*.6+i/3+seed)%1),zx=sx+Math.round(p*8+Math.sin(p*6)*2),zy=sy-Math.round(p*16),s=p<.5?1:1;ctx.globalAlpha=1-p;ZG.forEach(function(r,j){r.forEach(function(v,k){if(v){ctx.fillStyle='#1d1822';ctx.fillRect(zx+k+1,zy+j+1,1,1);ctx.fillStyle='#fff';ctx.fillRect(zx+k,zy+j,1,1)}})});}ctx.globalAlpha=1}
 function el2(c){return Math.round(c.y*11)}
-buildLevel(1000+Math.floor(Math.random()*9000));resetGame();resetOwner();meta();requestAnimationFrame(frame);
+buildLevel(1000+Math.floor(Math.random()*9000));resetGame();resetOwner();meta();if(!EXT_LOOP)requestAnimationFrame(frame);
