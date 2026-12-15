@@ -13,11 +13,11 @@
 
 | Поле | Значение |
 |---|---|
-| Support URL | адрес сайта, например `https://<аккаунт>.github.io/<репозиторий>/` |
-| Privacy Policy URL | тот же адрес + `#privacy` |
+| Support URL | `https://pompushko.github.io/bunia/` |
+| Privacy Policy URL | `https://pompushko.github.io/bunia/#privacy` |
 | Marketing URL | не нужен |
 
-Адрес появится, когда GitHub Pages включат (раздел ниже). URL общие для всех языков.
+URL общие для всех языков.
 
 ## Что внести в App Store Connect (делает владелец)
 
@@ -40,13 +40,6 @@
 
 ## GitHub Pages
 
-Репозиторий `pompushko/bunia` приватный, а на бесплатном тарифе GitHub Pages для приватных репозиториев недоступен
-(API отвечает «Your current plan does not support GitHub Pages for this repository»). Варианты:
-
-- **Отдельный публичный репозиторий только с сайтом** (например `pompushko/bunia-site`): туда идёт копия `docs/index.html`,
-  Settings → Pages → Deploy from a branch → `main` / `/docs`. Issues этого репозитория — форма поддержки, `CONTACT`
-  уже указывает на них. Бесплатно, код игры остаётся закрытым.
-- **GitHub Pro** ($4 в месяц): Pages работает и для приватного `bunia` — Settings → Pages → `main` / `/docs`.
-  Сайт всё равно публичный, но Issues приватного репозитория игрокам не видны: в `CONTACT` нужен отдельный (не личный)
-  адрес почты для поддержки — `mailto:…`.
-- Делать `bunia` публичным не советую: в закрытых PR #1–#8 остались старые коммиты с контактами (см. `DEVELOPMENT.md`).
+Репозиторий `pompushko/bunia` публичный, сайт публикуется GitHub Pages из `main` / `docs/`:
+https://pompushko.github.io/bunia/ (поддержка) и https://pompushko.github.io/bunia/#privacy (политика).
+Поддержка — Issues этого репозитория (`CONTACT` в `docs/index.html`). Правка страницы попадает на сайт после влития в `main`.
