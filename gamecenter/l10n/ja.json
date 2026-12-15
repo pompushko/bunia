@@ -1,0 +1,205 @@
+{
+ "_about": "Game Center texts in Japanese for App Store Connect. Titles/descriptions must match ach.<id> / ach.<id>.d in src/js/i18n/ja.js (tools/check.py checks). How to enter them: gamecenter/README.md, \"Localization\".",
+ "language": "Japanese",
+ "leaderboards": {
+  "bunia.time.classic": {
+   "name": "最速クリア：クラシック"
+  },
+  "bunia.time.owners": {
+   "name": "最速クリア：ママがいる"
+  },
+  "bunia.time.neighbor": {
+   "name": "最速クリア：おとなりへ"
+  },
+  "bunia.daily": {
+   "name": "今日の部屋"
+  },
+  "bunia.score": {
+   "name": "ハイスコア",
+   "suffixSingular": "点",
+   "suffixPlural": "点"
+  }
+ },
+ "achievements": {
+  "bunia.ach.poke": {
+   "title": "はじめてのちょっかい",
+   "preEarnedDescription": "リジクにちょっかいを出す",
+   "earnedDescription": "達成！リジクにちょっかいを出す"
+  },
+  "bunia.ach.combo5": {
+   "title": "コンボねこ",
+   "preEarnedDescription": "いたずら5連続コンボを決める",
+   "earnedDescription": "達成！いたずら5連続コンボを決める"
+  },
+  "bunia.ach.rage": {
+   "title": "キレさせた！",
+   "preEarnedDescription": "リジクを激怒させる",
+   "earnedDescription": "達成！リジクを激怒させる"
+  },
+  "bunia.ach.rage3": {
+   "title": "3回キレさせた",
+   "preEarnedDescription": "1回のゲームでリジクを3回激怒させる",
+   "earnedDescription": "達成！1回のゲームでリジクを3回激怒させる"
+  },
+  "bunia.ach.drop": {
+   "title": "ガシャン",
+   "preEarnedDescription": "何か1つ落とす",
+   "earnedDescription": "達成！何か1つ落とす"
+  },
+  "bunia.ach.drop_all": {
+   "title": "大そうじ",
+   "preEarnedDescription": "1回のゲームで5つの物を全部落とす",
+   "earnedDescription": "達成！1回のゲームで5つの物を全部落とす"
+  },
+  "bunia.ach.counter": {
+   "title": "おかえし",
+   "preEarnedDescription": "怒ったリジクにやり返す",
+   "earnedDescription": "達成！怒ったリジクにやり返す"
+  },
+  "bunia.ach.counter3": {
+   "title": "ボクサー",
+   "preEarnedDescription": "1回のゲームで3回やり返す",
+   "earnedDescription": "達成！1回のゲームで3回やり返す"
+  },
+  "bunia.ach.survive": {
+   "title": "にげきった",
+   "preEarnedDescription": "リジクの怒りをしのぐ",
+   "earnedDescription": "達成！リジクの怒りをしのぐ"
+  },
+  "bunia.ach.survive_clean": {
+   "title": "つかまらない",
+   "preEarnedDescription": "一度もたたかれずに追いかけっこをしのぐ",
+   "earnedDescription": "達成！一度もたたかれずに追いかけっこをしのぐ"
+  },
+  "bunia.ach.neighbor": {
+   "title": "こんにちは、おとなりさん",
+   "preEarnedDescription": "おとなりさんをかべドンさせる",
+   "earnedDescription": "達成！おとなりさんをかべドンさせる"
+  },
+  "bunia.ach.win": {
+   "title": "おとなりさん降参",
+   "preEarnedDescription": "ゲームに勝つ",
+   "earnedDescription": "達成！ゲームに勝つ"
+  },
+  "bunia.ach.win_fast": {
+   "title": "スピードいたずら",
+   "preEarnedDescription": "2:30以内に勝つ",
+   "earnedDescription": "達成！2:30以内に勝つ"
+  },
+  "bunia.ach.win_full": {
+   "title": "キズひとつなし",
+   "preEarnedDescription": "ライフを1つも失わずに勝つ",
+   "earnedDescription": "達成！ライフを1つも失わずに勝つ"
+  },
+  "bunia.ach.angel": {
+   "title": "いい子ちゃん",
+   "preEarnedDescription": "ママが見てる前で毛づくろいする",
+   "earnedDescription": "達成！ママが見てる前で毛づくろいする"
+  },
+  "bunia.ach.frame_lizik": {
+   "title": "ぬれぎぬ",
+   "preEarnedDescription": "怒ったリジクがママに見つかってしかられる",
+   "earnedDescription": "達成！怒ったリジクがママに見つかってしかられる"
+  },
+  "bunia.ach.dare": {
+   "title": "こっそり",
+   "preEarnedDescription": "ママの目をぬすんでいたずらする",
+   "earnedDescription": "達成！ママの目をぬすんでいたずらする"
+  },
+  "bunia.ach.owner_win": {
+   "title": "ママは何も知らない",
+   "preEarnedDescription": "「ママがいる」モードで勝つ",
+   "earnedDescription": "達成！「ママがいる」モードで勝つ"
+  },
+  "bunia.ach.owner_clean": {
+   "title": "完ぺきなアリバイ",
+   "preEarnedDescription": "ママがいるとき、一度も注意されずに勝つ",
+   "earnedDescription": "達成！ママがいるとき、一度も注意されずに勝つ"
+  },
+  "bunia.ach.tree": {
+   "title": "メリークリスマス！",
+   "preEarnedDescription": "ツリーを倒す（12月と1月）",
+   "earnedDescription": "達成！ツリーを倒す（12月と1月）"
+  },
+  "bunia.ach.roll": {
+   "title": "コロコロペーパー",
+   "preEarnedDescription": "おふろでトイレットペーパーを転がす",
+   "earnedDescription": "達成！おふろでトイレットペーパーを転がす"
+  },
+  "bunia.ach.slippers": {
+   "title": "スリッパの最期",
+   "preEarnedDescription": "玄関でスリッパを散らかす",
+   "earnedDescription": "達成！玄関でスリッパを散らかす"
+  },
+  "bunia.ach.daily": {
+   "title": "今日の部屋",
+   "preEarnedDescription": "「今日の部屋」で勝つ",
+   "earnedDescription": "達成！「今日の部屋」で勝つ"
+  },
+  "bunia.ach.streak3": {
+   "title": "3日連続",
+   "preEarnedDescription": "「今日の部屋」で3日連続勝つ（ごほうび：マフラー）",
+   "earnedDescription": "達成！「今日の部屋」で3日連続勝つ（ごほうび：マフラー）"
+  },
+  "bunia.ach.aqua": {
+   "title": "さかなとり",
+   "preEarnedDescription": "水そうでおさかなをとる（🐟がふえる）",
+   "earnedDescription": "達成！水そうでおさかなをとる（🐟がふえる）"
+  },
+  "bunia.ach.fisher": {
+   "title": "つりねこ",
+   "preEarnedDescription": "1回のゲームでおさかなを3匹とる",
+   "earnedDescription": "達成！1回のゲームでおさかなを3匹とる"
+  },
+  "bunia.ach.pigeons": {
+   "title": "ハトの天敵",
+   "preEarnedDescription": "1回のゲームでベランダのハトを5羽おどかす",
+   "earnedDescription": "達成！1回のゲームでベランダのハトを5羽おどかす"
+  },
+  "bunia.ach.season": {
+   "title": "お祭りさわぎ",
+   "preEarnedDescription": "季節のかざりを落とす（カボチャ、おかし、花束）",
+   "earnedDescription": "達成！季節のかざりを落とす（カボチャ、おかし、花束）"
+  },
+  "bunia.ach.upstairs": {
+   "title": "2階へ",
+   "preEarnedDescription": "2階建ての部屋で階段をのぼる",
+   "earnedDescription": "達成！2階建ての部屋で階段をのぼる"
+  },
+  "bunia.ach.visit": {
+   "title": "招かれざる客",
+   "preEarnedDescription": "おとなりさんの部屋で本人を怒らせる",
+   "earnedDescription": "達成！おとなりさんの部屋で本人を怒らせる"
+  },
+  "bunia.ach.visit_clean": {
+   "title": "ゆうれい",
+   "preEarnedDescription": "おとなりで一度も注意されずに勝つ",
+   "earnedDescription": "達成！おとなりで一度も注意されずに勝つ"
+  },
+  "bunia.ach.explorer": {
+   "title": "ひっこし",
+   "preEarnedDescription": "10のちがう部屋をたずねる",
+   "earnedDescription": "達成！10のちがう部屋をたずねる"
+  },
+  "bunia.ach.groom": {
+   "title": "おめかし",
+   "preEarnedDescription": "毛づくろいする（4秒じっとする）",
+   "earnedDescription": "達成！毛づくろいする（4秒じっとする）"
+  },
+  "bunia.ach.groom_near": {
+   "title": "ずうずうしい",
+   "preEarnedDescription": "寝ているリジクのそばで毛づくろいする",
+   "earnedDescription": "達成！寝ているリジクのそばで毛づくろいする"
+  },
+  "bunia.ach.nap": {
+   "title": "おひるね",
+   "preEarnedDescription": "ゲームのとちゅうで寝てしまう",
+   "earnedDescription": "達成！ゲームのとちゅうで寝てしまう"
+  },
+  "bunia.ach.climb_all": {
+   "title": "高いとこ好き",
+   "preEarnedDescription": "1回のゲームで部屋の高い所に全部のぼる",
+   "earnedDescription": "達成！1回のゲームで部屋の高い所に全部のぼる"
+  }
+ }
+}

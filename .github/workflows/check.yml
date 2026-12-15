@@ -33,3 +33,5 @@ jobs:
         run: |
           python3 tools/smoke_test.py | tee smoke.log
           grep -q "Ошибки JS: нет" smoke.log
+      - name: Тексты влезают в рамки (все языки, 390/375/320 pt)
+        run: python3 tools/fit_test.py

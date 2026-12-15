@@ -88,7 +88,7 @@ if not node:
     warnings.append("node не найден — словари перевода не проверены")
 else:
     js = "".join(p.read_text(encoding="utf-8") for p in lang_files) + ";console.log(JSON.stringify(I18N))"
-    r = subprocess.run([node, "-e", js], capture_output=True, text=True)
+    r = subprocess.run([node, "-"], input=js, capture_output=True, text=True)  # stdin: в Linux аргумент ≤ 128 KB
     if r.returncode:
         errors.append("словари src/js/i18n/*.js не загрузились: " + (r.stderr.strip().splitlines() or ["?"])[-1])
     else:
@@ -150,19 +150,33 @@ try:
     import base64
     import io
     from fontTools.ttLib import TTFont
-    cmap = set()
-    for f in sorted((root / "src/assets").glob("font_*.b64")):
-        cmap |= set(TTFont(io.BytesIO(base64.b64decode(f.read_text().strip()))).getBestCmap())
+
+    def font_cmap(name):
+        f = root / "src/assets" / f"{name}.b64"
+        return set(TTFont(io.BytesIO(base64.b64decode(f.read_text().strip()))).getBestCmap()) if f.exists() else set()
 
     def emoji(c):
         o = ord(c)
         return o >= 0x1F000 or 0x2300 <= o <= 0x23FF or 0x2600 <= o <= 0x27BF or o in (0x200D, 0x2B50, 0xFE0F)
 
+    # Press Start 2P (font_latin, font_cyr, font_latinx) — у всех языков; ja/ko/zh-Hans — ещё свой Fusion Pixel
+    # (CJK в tools/fonts.py и FONT_CJK в 00-i18n.js); самоназвания языков (_name) — font_names в панели выбора
+    base = font_cmap("font_latin") | font_cmap("font_cyr") | font_cmap("font_latinx")
+    cjk = {"ja": "font_ja", "ko": "font_ko", "zh-Hans": "font_zh"}
+    names = base | font_cmap("font_names")
+    css = (root / "src/css/fonts.css").read_text(encoding="utf-8") if (root / "src/css/fonts.css").exists() else ""
     for lang, d in dicts.items():
-        miss = sorted({c for v in d.values() for s in texts(v) for c in s} - {"\n"})
+        cmap = base | (font_cmap(cjk[lang]) if lang in cjk else set())
+        if lang in cjk and f"html[lang={lang}]" not in css:
+            errors.append(f"[{lang}] в src/css/fonts.css нет шрифта для языка — запусти python3 tools/fonts.py")
+        miss = sorted({c for k, v in d.items() if k != "_name" for s in texts(v) for c in s} - {"\n"})
         miss = [c for c in miss if ord(c) not in cmap and not emoji(c)]
         if miss:
-            errors.append(f"[{lang}] в шрифте Press Start 2P нет: " + " ".join(f"{c} (U+{ord(c):04X})" for c in miss))
+            errors.append(f"[{lang}] в шрифте нет: " + " ".join(f"{c} (U+{ord(c):04X})" for c in miss[:40])
+                          + (f" … ещё {len(miss) - 40}" if len(miss) > 40 else "") + " — запусти python3 tools/fonts.py")
+        miss = [c for c in d.get("_name", "") if ord(c) not in names]
+        if miss:
+            errors.append(f"[{lang}] самоназвания языка нет в шрифте: {''.join(miss)} — запусти python3 tools/fonts.py")
 except ImportError:
     warnings.append("нет fonttools (pip install fonttools brotli) — покрытие шрифта не проверено")
 
@@ -185,6 +199,17 @@ for lang, d in dicts.items():
             errors.append(f"gamecenter/l10n/{lang}.json: нет текстов достижения {a['id']}")
         elif e["title"] != d.get("ach." + a["key"]) or e["preEarnedDescription"] != d.get("ach." + a["key"] + ".d"):
             errors.append(f"gamecenter/l10n/{lang}.json: {a['id']} не совпадает со словарём (ach.{a['key']}, ach.{a['key']}.d)")
+
+# iOS: у каждого языка игры есть название под иконкой (Bunia/InfoPlist.xcstrings) и регион в проекте Xcode
+xs = json.loads((root / "Bunia/InfoPlist.xcstrings").read_text(encoding="utf-8"))
+names = xs["strings"]["CFBundleDisplayName"]["localizations"]
+pbx = (root / "Bunia.xcodeproj/project.pbxproj").read_text(encoding="utf-8")
+regions = set(re.findall(r'^\s*"?([\w-]+)"?,$', pbx[pbx.find("knownRegions"):pbx.find(");", pbx.find("knownRegions"))], re.M))
+for lang in dicts:
+    if lang not in names:
+        errors.append(f"[{lang}] нет названия приложения в Bunia/InfoPlist.xcstrings")
+    if lang not in regions:
+        errors.append(f"[{lang}] нет языка в knownRegions (Bunia.xcodeproj/project.pbxproj)")
 
 for w in warnings:
     print("ВНИМАНИЕ:", w)

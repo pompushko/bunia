@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Быстрая проверка игры в безголовом браузере: запускается, нет JS-ошибок, ходьба, действия, режим «Хозяева дома».
-Прогон на каждом языке (#test&lang=ru, #test&lang=en): в английской версии на экране не должно остаться русских букв.
+Прогон на каждом языке из src/js/i18n/ (#test&lang=xx): кроме ru и uk, на экране не должно остаться кириллицы,
+в украинском — русских букв ы э ъ ё. Полный прогон режима хозяев — на ru и en, на остальных короче.
 Плюс переключатель языка в меню: выбор сохраняется в save.lang и переживает перезапуск.
 pip3 install playwright && python3 -m playwright install chromium
-python3 tools/smoke_test.py   -> печатает ошибки и сохраняет tools/smoke.png (ru) и tools/smoke_en.png
+python3 tools/smoke_test.py   -> печатает ошибки и сохраняет tools/smoke.png (ru) и tools/smoke_<язык>.png
 """
 import pathlib
 import re
@@ -13,7 +14,8 @@ from playwright.sync_api import sync_playwright
 
 root = pathlib.Path(__file__).resolve().parent.parent
 url = (root / "Bunia/Game/index.html").as_uri()
-CYR = re.compile("[А-Яа-яЁё]")
+CYR = re.compile("[А-Яа-яЁёІіЇїЄєҐґ]")
+RU_ONLY = re.compile("[ЫыЭэЪъЁё]")  # в украинском таких букв нет
 errs, fails = [], []
 
 
@@ -34,12 +36,13 @@ def run_lang(b, lang):
         seen.append(pg.inner_text("body"))
     print(f"[{lang}] Кнопка:", pg.inner_text("#actL"), "| Реплика:", pg.inner_text("#say"))
     pg.evaluate("document.getElementById('start').classList.remove('hide')")
-    pg.click("#go2"); pg.wait_for_timeout(8000)                                           # режим «Хозяева дома»
+    pg.click("#go2"); pg.wait_for_timeout(8000 if lang in ("ru", "en") else 2500)                                           # режим «Хозяева дома»
     seen.append(pg.inner_text("body"))
     print(f"[{lang}] Режим хозяев:", pg.inner_text("#st"), "|", pg.inner_text("#say"))
     pg.screenshot(path=str(root / ("tools/smoke.png" if lang == "ru" else f"tools/smoke_{lang}.png")))
     if lang != "ru":
-        bad = sorted({s.strip() for t in seen for s in t.splitlines() if CYR.search(s)})
+        alien = RU_ONLY if lang == "uk" else CYR
+        bad = sorted({s.strip() for t in seen for s in t.splitlines() if alien.search(s)})
         if bad:
             fails.append(f"[{lang}] русский текст на экране: " + " | ".join(bad[:5]))
     pg.close()
@@ -63,11 +66,36 @@ def run_switch(b):
     ctx.close()
 
 
+# язык устройства → язык игры (как Locale.preferredLanguages на iOS → window.BUNIA_LANGS)
+AUTO = {"de-DE": "de", "fr-CA": "fr", "es-MX": "es", "it-IT": "it", "pt-PT": "pt-BR", "pt-BR": "pt-BR", "pl-PL": "pl",
+        "tr-TR": "tr", "uk-UA": "uk", "ja-JP": "ja", "ko-KR": "ko", "zh-Hans-CN": "zh-Hans", "zh-CN": "zh-Hans",
+        "nl-NL": "en", "ru-RU": "ru"}
+
+
+def run_auto(b):
+    """Без сохранения язык берётся из языков iOS: подставляем window.BUNIA_LANGS до запуска игры."""
+    pg = b.new_page()
+    pg.on("pageerror", lambda e: errs.append(f"[auto] {e}"))
+    got = {}
+    for loc, want in AUTO.items():
+        pg.add_init_script(f"window.BUNIA_LANGS=['{loc}']")
+        pg.goto(url + "#test")
+        got[loc] = pg.evaluate("document.documentElement.lang")
+        pg.close(); pg = b.new_page()
+    pg.close()
+    bad = [f"{loc}→{got[loc]} (нужен {want})" for loc, want in AUTO.items() if got[loc] != want]
+    print("Язык по iOS:", "все верно" if not bad else ", ".join(bad))
+    if bad:
+        fails.append("язык по языку iOS выбран неверно: " + ", ".join(bad))
+
+
 with sync_playwright() as p:
     b = p.chromium.launch()
-    for lang in ("ru", "en"):
+    pg = b.new_page(); pg.goto(url + "#test"); langs = pg.evaluate("window.__bunia.langs()"); pg.close()
+    for lang in langs:
         run_lang(b, lang)
     run_switch(b)
+    run_auto(b)
     b.close()
 for f in fails:
     print("ОШИБКА:", f)

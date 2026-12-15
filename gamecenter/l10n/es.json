@@ -1,0 +1,205 @@
+{
+ "_about": "Textos de Game Center en español para App Store Connect. Los títulos y descripciones deben coincidir con ach.<id> / ach.<id>.d en src/js/i18n/es.js (lo comprueba tools/check.py). Cómo introducirlos: gamecenter/README.md, \"Localization\".",
+ "language": "Spanish (Spain)",
+ "leaderboards": {
+  "bunia.time.classic": {
+   "name": "Victoria más rápida: Clásico"
+  },
+  "bunia.time.owners": {
+   "name": "Victoria más rápida: Mamá en casa"
+  },
+  "bunia.time.neighbor": {
+   "name": "Victoria más rápida: Casa del vecino"
+  },
+  "bunia.daily": {
+   "name": "Piso del día"
+  },
+  "bunia.score": {
+   "name": "Mejor puntuación",
+   "suffixSingular": " punto",
+   "suffixPlural": " puntos"
+  }
+ },
+ "achievements": {
+  "bunia.ach.poke": {
+   "title": "Primer toque",
+   "preEarnedDescription": "Chinchar a Lizik",
+   "earnedDescription": "¡Hecho! Chinchar a Lizik"
+  },
+  "bunia.ach.combo5": {
+   "title": "Gata combo",
+   "preEarnedDescription": "Encadenar un combo de 5 travesuras",
+   "earnedDescription": "¡Hecho! Encadenar un combo de 5 travesuras"
+  },
+  "bunia.ach.rage": {
+   "title": "¡Al límite!",
+   "preEarnedDescription": "Poner furiosa a Lizik",
+   "earnedDescription": "¡Hecho! Poner furiosa a Lizik"
+  },
+  "bunia.ach.rage3": {
+   "title": "Triple lío",
+   "preEarnedDescription": "Poner furiosa a Lizik 3 veces en una partida",
+   "earnedDescription": "¡Hecho! Poner furiosa a Lizik 3 veces en una partida"
+  },
+  "bunia.ach.drop": {
+   "title": "Crac",
+   "preEarnedDescription": "Tirar cualquier cosa",
+   "earnedDescription": "¡Hecho! Tirar cualquier cosa"
+  },
+  "bunia.ach.drop_all": {
+   "title": "Limpieza general",
+   "preEarnedDescription": "Tirar las 5 cosas en una partida",
+   "earnedDescription": "¡Hecho! Tirar las 5 cosas en una partida"
+  },
+  "bunia.ach.counter": {
+   "title": "Revancha",
+   "preEarnedDescription": "Devolverle el zarpazo a Lizik enfadada",
+   "earnedDescription": "¡Hecho! Devolverle el zarpazo a Lizik enfadada"
+  },
+  "bunia.ach.counter3": {
+   "title": "Boxeadora",
+   "preEarnedDescription": "Devolver el zarpazo 3 veces en una partida",
+   "earnedDescription": "¡Hecho! Devolver el zarpazo 3 veces en una partida"
+  },
+  "bunia.ach.survive": {
+   "title": "Escapada",
+   "preEarnedDescription": "Aguantar la furia de Lizik",
+   "earnedDescription": "¡Hecho! Aguantar la furia de Lizik"
+  },
+  "bunia.ach.survive_clean": {
+   "title": "Intocable",
+   "preEarnedDescription": "Sobrevivir a una persecución sin recibir ni un golpe",
+   "earnedDescription": "¡Hecho! Sobrevivir a una persecución sin recibir ni un golpe"
+  },
+  "bunia.ach.neighbor": {
+   "title": "Hola, vecino",
+   "preEarnedDescription": "Hacer que el vecino golpee la pared",
+   "earnedDescription": "¡Hecho! Hacer que el vecino golpee la pared"
+  },
+  "bunia.ach.win": {
+   "title": "Vecino desquiciado",
+   "preEarnedDescription": "Ganar una partida",
+   "earnedDescription": "¡Hecho! Ganar una partida"
+  },
+  "bunia.ach.win_fast": {
+   "title": "Travesura exprés",
+   "preEarnedDescription": "Ganar en menos de 2:30",
+   "earnedDescription": "¡Hecho! Ganar en menos de 2:30"
+  },
+  "bunia.ach.win_full": {
+   "title": "Ni un rasguño",
+   "preEarnedDescription": "Ganar sin perder ninguna vida",
+   "earnedDescription": "¡Hecho! Ganar sin perder ninguna vida"
+  },
+  "bunia.ach.angel": {
+   "title": "Angelito",
+   "preEarnedDescription": "Asearse mientras Mamá mira",
+   "earnedDescription": "¡Hecho! Asearse mientras Mamá mira"
+  },
+  "bunia.ach.frame_lizik": {
+   "title": "La culpa es suya",
+   "preEarnedDescription": "Mamá pilla a Lizik enfadada y la regaña",
+   "earnedDescription": "¡Hecho! Mamá pilla a Lizik enfadada y la regaña"
+  },
+  "bunia.ach.dare": {
+   "title": "Descaro",
+   "preEarnedDescription": "Hacer travesuras a espaldas de Mamá",
+   "earnedDescription": "¡Hecho! Hacer travesuras a espaldas de Mamá"
+  },
+  "bunia.ach.owner_win": {
+   "title": "Mamá no sabe nada",
+   "preEarnedDescription": "Ganar en el modo «Mamá en casa»",
+   "earnedDescription": "¡Hecho! Ganar en el modo «Mamá en casa»"
+  },
+  "bunia.ach.owner_clean": {
+   "title": "Coartada perfecta",
+   "preEarnedDescription": "Ganar con Mamá en casa sin ni una regañina",
+   "earnedDescription": "¡Hecho! Ganar con Mamá en casa sin ni una regañina"
+  },
+  "bunia.ach.tree": {
+   "title": "¡Feliz Navidad!",
+   "preEarnedDescription": "Tumbar el árbol de Navidad (diciembre y enero)",
+   "earnedDescription": "¡Hecho! Tumbar el árbol de Navidad (diciembre y enero)"
+  },
+  "bunia.ach.roll": {
+   "title": "Qué rollo",
+   "preEarnedDescription": "Desenrollar el papel higiénico en el baño",
+   "earnedDescription": "¡Hecho! Desenrollar el papel higiénico en el baño"
+  },
+  "bunia.ach.slippers": {
+   "title": "Adiós, zapatillas",
+   "preEarnedDescription": "Desperdigar las zapatillas en el recibidor",
+   "earnedDescription": "¡Hecho! Desperdigar las zapatillas en el recibidor"
+  },
+  "bunia.ach.daily": {
+   "title": "Piso del día",
+   "preEarnedDescription": "Ganar el Piso del día",
+   "earnedDescription": "¡Hecho! Ganar el Piso del día"
+  },
+  "bunia.ach.streak3": {
+   "title": "Tres seguidos",
+   "preEarnedDescription": "Ganar el Piso del día 3 días seguidos (regalo: una bufanda)",
+   "earnedDescription": "¡Hecho! Ganar el Piso del día 3 días seguidos (regalo: una bufanda)"
+  },
+  "bunia.ach.aqua": {
+   "title": "De pesca",
+   "preEarnedDescription": "Pescar un pez del acuario (+🐟 a tu hucha)",
+   "earnedDescription": "¡Hecho! Pescar un pez del acuario (+🐟 a tu hucha)"
+  },
+  "bunia.ach.fisher": {
+   "title": "Gata pescadora",
+   "preEarnedDescription": "Pescar 3 peces en una partida",
+   "earnedDescription": "¡Hecho! Pescar 3 peces en una partida"
+  },
+  "bunia.ach.pigeons": {
+   "title": "Espantapalomas",
+   "preEarnedDescription": "Espantar 5 palomas en el balcón en una partida",
+   "earnedDescription": "¡Hecho! Espantar 5 palomas en el balcón en una partida"
+  },
+  "bunia.ach.season": {
+   "title": "Caos festivo",
+   "preEarnedDescription": "Tirar un adorno festivo (calabaza, caramelos, flores)",
+   "earnedDescription": "¡Hecho! Tirar un adorno festivo (calabaza, caramelos, flores)"
+  },
+  "bunia.ach.upstairs": {
+   "title": "Planta de arriba",
+   "preEarnedDescription": "Subir la escalera en un piso dúplex",
+   "earnedDescription": "¡Hecho! Subir la escalera en un piso dúplex"
+  },
+  "bunia.ach.visit": {
+   "title": "Visita sorpresa",
+   "preEarnedDescription": "Sacar de quicio al vecino en su propio piso",
+   "earnedDescription": "¡Hecho! Sacar de quicio al vecino en su propio piso"
+  },
+  "bunia.ach.visit_clean": {
+   "title": "Fantasma",
+   "preEarnedDescription": "Ganar en casa del vecino sin ni una regañina",
+   "earnedDescription": "¡Hecho! Ganar en casa del vecino sin ni una regañina"
+  },
+  "bunia.ach.explorer": {
+   "title": "Inquilina",
+   "preEarnedDescription": "Visitar 10 pisos distintos",
+   "earnedDescription": "¡Hecho! Visitar 10 pisos distintos"
+  },
+  "bunia.ach.groom": {
+   "title": "Hora de belleza",
+   "preEarnedDescription": "Asearse (quedarse quieta 4 segundos)",
+   "earnedDescription": "¡Hecho! Asearse (quedarse quieta 4 segundos)"
+  },
+  "bunia.ach.groom_near": {
+   "title": "Caradura",
+   "preEarnedDescription": "Asearse junto a Lizik dormida",
+   "earnedDescription": "¡Hecho! Asearse junto a Lizik dormida"
+  },
+  "bunia.ach.nap": {
+   "title": "Siestecita",
+   "preEarnedDescription": "Quedarse dormida en plena partida",
+   "earnedDescription": "¡Hecho! Quedarse dormida en plena partida"
+  },
+  "bunia.ach.climb_all": {
+   "title": "Escaladora",
+   "preEarnedDescription": "Subirse a todos los sitios altos del piso en una partida",
+   "earnedDescription": "¡Hecho! Subirse a todos los sitios altos del piso en una partida"
+  }
+ }
+}

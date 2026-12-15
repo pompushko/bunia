@@ -1,0 +1,12 @@
+/* СГЕНЕРИРОВАН tools/fonts.py, руками не править. Press Start 2P и Fusion Pixel 12px, OFL-1.1: licenses/fonts/ */
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,__FONT_LATIN__) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,__FONT_CYR__) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,__FONT_LATINX__) format('woff2');unicode-range:U+0104-0107,U+0118-0119,U+011E-011F,U+0130,U+0141-0142,U+0144,U+015A-015B,U+015E-015F,U+0179-017C}
+@font-face{font-family:'Bunia ja';font-style:normal;font-weight:400;font-display:swap;size-adjust:133.333%;src:url(data:font/woff2;base64,__FONT_JA__) format('woff2')}
+html[lang=ja] body,html[lang=ja] button{font-family:'Press Start 2P','Bunia ja',ui-monospace,Menlo,monospace}
+@font-face{font-family:'Bunia ko';font-style:normal;font-weight:400;font-display:swap;size-adjust:133.333%;src:url(data:font/woff2;base64,__FONT_KO__) format('woff2')}
+html[lang=ko] body,html[lang=ko] button{font-family:'Press Start 2P','Bunia ko',ui-monospace,Menlo,monospace}
+@font-face{font-family:'Bunia zh';font-style:normal;font-weight:400;font-display:swap;size-adjust:133.333%;src:url(data:font/woff2;base64,__FONT_ZH__) format('woff2')}
+html[lang=zh-Hans] body,html[lang=zh-Hans] button{font-family:'Press Start 2P','Bunia zh',ui-monospace,Menlo,monospace}
+@font-face{font-family:'Bunia names';font-style:normal;font-weight:400;font-display:swap;size-adjust:133.333%;src:url(data:font/woff2;base64,__FONT_NAMES__) format('woff2')}
+#langList span{font-family:'Press Start 2P','Bunia names',ui-monospace,Menlo,monospace}

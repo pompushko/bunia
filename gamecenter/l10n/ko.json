@@ -1,0 +1,205 @@
+{
+ "_about": "Game Center texts in Korean for App Store Connect. Titles/descriptions must match ach.<id> / ach.<id>.d in src/js/i18n/ko.js (tools/check.py checks). How to enter them: gamecenter/README.md, \"Localization\".",
+ "language": "Korean",
+ "leaderboards": {
+  "bunia.time.classic": {
+   "name": "최단 승리: 클래식"
+  },
+  "bunia.time.owners": {
+   "name": "최단 승리: 집사가 집에"
+  },
+  "bunia.time.neighbor": {
+   "name": "최단 승리: 옆집으로"
+  },
+  "bunia.daily": {
+   "name": "오늘의 집"
+  },
+  "bunia.score": {
+   "name": "최고 점수",
+   "suffixSingular": "점",
+   "suffixPlural": "점"
+  }
+ },
+ "achievements": {
+  "bunia.ach.poke": {
+   "title": "첫 건드림",
+   "preEarnedDescription": "리직 건드리기",
+   "earnedDescription": "달성! 리직 건드리기"
+  },
+  "bunia.ach.combo5": {
+   "title": "콤보 고양이",
+   "preEarnedDescription": "장난 5연속 콤보 성공하기",
+   "earnedDescription": "달성! 장난 5연속 콤보 성공하기"
+  },
+  "bunia.ach.rage": {
+   "title": "폭발시켰다!",
+   "preEarnedDescription": "리직을 화나게 하기",
+   "earnedDescription": "달성! 리직을 화나게 하기"
+  },
+  "bunia.ach.rage3": {
+   "title": "세 번 폭발",
+   "preEarnedDescription": "한 판에 리직을 3번 화나게 하기",
+   "earnedDescription": "달성! 한 판에 리직을 3번 화나게 하기"
+  },
+  "bunia.ach.drop": {
+   "title": "쨍그랑",
+   "preEarnedDescription": "아무 물건이나 떨구기",
+   "earnedDescription": "달성! 아무 물건이나 떨구기"
+  },
+  "bunia.ach.drop_all": {
+   "title": "대청소",
+   "preEarnedDescription": "한 판에 물건 5개 모두 떨구기",
+   "earnedDescription": "달성! 한 판에 물건 5개 모두 떨구기"
+  },
+  "bunia.ach.counter": {
+   "title": "반격",
+   "preEarnedDescription": "화난 리직에게 반격하기",
+   "earnedDescription": "달성! 화난 리직에게 반격하기"
+  },
+  "bunia.ach.counter3": {
+   "title": "복서",
+   "preEarnedDescription": "한 판에 3번 반격하기",
+   "earnedDescription": "달성! 한 판에 3번 반격하기"
+  },
+  "bunia.ach.survive": {
+   "title": "탈출 성공",
+   "preEarnedDescription": "리직의 분노에서 살아남기",
+   "earnedDescription": "달성! 리직의 분노에서 살아남기"
+  },
+  "bunia.ach.survive_clean": {
+   "title": "못 잡지롱",
+   "preEarnedDescription": "한 대도 안 맞고 추격에서 살아남기",
+   "earnedDescription": "달성! 한 대도 안 맞고 추격에서 살아남기"
+  },
+  "bunia.ach.neighbor": {
+   "title": "안녕하세요, 아저씨",
+   "preEarnedDescription": "옆집 아저씨가 벽을 치게 만들기",
+   "earnedDescription": "달성! 옆집 아저씨가 벽을 치게 만들기"
+  },
+  "bunia.ach.win": {
+   "title": "아저씨 폭발",
+   "preEarnedDescription": "한 판 이기기",
+   "earnedDescription": "달성! 한 판 이기기"
+  },
+  "bunia.ach.win_fast": {
+   "title": "스피드 장난",
+   "preEarnedDescription": "2:30 안에 이기기",
+   "earnedDescription": "달성! 2:30 안에 이기기"
+  },
+  "bunia.ach.win_full": {
+   "title": "흠집 하나 없이",
+   "preEarnedDescription": "목숨을 하나도 잃지 않고 이기기",
+   "earnedDescription": "달성! 목숨을 하나도 잃지 않고 이기기"
+  },
+  "bunia.ach.angel": {
+   "title": "천사 고양이",
+   "preEarnedDescription": "집사가 볼 때 그루밍하기",
+   "earnedDescription": "달성! 집사가 볼 때 그루밍하기"
+  },
+  "bunia.ach.frame_lizik": {
+   "title": "누명",
+   "preEarnedDescription": "집사가 화난 리직을 보고 혼내기",
+   "earnedDescription": "달성! 집사가 화난 리직을 보고 혼내기"
+  },
+  "bunia.ach.dare": {
+   "title": "몰래 장난",
+   "preEarnedDescription": "집사 몰래 장난치기",
+   "earnedDescription": "달성! 집사 몰래 장난치기"
+  },
+  "bunia.ach.owner_win": {
+   "title": "집사는 몰라",
+   "preEarnedDescription": "“집사가 집에” 모드에서 이기기",
+   "earnedDescription": "달성! “집사가 집에” 모드에서 이기기"
+  },
+  "bunia.ach.owner_clean": {
+   "title": "완벽한 알리바이",
+   "preEarnedDescription": "집사가 있을 때 한 번도 안 혼나고 이기기",
+   "earnedDescription": "달성! 집사가 있을 때 한 번도 안 혼나고 이기기"
+  },
+  "bunia.ach.tree": {
+   "title": "메리 크리스마스!",
+   "preEarnedDescription": "크리스마스트리 쓰러뜨리기 (12월, 1월)",
+   "earnedDescription": "달성! 크리스마스트리 쓰러뜨리기 (12월, 1월)"
+  },
+  "bunia.ach.roll": {
+   "title": "돌돌 휴지",
+   "preEarnedDescription": "욕실에서 휴지 풀기",
+   "earnedDescription": "달성! 욕실에서 휴지 풀기"
+  },
+  "bunia.ach.slippers": {
+   "title": "슬리퍼 대참사",
+   "preEarnedDescription": "현관에서 슬리퍼 흩뜨리기",
+   "earnedDescription": "달성! 현관에서 슬리퍼 흩뜨리기"
+  },
+  "bunia.ach.daily": {
+   "title": "오늘의 집",
+   "preEarnedDescription": "“오늘의 집”에서 이기기",
+   "earnedDescription": "달성! “오늘의 집”에서 이기기"
+  },
+  "bunia.ach.streak3": {
+   "title": "3일 연속",
+   "preEarnedDescription": "“오늘의 집”에서 3일 연속 이기기 (선물: 목도리)",
+   "earnedDescription": "달성! “오늘의 집”에서 3일 연속 이기기 (선물: 목도리)"
+  },
+  "bunia.ach.aqua": {
+   "title": "낚시",
+   "preEarnedDescription": "어항에서 생선 잡기 (+🐟 적립)",
+   "earnedDescription": "달성! 어항에서 생선 잡기 (+🐟 적립)"
+  },
+  "bunia.ach.fisher": {
+   "title": "낚시 고양이",
+   "preEarnedDescription": "한 판에 생선 3마리 잡기",
+   "earnedDescription": "달성! 한 판에 생선 3마리 잡기"
+  },
+  "bunia.ach.pigeons": {
+   "title": "비둘기 공포",
+   "preEarnedDescription": "한 판에 베란다 비둘기 5마리 쫓아내기",
+   "earnedDescription": "달성! 한 판에 베란다 비둘기 5마리 쫓아내기"
+  },
+  "bunia.ach.season": {
+   "title": "축제 대소동",
+   "preEarnedDescription": "시즌 장식 떨구기 (호박, 사탕, 꽃다발)",
+   "earnedDescription": "달성! 시즌 장식 떨구기 (호박, 사탕, 꽃다발)"
+  },
+  "bunia.ach.upstairs": {
+   "title": "2층으로",
+   "preEarnedDescription": "복층 집에서 계단 오르기",
+   "earnedDescription": "달성! 복층 집에서 계단 오르기"
+  },
+  "bunia.ach.visit": {
+   "title": "불청객",
+   "preEarnedDescription": "옆집에서 아저씨 열받게 하기",
+   "earnedDescription": "달성! 옆집에서 아저씨 열받게 하기"
+  },
+  "bunia.ach.visit_clean": {
+   "title": "유령",
+   "preEarnedDescription": "옆집에서 한 번도 안 혼나고 이기기",
+   "earnedDescription": "달성! 옆집에서 한 번도 안 혼나고 이기기"
+  },
+  "bunia.ach.explorer": {
+   "title": "집들이",
+   "preEarnedDescription": "서로 다른 집 10곳 가 보기",
+   "earnedDescription": "달성! 서로 다른 집 10곳 가 보기"
+  },
+  "bunia.ach.groom": {
+   "title": "꽃단장",
+   "preEarnedDescription": "그루밍하기 (4초 동안 가만히 있기)",
+   "earnedDescription": "달성! 그루밍하기 (4초 동안 가만히 있기)"
+  },
+  "bunia.ach.groom_near": {
+   "title": "뻔뻔함",
+   "preEarnedDescription": "자는 리직 옆에서 그루밍하기",
+   "earnedDescription": "달성! 자는 리직 옆에서 그루밍하기"
+  },
+  "bunia.ach.nap": {
+   "title": "낮잠 시간",
+   "preEarnedDescription": "게임 중에 잠들기",
+   "earnedDescription": "달성! 게임 중에 잠들기"
+  },
+  "bunia.ach.climb_all": {
+   "title": "높은 곳 정복",
+   "preEarnedDescription": "한 판에 집 안 높은 곳 모두 올라가기",
+   "earnedDescription": "달성! 한 판에 집 안 높은 곳 모두 올라가기"
+  }
+ }
+}

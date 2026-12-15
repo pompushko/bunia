@@ -1,0 +1,205 @@
+{
+ "_about": "Game Center texts in German for App Store Connect. Titles/descriptions must match ach.<id> / ach.<id>.d in src/js/i18n/de.js (tools/check.py checks). How to enter them: gamecenter/README.md, \"Localization\".",
+ "language": "German",
+ "leaderboards": {
+  "bunia.time.classic": {
+   "name": "Schnellster Sieg: Klassisch"
+  },
+  "bunia.time.owners": {
+   "name": "Schnellster Sieg: Frauchen ist da"
+  },
+  "bunia.time.neighbor": {
+   "name": "Schnellster Sieg: Beim Nachbarn"
+  },
+  "bunia.daily": {
+   "name": "Tageswohnung"
+  },
+  "bunia.score": {
+   "name": "Highscore",
+   "suffixSingular": " Punkt",
+   "suffixPlural": " Punkte"
+  }
+ },
+ "achievements": {
+  "bunia.ach.poke": {
+   "title": "Erster Stups",
+   "preEarnedDescription": "Lizik anstupsen",
+   "earnedDescription": "Lizik angestupst"
+  },
+  "bunia.ach.combo5": {
+   "title": "Kombi-Katze",
+   "preEarnedDescription": "Eine Kombo aus 5 Streichen schaffen",
+   "earnedDescription": "Kombo aus 5 Streichen geschafft"
+  },
+  "bunia.ach.rage": {
+   "title": "Auf die Palme!",
+   "preEarnedDescription": "Lizik wütend machen",
+   "earnedDescription": "Lizik ist auf der Palme"
+  },
+  "bunia.ach.rage3": {
+   "title": "Dreifach-Ärger",
+   "preEarnedDescription": "Lizik in einem Spiel 3-mal wütend machen",
+   "earnedDescription": "Lizik in einem Spiel 3-mal auf die Palme gebracht"
+  },
+  "bunia.ach.drop": {
+   "title": "Scheppern",
+   "preEarnedDescription": "Irgendwas runterwerfen",
+   "earnedDescription": "Da ist was runtergefallen, hoppla"
+  },
+  "bunia.ach.drop_all": {
+   "title": "Frühjahrsputz",
+   "preEarnedDescription": "In einem Spiel alle 5 Sachen runterwerfen",
+   "earnedDescription": "Alle 5 Sachen liegen am Boden"
+  },
+  "bunia.ach.counter": {
+   "title": "Retourkutsche",
+   "preEarnedDescription": "Der wütenden Lizik eine zurückgeben",
+   "earnedDescription": "Lizik hat eine zurückbekommen"
+  },
+  "bunia.ach.counter3": {
+   "title": "Boxerin",
+   "preEarnedDescription": "In einem Spiel 3-mal zurückhauen",
+   "earnedDescription": "3-mal zurückgehauen in einem Spiel"
+  },
+  "bunia.ach.survive": {
+   "title": "Entkommen",
+   "preEarnedDescription": "Liziks Wut überstehen",
+   "earnedDescription": "Liziks Wut überstanden"
+  },
+  "bunia.ach.survive_clean": {
+   "title": "Unantastbar",
+   "preEarnedDescription": "Eine Verfolgung ohne einen Treffer überstehen",
+   "earnedDescription": "Verfolgung ohne Treffer überstanden"
+  },
+  "bunia.ach.neighbor": {
+   "title": "Hallo, Nachbar",
+   "preEarnedDescription": "Den Nachbarn an die Wand klopfen lassen",
+   "earnedDescription": "Der Nachbar hat an die Wand geklopft"
+  },
+  "bunia.ach.win": {
+   "title": "Nachbar genervt",
+   "preEarnedDescription": "Ein Spiel gewinnen",
+   "earnedDescription": "Der Nachbar ist genervt"
+  },
+  "bunia.ach.win_fast": {
+   "title": "Express-Streich",
+   "preEarnedDescription": "In unter 2:30 gewinnen",
+   "earnedDescription": "In unter 2:30 gewonnen"
+  },
+  "bunia.ach.win_full": {
+   "title": "Kein Kratzer",
+   "preEarnedDescription": "Gewinnen, ohne ein Leben zu verlieren",
+   "earnedDescription": "Gewonnen, ohne ein Leben zu verlieren"
+  },
+  "bunia.ach.angel": {
+   "title": "Engelchen",
+   "preEarnedDescription": "Sich putzen, während Frauchen zuschaut",
+   "earnedDescription": "Vor Frauchens Augen geputzt"
+  },
+  "bunia.ach.frame_lizik": {
+   "title": "Reingelegt",
+   "preEarnedDescription": "Frauchen erwischt die wütende Lizik und schimpft mit ihr",
+   "earnedDescription": "Frauchen hat Lizik ausgeschimpft, nicht dich"
+  },
+  "bunia.ach.dare": {
+   "title": "Frechdachs",
+   "preEarnedDescription": "Hinter Frauchens Rücken einen Streich spielen",
+   "earnedDescription": "Streich hinter Frauchens Rücken gespielt"
+  },
+  "bunia.ach.owner_win": {
+   "title": "Frauchen ahnt nichts",
+   "preEarnedDescription": "Im Modus »Frauchen ist da« gewinnen",
+   "earnedDescription": "Im Modus »Frauchen ist da« gewonnen"
+  },
+  "bunia.ach.owner_clean": {
+   "title": "Perfektes Alibi",
+   "preEarnedDescription": "Mit Frauchen zu Hause ohne einen einzigen Rüffel gewinnen",
+   "earnedDescription": "Mit Frauchen zu Hause ohne Rüffel gewonnen"
+  },
+  "bunia.ach.tree": {
+   "title": "Frohe Weihnachten!",
+   "preEarnedDescription": "Den Weihnachtsbaum umwerfen (Dezember und Januar)",
+   "earnedDescription": "Der Baum liegt. Frohe Weihnachten!"
+  },
+  "bunia.ach.roll": {
+   "title": "Rollkommando",
+   "preEarnedDescription": "Im Bad das Klopapier abrollen",
+   "earnedDescription": "Das Klopapier ist abgerollt"
+  },
+  "bunia.ach.slippers": {
+   "title": "Latschen-Chaos",
+   "preEarnedDescription": "Im Flur die Latschen verstreuen",
+   "earnedDescription": "Die Latschen sind verstreut"
+  },
+  "bunia.ach.daily": {
+   "title": "Tageswohnung",
+   "preEarnedDescription": "Die Tageswohnung gewinnen",
+   "earnedDescription": "Tageswohnung gewonnen"
+  },
+  "bunia.ach.streak3": {
+   "title": "Drei in Folge",
+   "preEarnedDescription": "Die Tageswohnung 3 Tage in Folge gewinnen (Geschenk: ein Schal)",
+   "earnedDescription": "Tageswohnung 3 Tage in Folge gewonnen, der Schal gehört dir"
+  },
+  "bunia.ach.aqua": {
+   "title": "Petri Heil",
+   "preEarnedDescription": "Einen Fisch aus dem Aquarium angeln (+🐟 für deinen Vorrat)",
+   "earnedDescription": "Fisch aus dem Aquarium geangelt"
+  },
+  "bunia.ach.fisher": {
+   "title": "Anglerkatze",
+   "preEarnedDescription": "In einem Spiel 3 Fische angeln",
+   "earnedDescription": "3 Fische in einem Spiel geangelt"
+  },
+  "bunia.ach.pigeons": {
+   "title": "Taubenpanik",
+   "preEarnedDescription": "In einem Spiel 5 Tauben auf dem Balkon verscheuchen",
+   "earnedDescription": "5 Tauben verscheucht"
+  },
+  "bunia.ach.season": {
+   "title": "Festtagschaos",
+   "preEarnedDescription": "Eine Festdeko runterwerfen (Kürbis, Bonbons, Blumen)",
+   "earnedDescription": "Festdeko liegt am Boden"
+  },
+  "bunia.ach.upstairs": {
+   "title": "Nach oben",
+   "preEarnedDescription": "In einer Wohnung mit zwei Etagen die Treppe hochgehen",
+   "earnedDescription": "Die Treppe hoch geschafft"
+  },
+  "bunia.ach.visit": {
+   "title": "Ungebetener Gast",
+   "preEarnedDescription": "Den Nachbarn in seiner eigenen Wohnung nerven",
+   "earnedDescription": "Den Nachbarn bei ihm zu Hause genervt"
+  },
+  "bunia.ach.visit_clean": {
+   "title": "Geist",
+   "preEarnedDescription": "Beim Nachbarn ohne einen einzigen Rüffel gewinnen",
+   "earnedDescription": "Beim Nachbarn ohne Rüffel gewonnen"
+  },
+  "bunia.ach.explorer": {
+   "title": "Einweihungsparty",
+   "preEarnedDescription": "10 verschiedene Wohnungen besuchen",
+   "earnedDescription": "10 Wohnungen besucht"
+  },
+  "bunia.ach.groom": {
+   "title": "Schönheitspflege",
+   "preEarnedDescription": "Sich putzen (4 Sekunden stillstehen)",
+   "earnedDescription": "Geputzt und wunderschön"
+  },
+  "bunia.ach.groom_near": {
+   "title": "Dreist",
+   "preEarnedDescription": "Sich neben der schlafenden Lizik putzen",
+   "earnedDescription": "Neben der schlafenden Lizik geputzt"
+  },
+  "bunia.ach.nap": {
+   "title": "Nickerchen",
+   "preEarnedDescription": "Mitten im Spiel einschlafen",
+   "earnedDescription": "Mitten im Spiel eingeschlafen"
+  },
+  "bunia.ach.climb_all": {
+   "title": "Gipfelstürmerin",
+   "preEarnedDescription": "In einem Spiel alle hohen Stellen der Wohnung erklimmen",
+   "earnedDescription": "Alle Gipfel der Wohnung erklommen"
+  }
+ }
+}

@@ -14,6 +14,9 @@ function pickLang(){
  for(var i=0;i<list.length;i++){var l=langOf(list[i]);if(l)return l}
  return 'en'}
 var LANG=pickLang(),PLURAL={};
+// шрифт: Press Start 2P; для ja/ko/zh — ещё пиксельный Fusion Pixel (подмножество знаков словаря, tools/fonts.py, src/css/fonts.css)
+var FONT_CJK={ja:'Bunia ja',ko:'Bunia ko','zh-Hans':'Bunia zh'};
+function fontFam(){return '"Press Start 2P"'+(FONT_CJK[LANG]?',"'+FONT_CJK[LANG]+'"':'')}
 function plural(n){var p=PLURAL[LANG];if(!p){try{p=new Intl.PluralRules(LANG)}catch(e){p={select:function(n){return n===1?'one':'other'}}}PLURAL[LANG]=p}return p.select(n)}
 function T(key,par){
  var v=I18N[LANG][key];if(v===undefined)v=(I18N.en||{})[key];if(v===undefined)v=I18N.ru[key];if(v===undefined)return key;

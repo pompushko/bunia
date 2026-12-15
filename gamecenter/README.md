@@ -20,11 +20,14 @@
 (в игре она всё равно засчитается). Живое достижение нельзя удалить, а сумма очков не больше 1000.
 
 ## Перевод (Localization)
-Русские тексты — `achievements.json`, английские — `l10n/en.json` (названия совпадают с игрой: ключи `ach.<id>` в
-`src/js/i18n/en.js`, `tools/check.py` следит). Внести в App Store Connect → приложение → Game Center:
-- **Достижения:** открыть каждое → Localization → «+» → English (U.S.) → Title = `title`, Pre-earned Description =
+Русские тексты — `achievements.json`, остальные 12 языков — `l10n/<язык>.json` (en, es, pt-BR, fr, de, it, pl, tr, uk,
+ja, ko, zh-Hans). Названия совпадают с игрой: ключи `ach.<id>` в `src/js/i18n/<язык>.js`, `tools/check.py` следит.
+Язык в App Store Connect — поле `language` в начале файла (English (U.S.), Spanish (Spain), Portuguese (Brazil),
+French (France), German, Italian, Polish, Turkish, Ukrainian, Japanese, Korean, Chinese (Simplified)).
+Внести в App Store Connect → приложение → Game Center (для каждого языка):
+- **Достижения:** открыть каждое → Localization → «+» → язык из `language` → Title = `title`, Pre-earned Description =
   `preEarnedDescription`, Earned Description = `earnedDescription`, Image — та же медаль `achievements/<id>.png`.
-- **Таблицы:** открыть каждую → Localization → «+» → English (U.S.) → Name = `name`; у `bunia.score` ещё Formatter Suffix
+- **Таблицы:** открыть каждую → Localization → «+» → язык → Name = `name`; у `bunia.score` ещё Formatter Suffix
   (singular / plural) = `suffixSingular` / `suffixPlural`; у таблиц времени суффикс не нужен.
 - Отдельная версия игры для этого не нужна: локализации Game Center подхватываются с ближайшей отправкой на проверку.
 
