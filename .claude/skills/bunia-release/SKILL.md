@@ -35,7 +35,7 @@ description: Выпуск новой версии «Буня дома» в App S
 ## Новая версия в App Store Connect
 
 1. Приложение → «+ Version» → номер = `MARKETING_VERSION`.
-2. «What's New» по-русски: 2–4 коротких пункта, что игрок заметит.
+2. «What's New» и остальные тексты на 13 языках — `appstore/metadata/<локаль>.json` (сначала обнови `whatsNew` под новую версию во всех файлах, `tools/check.py` проверит длины). Куда что вставлять, URL поддержки и приватности (`docs/index.html`, GitHub Pages) — `appstore/README.md`.
 3. Build → выбрать загруженный билд.
 4. Скриншоты меняй, только если сильно поменялся вид (размер 1206×2622, исходники в `appstore/screenshots/`).
 5. Add for Review → Submit. Выпуск после одобрения автоматический (так настроено).

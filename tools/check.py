@@ -222,6 +222,54 @@ for lang in dicts:
     if lang not in regions:
         errors.append(f"[{lang}] нет языка в knownRegions (Bunia.xcodeproj/project.pbxproj)")
 
+# 6. App Store: тексты appstore/metadata/<локаль App Store>.json на каждый язык игры, в пределах длины App Store Connect;
+#    страница поддержки и приватности docs/index.html — на всех языках игры с одинаковыми ключами, без внешних ресурсов.
+AS_LIMITS = {"name": 30, "subtitle": 30, "promotionalText": 170, "description": 4000, "whatsNew": 4000}
+as_langs = {}
+for p in sorted((root / "appstore/metadata").glob("*.json")):
+    m = json.loads(p.read_text(encoding="utf-8"))
+    gl = m.get("gameLanguage")
+    if gl in as_langs:
+        errors.append(f"appstore/metadata/{p.name}: язык игры {gl} уже описан в {as_langs[gl]}")
+    as_langs[gl] = p.name
+    if not m.get("language"):
+        errors.append(f"appstore/metadata/{p.name}: нет поля language (как язык называется в App Store Connect)")
+    for k, lim in AS_LIMITS.items():
+        v = m.get(k, "")
+        if not v:
+            errors.append(f"appstore/metadata/{p.name}: пустое поле {k}")
+        elif len(v) > lim:
+            errors.append(f"appstore/metadata/{p.name}: {k} — {len(v)} символов, App Store разрешает {lim}")
+    kw = m.get("keywords", "")
+    if not kw or len(kw.encode("utf-8")) > 100:
+        errors.append(f"appstore/metadata/{p.name}: keywords — {len(kw.encode('utf-8'))} байт, App Store разрешает 100")
+    if ", " in kw:
+        warnings.append(f"appstore/metadata/{p.name}: пробел после запятой в keywords тратит лимит")
+site = (root / "docs/index.html").read_text(encoding="utf-8") if (root / "docs/index.html").exists() else ""
+if not site:
+    errors.append("нет docs/index.html (страница поддержки и приватности для App Store)")
+elif re.search(r"""(?:src|href)=["']?(?:https?:)?//""", site):
+    errors.append("docs/index.html грузит внешние ресурсы — страница должна быть самодостаточной")
+site_langs = {}
+if site and node:
+    sm = re.search(r"var P=(\{.*?\n\});", site, re.S)
+    r = subprocess.run([node, "-"], input="console.log(JSON.stringify(" + (sm.group(1) if sm else "null") + "))",
+                       capture_output=True, text=True)
+    site_langs = json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else {}
+    if not site_langs:
+        errors.append("docs/index.html: не смог прочитать тексты P={...}")
+    ref = set(site_langs.get("en", {}))
+    for lang, d in site_langs.items():
+        if set(d) != ref:
+            errors.append(f"docs/index.html [{lang}]: ключи не совпадают с en: {sorted(set(d) ^ ref)}")
+        if "{c}" not in d.get("sp", ""):
+            errors.append(f"docs/index.html [{lang}]: в тексте поддержки нет ссылки {{c}}")
+for lang in dicts:
+    if lang not in as_langs:
+        errors.append(f"[{lang}] нет текстов App Store в appstore/metadata/")
+    if site and node and lang not in site_langs:
+        errors.append(f"[{lang}] нет языка на странице поддержки docs/index.html")
+
 for w in warnings:
     print("ВНИМАНИЕ:", w)
 for e in errors:

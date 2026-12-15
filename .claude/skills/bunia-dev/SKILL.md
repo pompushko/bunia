@@ -16,7 +16,7 @@ description: Основной цикл разработки игры «Буня 
 | Мордочки котов и шрифт (base64) | `src/assets/*.b64` | Подставляются вместо `__ИМЯ_ФАЙЛА__` (`__BUNYA_FACE__`, `__FONT_CYR__`…); мордочки пересоздать: `tools/make_faces.py` |
 | Обёртка iOS | `Bunia/GameView.swift`, `Bunia/GameCenter.swift`, `Bunia/BuniaApp.swift` | WKWebView + мосты `haptic`, `gc`, `share` (лист «Поделиться») |
 | Game Center | `gamecenter/achievements.json`, `gamecenter/README.md`, `gamecenter/achievements/*.png` | Отражение того, что заведено в App Store Connect |
-| App Store | `appstore/` | Скриншоты, метаданные |
+| App Store | `appstore/`, `docs/` | Тексты по языкам (`appstore/metadata/`), скриншоты, страница поддержки и приватности |
 
 ## Цикл правки
 
