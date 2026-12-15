@@ -43,7 +43,7 @@ src/js/04-level.js       — buildLevel(seed), furnish, put, fits, вещи, SPO
 src/js/05-collision.js   — gh, resolve
 src/js/06-items.js       — item, drawItem, resetItems
 src/js/07-sound.js       — tone и звуки
-src/js/08-state.js       — B, L, hud, resetGame, реплики, fx, banner
+src/js/08-state.js       — BAL (баланс), B, L, hud, resetGame, реплики, fx, banner
 src/js/09-input.js       — джойстик, клавиатура, act, slap, addNb, bumpCombo, рыбалка
 src/js/10-progress.js    — save, persist, ACH, COSTUMES
 src/js/11-gamecenter.js  — gc, GCID, unlock, meta, panel, экраны меню, endGame

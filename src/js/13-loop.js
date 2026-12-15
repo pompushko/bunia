@@ -8,8 +8,8 @@ function frame(now){
  if(run){
   var ix=jx+(keys['arrowright']||keys['d']?1:0)-(keys['arrowleft']||keys['a']?1:0),iy=jy+(keys['arrowdown']||keys['s']?1:0)-(keys['arrowup']||keys['w']?1:0),il=Math.hypot(ix,iy);
   if(il>1){ix/=il;iy/=il;il=1}
-  if(il>.1){moving=true;var s=5*il;B.x+=ix*s*dt;B.z+=iy*s*dt;resolve(B,.38);if(Math.abs(ix)>.2)B.dir=ix>0?1:-1;B.ph+=dt*s*2.2}
-  if(L.state==='flee'){var tg=L.path[L.pi];if(tg){var dx=tg[0]-L.x,dz=tg[1]-L.z,d=Math.hypot(dx,dz),st=5*dt;
+  if(il>.1){moving=true;var s=BAL.bunSpeed*il;B.x+=ix*s*dt;B.z+=iy*s*dt;resolve(B,.38);if(Math.abs(ix)>.2)B.dir=ix>0?1:-1;B.ph+=dt*s*2.2}
+  if(L.state==='flee'){var tg=L.path[L.pi];if(tg){var dx=tg[0]-L.x,dz=tg[1]-L.z,d=Math.hypot(dx,dz),st=BAL.lizFlee*dt;
     if(d<st){L.x=tg[0];L.z=tg[1];L.pi++}else{L.x+=dx/d*st;L.z+=dz/d*st;if(Math.abs(dx)>.1)L.dir=dx>0?1:-1;L.ph+=dt*11}}
    if(L.pi>=L.path.length){L.state='rest'}}
   if(L.state==='chase'){
@@ -17,7 +17,7 @@ function frame(now){
    var rl=room(L.x),rb=room(B.x),tgt=[B.x,B.z];
    if(rl!==rb){var pp=pathTo(L,[B.x,B.z]),right=rb>rl;pp=pp.filter(function(n,i){return i===pp.length-1||(right?n[0]>L.x:n[0]<L.x)});tgt=pp[0]}
    var cdx=tgt[0]-L.x,cdz=tgt[1]-L.z,cd2=Math.hypot(cdx,cdz);
-   if(cd2>.05){var cs=Math.min((EASY?3.6:4.4)*dt,cd2);L.x+=cdx/cd2*cs;L.z+=cdz/cd2*cs;if(Math.abs(cdx)>.1)L.dir=cdx>0?1:-1;L.ph+=dt*13}
+   if(cd2>.05){var cs=Math.min((EASY?BAL.chaseEasy:BAL.chase)*dt,cd2);L.x+=cdx/cd2*cs;L.z+=cdz/cd2*cs;if(Math.abs(cdx)>.1)L.dir=cdx>0?1:-1;L.ph+=dt*13}
    resolve(L,.38);}
    if(L.stun<=0&&L.hitCd<=0&&B.inv<=0&&dist(L.x,L.z,B.x,B.z)<1.05&&Math.abs(L.y-B.y)<1.3)hit();
    if(run&&L.chaseT<=0){score+=150;fx('ПЕРЕЖИЛА! +150',B.x,B.z,50);unlock('survive');if(!R.chaseHits)unlock('survive_clean');say('Лизик','Фух... всё, ухожу спать. Не трогай меня.');flee()}
@@ -33,7 +33,7 @@ function frame(now){
   if(L.hop>0)L.hop=Math.max(0,L.hop-dt*3);
   if(B.lunge>0)B.lunge=Math.max(0,B.lunge-dt*4);
   if(combo>0&&performance.now()-lastAct>3500){combo=0}
-  if(nb>0)nb=Math.max(0,nb-dt*1.2);
+  if(nb>0)nb=Math.max(0,nb-dt*BAL.nbDecay);
   if(owners())ownerUpdate(dt);
   pigeonsUpdate(dt);if(aqCool>0)aqCool-=dt;
   if(LV.duplex){var bf=ROOMS[room(B.x)].fl;if(bf&&bf!==R.floor){R.floor=bf;banner(bf===2?'2 ЭТАЖ':'1 ЭТАЖ');if(bf===2)unlock('upstairs')}}

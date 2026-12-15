@@ -1,10 +1,27 @@
+// Баланс: все числа, которые крутят при настройке сложности (см. DEVELOPMENT.md, «Баланс»).
+var BAL={
+ hp:3,            // жизни Буни
+ bunSpeed:5,      // скорость Буни, клеток/с
+ lizFlee:5,       // скорость убегающего Лизика
+ chase:4.4,chaseEasy:3.6,      // скорость Лизика в ярости (обычная / первая игра)
+ chaseT:9,chaseTEasy:7,        // сколько секунд длится ярость
+ pokes:3,         // тычков до ярости
+ stun:1.3,        // оглушение Лизика после отпора
+ inv:1.4,         // неуязвимость Буни после удара
+ combo:3500,      // окно комбо, мс
+ nbDecay:1.2,     // сколько шкала соседа остывает в секунду
+ nbCalls:3,       // стуков соседа до конца игры в режиме «Сосед»
+ strikes:3,       // поимок хозяевами до проигрыша
+ fishPer:20,      // очков на одну рыбку в награду
+ aqChance:.55     // шанс выловить рыбку из аквариума
+};
 // ---------- game state
-var B={x:-1,z:2,y:0,dir:1,lunge:0,ph:0,inv:0,swat:0,idle:0,groomSaid:0},L,hp=3,run=false,score=0,nb=0,nbCount=0,combo=0,lastAct=0,cd=0,shake=0,tNow=0;
+var B={x:-1,z:2,y:0,dir:1,lunge:0,ph:0,inv:0,swat:0,idle:0,groomSaid:0},L,hp=BAL.hp,run=false,score=0,nb=0,nbCount=0,combo=0,lastAct=0,cd=0,shake=0,tNow=0;
 function say(a,b){$('say').innerHTML='<b>'+a+':</b> '+b}
 var lastHud='';
 function hud(){var s=score+'|'+Math.round(nb)+'|'+nbCount+'|'+combo+'|'+hp+'|'+Math.floor(R.t)+'|'+strikes+MODE;if(s===lastHud)return;lastHud=s;
- $('score').textContent=score;$('st').textContent=owners()?'✋'+strikes+'/3':'';$('tm').textContent=fmtT(R.t);$('hp').textContent=new Array(hp+1).join('♥')+new Array(4-hp).join('♡');$('nb').style.width=Math.min(100,nb)+'%';$('goal').textContent='Достали: '+nbCount+'/3';$('combo').textContent=combo>1?'x'+(1+Math.min(combo,10)*.25):''}
-function resetGame(){resetRun();PG.forEach(function(g){g.x=g.hx;g.z=g.hz;g.y=0;g.st='walk'});AQF.forEach(function(f){f.gone=false});aqCool=0;B.x=LV.bstart[0];B.z=LV.bstart[1];R.floor=(ROOMS[room(B.x)]||{}).fl||1;B.y=0;B.idle=0;B.dir=1;hp=3;B.inv=0;
+ $('score').textContent=score;$('st').textContent=owners()?'✋'+strikes+'/'+BAL.strikes:'';$('tm').textContent=fmtT(R.t);$('hp').textContent=new Array(hp+1).join('♥')+new Array(BAL.hp+1-hp).join('♡');$('nb').style.width=Math.min(100,nb)+'%';$('goal').textContent='Достали: '+nbCount+'/'+BAL.nbCalls;$('combo').textContent=combo>1?'x'+(1+Math.min(combo,10)*.25):''}
+function resetGame(){resetRun();PG.forEach(function(g){g.x=g.hx;g.z=g.hz;g.y=0;g.st='walk'});AQF.forEach(function(f){f.gone=false});aqCool=0;B.x=LV.bstart[0];B.z=LV.bstart[1];R.floor=(ROOMS[room(B.x)]||{}).fl||1;B.y=0;B.idle=0;B.dir=1;hp=BAL.hp;B.inv=0;
  L={x:lizOn()?SPOTS[0][0]:-999,z:lizOn()?SPOTS[0][1]:-999,y:.7,dir:-1,state:'rest',path:[],pi:0,pokes:0,hop:0,spot:0,ph:0,chaseT:0,hitCd:0,swat:0,stun:0,restT:0};
  score=0;nb=0;nbCount=0;combo=0;resetItems();lastHud='';hud();say('Подсказка','найди Лизика и жми «Достать».')}
 // варианты реплик, чтобы не повторялись; rline не берёт ту же фразу два раза подряд

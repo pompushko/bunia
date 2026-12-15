@@ -50,7 +50,7 @@ function ownerUpdate(dt){
 }
 function caught(){strikes++;O.state='scold';O.t=1.4;O.cool=2;shake=.3;bang();haptic('heavy');fx('НЕЛЬЗЯ!',B.x,B.z,50);
  say(OS('Хозяйка','Сосед'),(MODE==='nb'?['Брысь отсюда!','Я тебя запомнил, хвостатая!','Всё! Последнее предупреждение!']:['Буня! Нельзя!','Буня, я всё вижу! Ещё раз — и в ванную!','Всё, Буня, последнее предупреждение!'])[Math.min(strikes-1,2)]);
- B.idle=0;lastHud='';hud();if(strikes>=3){run=false;setTimeout(caughtLose,700)}}
+ B.idle=0;lastHud='';hud();if(strikes>=BAL.strikes){run=false;setTimeout(caughtLose,700)}}
 function caughtLose(){$('winH').textContent='ПОЙМАЛИ!';$('winT').textContent=(MODE==='nb'?'Сосед выставил Буню за дверь и позвонил хозяйке. ':'Хозяйка закрыла Буню в ванной до вечера. ')+'Счёт: '+score+'. Прикидывайся ангелом, когда смотрят!';endGame(false)}
 function dareMult(){if(owners()&&oRoomSame()&&(O.state==='busy'||O.state==='walk')){unlock('dare');return 2}return 1}
 function drawOwner(cx,cy){
@@ -64,8 +64,8 @@ function drawOwner(cx,cy){
 function drawRoomGlow(cx,cy){if(O.state!=='warn'&&O.state!=='look'&&O.state!=='scold')return;var RM=ROOMS[room(O.x)],rx=[RM.x0,RM.x1];
  ctx.fillStyle=O.state==='warn'?(Math.floor(tNow*6)%2?'rgba(255,90,40,.16)':'rgba(255,90,40,.05)'):O.state==='scold'?'rgba(255,40,40,.2)':'rgba(255,230,90,.2)';
  ctx.fillRect(X(rx[0])-cx,Y(-8)-cy,(rx[1]-rx[0])*U,16*U)}
-function startChase(){R.rages++;R.chaseHits=0;unlock('rage');if(R.rages>=3)unlock('rage3');L.state='chase';L.chaseT=EASY?7:9;L.hitCd=.7;banner('ЛИЗИК В ЯРОСТИ!\nБЕГИ!');say('Лизик',rline('rage'));hiss()}
-function hit(){slap();haptic('heavy');hp--;R.hits++;R.chaseHits++;L.hitCd=1.1;B.inv=1.4;L.hop=1;shake=.25;hiss();bang();var dx=B.x-L.x,dz=B.z-L.z,l=Math.hypot(dx,dz)||1;B.x+=dx/l*1.1;B.z+=dz/l*1.1;resolve(B,.38);fx('ШЛЁП!',B.x,B.z,50);say('Лизик',rline('hit'));lastHud='';hud();if(hp<=0){run=false;setTimeout(lose,600)}}
+function startChase(){R.rages++;R.chaseHits=0;unlock('rage');if(R.rages>=3)unlock('rage3');L.state='chase';L.chaseT=EASY?BAL.chaseTEasy:BAL.chaseT;L.hitCd=.7;banner('ЛИЗИК В ЯРОСТИ!\nБЕГИ!');say('Лизик',rline('rage'));hiss()}
+function hit(){slap();haptic('heavy');hp--;R.hits++;R.chaseHits++;L.hitCd=1.1;B.inv=BAL.inv;L.hop=1;shake=.25;hiss();bang();var dx=B.x-L.x,dz=B.z-L.z,l=Math.hypot(dx,dz)||1;B.x+=dx/l*1.1;B.z+=dz/l*1.1;resolve(B,.38);fx('ШЛЁП!',B.x,B.z,50);say('Лизик',rline('hit'));lastHud='';hud();if(hp<=0){run=false;setTimeout(lose,600)}}
 function lose(){$('winH').textContent='ЛИЗИК ПОБЕДИЛА';$('winT').textContent='Лизик загоняла Буню. Счёт: '+score+'. Не дразни старших!';endGame(false)}
 function win(){run=false;unlock('win');if(DAILY)dailyWin();if(MODE==='owners'){unlock('owner_win');if(!strikes)unlock('owner_clean')}if(MODE==='nb'){unlock('visit');if(!strikes)unlock('visit_clean')}if(R.t<150)unlock('win_fast');if(!R.hits)unlock('win_full');$('winH').textContent='СОСЕД ДОСТАН!';$('winT').textContent='Счёт: '+score+'. '+(MODE==='nb'?'Сосед побежал жаловаться хозяйке, а Буня тихо вернулась домой через балкон.':'Лизик бегает от тебя по всей квартире, а сосед написал заявление в управляющую компанию.');endGame(true)}
 function start(m,seed,daily){MODE=(m==='owners'||m==='nb')?m:'classic';HUM={};lastMode=MODE;DAILY=!!daily;buildLevel(seed||(1000+Math.floor(Math.random()*9000)));
