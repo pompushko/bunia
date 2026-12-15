@@ -51,9 +51,9 @@ src/js/09-input.js       — джойстик, клавиатура, act, slap, 
 src/js/10-progress.js    — save, persist, ACH, COSTUMES
 src/js/11-gamecenter.js  — gc, GCID, unlock, meta, panel, экраны меню, endGame
 src/js/12-owners.js      — режимы «Хозяева дома»/«К соседу» (O, ownerUpdate, mkHuman, caught), погоня (startChase), win/lose, start, квартира дня, кнопки меню
-src/js/13-loop.js        — frame: движение, физика, камера, отрисовка; idleSpr, zzz; запуск
+src/js/13-loop.js        — frame: движение, физика, камера; отрисовка worldList/drawEntry/drawWorld (drawWorld — путь #nophaser); idleSpr, zzz; запуск
 src/js/14-test.js        — тестовый режим по хэшу (#test, #seed, #auto, #fps), window.__bunia; игрокам не виден
-src/js/15-phaser.js      — Phaser 4: главный цикл, вывод cv на экран, эффекты (частицы, твины, камера); #nophaser — старый цикл
+src/js/15-phaser.js      — Phaser 4: главный цикл, мир слоями (камера, пол и мебель картинками, PT — ctx для живого), эффекты, звук; #nophaser — старый цикл и холст cv
 src/js/16-tutorial.js    — обучение в первой партии нового игрока и мягкая сложность (EASY); #notut — выключить
 src/js/17-lang.js        — кнопка 🌐 и панель выбора языка, первый полный applyLang()
 src/js/18-share.js       — карточка результата для сторис: CARD (итоги из endGame), cardCanvas 1080×1920, кнопка #share → мост share
@@ -73,7 +73,7 @@ src/assets/*.b64         — мордочки и шрифт, подставля�
 - Единственная библиотека — Phaser 4 (`Bunia/Game/phaser.min.js`, файл в репозитории). Никаких других зависимостей, CDN, сетевых запросов. Игра работает офлайн, а в App Store заявлено «Data Not Collected» — аналитика и сеть запрещены без решения владельца.
 - Тексты игры — только в словарях `src/js/i18n/<язык>.js`, в коде `T('ключ',{n:…})`; в разметке — `data-t="ключ"`. Новый ключ — во все языки сразу, фразу целиком (без склейки слов: падежи и род у каждого языка свои). `tools/check.py` ловит недостающие ключи, сирот и русские строки в коде. Подробно — `DEVELOPMENT.md`, раздел 5, «Перевод».
 - Шрифты встроены подмножествами: только буквы, которые есть в словарях (Press Start 2P; для ja/ko/zh — Fusion Pixel 12px). Поменял тексты — `tools/check.py` скажет, если буквы нет, тогда `python3 tools/fonts.py`. Текст Phaser — `fontFamily:fontFam()`, не строкой. Эмодзи рисует системный шрифт.
-- Пиксельный мир: мировые единицы, `U=16` пикселей на единицу, `X(u)`/`Y(u)` — в пиксели карты, высота — сдвиг вверх на `y*11`. Отрисовка сортирует по `z`.
+- Пиксельный мир: мировые единицы, `U=16` пикселей на единицу, `X(u)`/`Y(u)` — в пиксели карты, высота — сдвиг вверх на `y*11`. Отрисовка сортирует по `z` (`worldList`). Рисуй через `ctx` с вычитанием `cx,cy` — в Phaser это «художник» `PT` (только `fillRect`, `drawImage`, `save/restore/translate/scale/rotate`, `globalAlpha`; без градиентов).
 - Спрайты рисуются кодом по пикселям (`mkCat`, `furnSprite`, `mkHuman`) и кешируются. Новые спрайты делай так же, с кешем; не создавай canvas в каждом кадре.
 - Вибрация только через `haptic('light'|'medium'|'heavy')`, Game Center только через `gc({cmd:...})` и `unlock(id)`. В браузере они молча ничего не делают.
 
