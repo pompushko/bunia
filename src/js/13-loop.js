@@ -17,7 +17,7 @@ function frame(now){
    var rl=room(L.x),rb=room(B.x),tgt=[B.x,B.z];
    if(rl!==rb){var pp=pathTo(L,[B.x,B.z]),right=rb>rl;pp=pp.filter(function(n,i){return i===pp.length-1||(right?n[0]>L.x:n[0]<L.x)});tgt=pp[0]}
    var cdx=tgt[0]-L.x,cdz=tgt[1]-L.z,cd2=Math.hypot(cdx,cdz);
-   if(cd2>.05){var cs=Math.min(4.4*dt,cd2);L.x+=cdx/cd2*cs;L.z+=cdz/cd2*cs;if(Math.abs(cdx)>.1)L.dir=cdx>0?1:-1;L.ph+=dt*13}
+   if(cd2>.05){var cs=Math.min((EASY?3.6:4.4)*dt,cd2);L.x+=cdx/cd2*cs;L.z+=cdz/cd2*cs;if(Math.abs(cdx)>.1)L.dir=cdx>0?1:-1;L.ph+=dt*13}
    resolve(L,.38);}
    if(L.stun<=0&&L.hitCd<=0&&B.inv<=0&&dist(L.x,L.z,B.x,B.z)<1.05&&Math.abs(L.y-B.y)<1.3)hit();
    if(run&&L.chaseT<=0){score+=150;fx('ПЕРЕЖИЛА! +150',B.x,B.z,50);unlock('survive');if(!R.chaseHits)unlock('survive_clean');say('Лизик','Фух... всё, ухожу спать. Не трогай меня.');flee()}
