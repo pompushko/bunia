@@ -14,7 +14,7 @@ description: Основной цикл разработки игры «Буня 
 | Исходник игры | `src/game.html` (каркас), `src/css/*.css`, `src/js/NN-*.js` | Правишь только их. JS-части склеиваются по порядку внутрь одного IIFE |
 | Собранная игра | `Bunia/Game/index.html` | Генерируется `tools/build.py`, руками не правь, но коммить вместе с исходником (Xcode берёт её) |
 | Мордочки котов и шрифт (base64) | `src/assets/*.b64` | Подставляются вместо `__ИМЯ_ФАЙЛА__` (`__BUNYA_FACE__`, `__FONT_CYR__`…); мордочки пересоздать: `tools/make_faces.py` |
-| Обёртка iOS | `Bunia/GameView.swift`, `Bunia/GameCenter.swift`, `Bunia/BuniaApp.swift` | WKWebView + мосты `haptic` и `gc` |
+| Обёртка iOS | `Bunia/GameView.swift`, `Bunia/GameCenter.swift`, `Bunia/BuniaApp.swift` | WKWebView + мосты `haptic`, `gc`, `share` (лист «Поделиться») |
 | Game Center | `gamecenter/achievements.json`, `gamecenter/README.md`, `gamecenter/achievements/*.png` | Отражение того, что заведено в App Store Connect |
 | App Store | `appstore/` | Скриншоты, метаданные |
 
@@ -56,6 +56,7 @@ src/js/14-test.js        — тестовый режим по хэшу (#test, #
 src/js/15-phaser.js      — Phaser 4: главный цикл, вывод cv на экран, эффекты (частицы, твины, камера); #nophaser — старый цикл
 src/js/16-tutorial.js    — обучение в первой партии нового игрока и мягкая сложность (EASY); #notut — выключить
 src/js/17-lang.js        — кнопка 🌐 и панель выбора языка, первый полный applyLang()
+src/js/18-share.js       — карточка результата для сторис: CARD (итоги из endGame), cardCanvas 1080×1920, кнопка #share → мост share
 Bunia/Game/phaser.min.js — Phaser 4.3.0 (MIT), лежит рядом с index.html, подключается <script src>
 src/assets/*.b64         — мордочки и шрифт, подставляются вместо __ИМЯ_ФАЙЛА__
 ```
@@ -81,7 +82,7 @@ src/assets/*.b64         — мордочки и шрифт, подставля�
 - Порядок вызовов `RNG()` в `buildLevel` (иначе меняются все квартиры, включая «Квартиру дня» и таблицу `bunia.daily`).
 - Формат сохранения `localStorage['bunia_v1']`: только добавлять поля с дефолтом (последнее добавленное — `lang`).
 - ID пакостей, нарядов и таблиц Game Center.
-- Имена мостов `haptic` / `gc` и `window.onGameCenter(ok, name)`.
+- Имена мостов `haptic` / `gc` / `share` и `window.onGameCenter(ok, name)`.
 
 ## Связанные скиллы
 

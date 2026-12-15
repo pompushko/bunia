@@ -6,3 +6,4 @@ build/
 tools/smoke*.png
 tools/shot.png
 __pycache__/
+tools/card_*.png

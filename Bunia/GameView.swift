@@ -17,6 +17,9 @@ struct GameView: UIViewRepresentable {
         config.userContentController.add(context.coordinator, name: "haptic")
         // JS: window.webkit.messageHandlers.gc.postMessage({cmd: ...}) — см. GameCenter.swift
         config.userContentController.add(context.coordinator, name: "gc")
+        // JS: window.webkit.messageHandlers.share.postMessage({png: "<base64>"}) — карточка результата для сторис
+        // (src/js/18-share.js) → системный лист «Поделиться»: сохранить в Фото, Instagram, Telegram…
+        config.userContentController.add(context.coordinator, name: "share")
         // Языки iOS по порядку (Настройки → Основные → Язык и регион) → window.BUNIA_LANGS до загрузки игры.
         // Игра берёт первый, на который есть перевод (src/js/00-i18n.js), иначе английский; выбор в меню важнее.
         if let data = try? JSONSerialization.data(withJSONObject: Locale.preferredLanguages),
@@ -76,6 +79,10 @@ struct GameView: UIViewRepresentable {
                 GameCenter.shared.handle(message.body)
                 return
             }
+            if message.name == "share" {
+                Self.share(message.body)
+                return
+            }
             let style: UIImpactFeedbackGenerator.FeedbackStyle
             switch message.body as? String {
             case "heavy": style = .heavy
@@ -83,6 +90,15 @@ struct GameView: UIViewRepresentable {
             default: style = .light
             }
             UIImpactFeedbackGenerator(style: style).impactOccurred()
+        }
+
+        /// Картинка из игры (PNG в base64) → UIActivityViewController. Сеть не нужна; «Сохранить изображение»
+        /// требует NSPhotoLibraryAddUsageDescription (только добавление в Фото, без чтения библиотеки).
+        static func share(_ body: Any) {
+            guard let dict = body as? [String: Any], let b64 = dict["png"] as? String,
+                  let data = Data(base64Encoded: b64), let image = UIImage(data: data) else { return }
+            let sheet = UIActivityViewController(activityItems: [image], applicationActivities: nil)
+            GameCenter.shared.present(sheet)
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {

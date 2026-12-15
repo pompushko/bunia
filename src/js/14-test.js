@@ -4,6 +4,7 @@
 // #auto              — автопилот: Буня сама ходит, достаёт Лизика, скидывает вещи, убегает в погоне;
 //                      после конца партии через 3 с начинает новую (новая квартира, тот же режим)
 // #fps               — счётчик кадров в углу, раз в 5 с строка FPS в лог
+// #finish=win|lose   — через 3 с закончить партию (18-share.js: проверить кнопку «Поделиться» на телефоне)
 (function(){
  function log(s){try{window.webkit.messageHandlers.log.postMessage(String(s))}catch(e){}try{console.log(s)}catch(e){}}
  if(TEST){addEventListener('error',function(e){log('JS ERROR: '+e.message+' @'+(e.filename||'').split('/').pop()+':'+e.lineno)})}

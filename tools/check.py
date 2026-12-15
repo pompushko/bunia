@@ -151,9 +151,19 @@ try:
     import io
     from fontTools.ttLib import TTFont
 
+    css = (root / "src/css/fonts.css").read_text(encoding="utf-8") if (root / "src/css/fonts.css").exists() else ""
+    # unicode-range каждого шрифта из fonts.css: знак вне диапазона браузер из этого файла не возьмёт (так «ı» в tr
+    # падал в системный шрифт, хотя в font_latin он есть)
+    css_rng = {}
+    for name, rng in re.findall(r"__FONT_(\w+)__\) format\('woff2'\)(?:;unicode-range:([^}]*))?", css):
+        if rng:
+            css_rng["font_" + name.lower()] = [tuple(int(x, 16) for x in (r.strip()[2:].split("-") * 2)[:2]) for r in rng.split(",")]
+
     def font_cmap(name):
         f = root / "src/assets" / f"{name}.b64"
-        return set(TTFont(io.BytesIO(base64.b64decode(f.read_text().strip()))).getBestCmap()) if f.exists() else set()
+        cm = set(TTFont(io.BytesIO(base64.b64decode(f.read_text().strip()))).getBestCmap()) if f.exists() else set()
+        rng = css_rng.get(name)
+        return {c for c in cm if any(a <= c <= b for a, b in rng)} if rng else cm
 
     def emoji(c):
         o = ord(c)
@@ -164,7 +174,6 @@ try:
     base = font_cmap("font_latin") | font_cmap("font_cyr") | font_cmap("font_latinx")
     cjk = {"ja": "font_ja", "ko": "font_ko", "zh-Hans": "font_zh"}
     names = base | font_cmap("font_names")
-    css = (root / "src/css/fonts.css").read_text(encoding="utf-8") if (root / "src/css/fonts.css").exists() else ""
     for lang, d in dicts.items():
         cmap = base | (font_cmap(cjk[lang]) if lang in cjk else set())
         if lang in cjk and f"html[lang={lang}]" not in css:
@@ -208,6 +217,8 @@ regions = set(re.findall(r'^\s*"?([\w-]+)"?,$', pbx[pbx.find("knownRegions"):pbx
 for lang in dicts:
     if lang not in names:
         errors.append(f"[{lang}] нет названия приложения в Bunia/InfoPlist.xcstrings")
+    if lang not in xs["strings"].get("NSPhotoLibraryAddUsageDescription", {}).get("localizations", {}):
+        errors.append(f"[{lang}] нет текста запроса «Сохранить в Фото» (NSPhotoLibraryAddUsageDescription) в Bunia/InfoPlist.xcstrings")
     if lang not in regions:
         errors.append(f"[{lang}] нет языка в knownRegions (Bunia.xcodeproj/project.pbxproj)")
 

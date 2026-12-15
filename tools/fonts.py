@@ -70,8 +70,14 @@ def chars(d):
     return {c for c in out if c != "\n" and not emoji(c)}
 
 
-def cmap_b64(name):
-    return set(TTFont(io.BytesIO(base64.b64decode((ASSETS / f"{name}.b64").read_text().strip()))).getBestCmap())
+def cmap_b64(name, rng=None):
+    """Знаки шрифта src/assets/<name>.b64; rng — его unicode-range в CSS: браузер берёт из файла только их."""
+    cm = set(TTFont(io.BytesIO(base64.b64decode((ASSETS / f"{name}.b64").read_text().strip()))).getBestCmap())
+    return {c for c in cm if any(a <= c <= b for a, b in rng)} if rng else cm
+
+
+LATIN_RANGE = [(0x0000, 0x00FF), (0x2000, 0x206F), (0x2190, 0x21FF)]  # как в STATIC_CSS
+CYR_RANGE = [(0x0400, 0x045F), (0x0490, 0x0491), (0x04B0, 0x04B1), (0x2116, 0x2116)]
 
 
 def woff2(src, codepoints):
@@ -105,7 +111,7 @@ def main():
     ps2p = fetch(PS2P_URL, "PressStart2P-Regular.ttf")
     ps2p_cmap = set(TTFont(ps2p).getBestCmap())
     need = set().union(*(chars(D[l]) for l in D if l not in CJK))
-    extra = {ord(c) for c in need} - cmap_b64("font_latin") - cmap_b64("font_cyr")
+    extra = {ord(c) for c in need} - cmap_b64("font_latin", LATIN_RANGE) - cmap_b64("font_cyr", CYR_RANGE)
     if extra - ps2p_cmap:
         sys.exit("в Press Start 2P нет: " + " ".join(f"{chr(c)} U+{c:04X}" for c in sorted(extra - ps2p_cmap)))
     if extra:
