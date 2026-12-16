@@ -32,6 +32,8 @@ description: Выпуск новой версии «Буня дома» в App S
 3. Organizer → Distribute App → App Store Connect → Upload.
 4. Через 5–30 минут билд появится в App Store Connect → TestFlight (обработка).
 
+Без Xcode (так грузили 1.0 (2)): `xcodebuild -project Bunia.xcodeproj -scheme Bunia -configuration Release -destination 'generic/platform=iOS' -archivePath ../build/Bunia.xcarchive archive`, затем `xcodebuild -exportArchive -archivePath ../build/Bunia.xcarchive -exportOptionsPlist ../build/ExportOptions.plist -exportPath ../build/export -allowProvisioningUpdates` (в plist: `method` = `app-store-connect`, `destination` = `upload`, `teamID` = `UCXDV793A9`, `signingStyle` = `automatic`). Успех — «Upload succeeded».
+
 ## Новая версия в App Store Connect
 
 1. Приложение → «+ Version» → номер = `MARKETING_VERSION`.
@@ -39,6 +41,8 @@ description: Выпуск новой версии «Буня дома» в App S
 3. Build → выбрать загруженный билд.
 4. Скриншоты меняй, только если сильно поменялся вид (размер 1206×2622, исходники в `appstore/screenshots/`).
 5. Add for Review → Submit. Выпуск после одобрения автоматический (так настроено).
+
+Если App Review ответил «Guideline 2.1 — Information Needed» (так было с 1.0): Apple хочет видео с реального iPhone от запуска приложения и ответы о назначении, аудитории, входе, внешних сервисах (только Game Center), регионах, покупках (нет) и чужих материалах (нет, арт свой). Ответ — в App Review → сообщение, и те же ответы в App Review Information → Notes. Видео снимает владелец встроенной записью экрана iOS: mobile-mcp пишет видео с настоящего iPhone только с приложением DeviceKit на телефоне.
 
 ## Game Center
 
