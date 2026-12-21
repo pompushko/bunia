@@ -14,7 +14,7 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build import OUT, build, root, where  # noqa: E402
+from build import OUT, build, release, root, where  # noqa: E402
 
 errors, warnings = [], []
 tpl, smap = build()  # то, что должно лежать в Bunia/Game/index.html
@@ -23,8 +23,15 @@ tpl, smap = build()  # то, что должно лежать в Bunia/Game/inde
 if tpl != OUT.read_text(encoding="utf-8"):
     errors.append("Bunia/Game/index.html отстал от исходников в src/ — запусти python3 tools/build.py")
 
-# 2. Синтаксис JS (нужен node; без него проверка пропускается)
-scripts = re.findall(r"<script>(.*?)</script>", tpl, re.S)
+# 1б. App Store-сборка (tools/build.py --release, фаза Xcode в Release) вырезает тестовый режим без остатка
+try:
+    rel = release(tpl)
+except SystemExit as e:
+    errors.append(f"App Store-сборка: {e} — оберни тестовый код в строки //@test{{ … //@}}test")
+    rel = ""
+
+# 2. Синтаксис JS (нужен node; без него проверка пропускается) — и полной, и App Store-сборки
+scripts = re.findall(r"<script>(.*?)</script>", tpl, re.S) + re.findall(r"<script>(.*?)</script>", rel, re.S)
 node = shutil.which("node")
 if not node:
     warnings.append("node не найден — синтаксис JS не проверен")

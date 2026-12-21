@@ -1,3 +1,4 @@
+//@test{
 // ---------- тестовый режим (только по хэшу адреса, игроки его не видят)
 // #seed=N            — сразу начать партию в квартире N (mode=classic|owners|nb|daily, по умолчанию classic)
 // #test              — не трогать сохранение и Game Center; window.__bunia для тестов; ошибки и логи → мост log (iOS, Debug)
@@ -26,7 +27,7 @@
   snd:function(){return {phaser:false,total:Object.keys(SFX).length,muted:muted,oldCtx:!!ac}},  // с Phaser подменяется в 15-phaser.js
   t:function(k,p){return T(k,p)},langs:function(){return Object.keys(I18N)},keys:function(){return Object.keys(I18N.ru)},
   dbg:function(){return {B:B,L:L,O:O,VAC:VAC,BOX:BOX,act:act}},   // живые объекты для тестов событий (19-events.js)
-  state:function(){return {run:run,mode:MODE,seed:SEED,score:score,hp:hp,nb:Math.round(nb),nbCount:nbCount,liz:L.state,x:r6(B.x),z:r6(B.z),t:Math.round(R.t*10)/10,ev:evInfo()}}};
+  state:function(){return {run:run,mode:MODE,seas:SEAS,daily:DAILY,seed:SEED,score:score,hp:hp,nb:Math.round(nb),nbCount:nbCount,liz:L.state,x:r6(B.x),z:r6(B.z),t:Math.round(R.t*10)/10,ev:evInfo()}}};
 
  // автопилот: подменяет джойстик (jx,jy) и жмёт действие
  if(HQ.auto){var goal=null,repath=0,stuck=0,lx=0,lz=0;
@@ -52,5 +53,6 @@
 
  if(HQ.seed!==undefined||HQ.mode!==undefined){var sd=HQ.seed!==undefined?parseInt(HQ.seed,10):undefined;
   if(HQ.mode==='daily')start('classic',dailySeed(),true);else start(HQ.mode||'classic',sd)}
- if(TEST)log('TEST READY seed='+SEED+' mode='+MODE+' season='+(SEASON||'none'))
+ if(TEST)log('TEST READY seed='+SEED+' mode='+MODE+' season='+(SEAS||'none'))
 })();
+//@}test

@@ -50,5 +50,6 @@
 .tutArrow{position:fixed;z-index:11;display:none;transform:translate(-50%,-100%);color:#ffd166;font-size:22px;text-shadow:2px 2px 0 #1d1822,-2px -2px 0 #1d1822,2px -2px 0 #1d1822,-2px 2px 0 #1d1822;pointer-events:none;animation:tutBob .7s steps(2) infinite}
 @keyframes tutBob{50%{margin-top:-6px}}
 /* кнопка языка: своя строка в правом верхнем углу меню, в потоке разметки (не поверх текста); меню центрируется под ней */
-.ov>.lang{align-self:flex-end;flex:none;margin:0 -12px 0 0;background:#5a6b8a;padding:6px 8px;font-size:9px}
-.ov>.lang+*{margin-top:auto}
+.ov>.topb{align-self:stretch;flex:none;display:flex;justify-content:space-between;margin:0 -12px}
+.topb>.lang{flex:none;margin:0;background:#5a6b8a;padding:6px 8px;font-size:9px}
+.ov>.topb+*{margin-top:auto}

@@ -57,6 +57,7 @@ function shareCard(){if(!CARD)return;var b=$('share');b.disabled=true;haptic('li
   else if(!TEST){var a=document.createElement('a');a.href=url;a.download='bunia.png';document.body.appendChild(a);a.click();a.remove()}
  }).then(function(){b.disabled=false},function(){b.disabled=false})}
 $('share').addEventListener('click',shareCard);
+//@test{
 // тесты: __bunia.card({seas:'ny',daily:true,…}) → Promise с data URL карточки (поверх итогов последней партии или заглушки)
 if(TEST&&window.__bunia)window.__bunia.card=function(o){o=o||{};var c=CARD||{won:true,head:T('end.win'),mode:'classic',daily:false,seed:SEED,score:1234,t:133,got:['😼','☕','📚'],streak:0,wear:'',seas:SEAS,date:new Date()},d={},k;
  for(k in c)d[k]=c[k];for(k in o)d[k]=o[k];if(o.date)d.date=new Date(o.date);if(o.won!==undefined&&!o.head)d.head=T(o.won?'end.win':'end.lose');
@@ -65,3 +66,4 @@ if(TEST&&window.__bunia)window.__bunia.card=function(o){o=o||{};var c=CARD||{won
 if(TEST&&window.__bunia)window.__bunia.end=function(won){run=false;if(won)win();else lose()};
 // тесты на телефоне: #test&seed=N&finish=win|lose — через 3 с закончить партию (проверить «Поделиться» тапами)
 if(TEST&&HQ.finish)setTimeout(function(){if(run)window.__bunia.end(HQ.finish==='win')},3000);
+//@}test

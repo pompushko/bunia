@@ -4,7 +4,7 @@
 // Первая партия нового игрока (обучение) — без событий. Тесты: #ev=none — без событий, #ev=night,vac,bell — включить
 // сразу (пылесос через 2 с, курьер через 5 с). Числа — в BAL (08-state.js), подробно — DEVELOPMENT.md, «Случайные события».
 // Хуки в коде игры: evStart (start), evUpdate/evNear/evDraw/evNight (frame), evAct (act), evNbMul/evNoise (addNb),
-// evOwnerSleep/drawSleeper (drawOwner), evInfo (__bunia.state). Переменные без «=», чтобы не затереть партию,
+// evOwnerSleep/drawSleeper (drawOwner), evInfo (тестовый state). Переменные без «=», чтобы не затереть партию,
 // начатую из 14-test.js раньше, чем выполнился этот файл.
 var EV,VAC,BOX,NC;
 function evStart(){

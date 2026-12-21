@@ -103,7 +103,9 @@
    base=1e6;PT.translate(cx,cy);evNight(cx,cy);
   }finally{ctx=c0}
   for(var i=used;i<prevUsed;i++)pool[i].setVisible(false);prevUsed=used};
+//@test{
  if(window.__bunia)window.__bunia.gfx=function(){return {tex:Object.keys(texUse).length,all:scene?scene.textures.getTextureKeys().length:0,pool:pool.length,used:used,furn:furnImgs.length,zoom:scene?scene.cameras.main.zoom:0,cw:scene?scene.cameras.main.width:0,uw:uiCam?uiCam.width:0}};
+//@}test
  // ---- звук (шаг 3): те же 8-битные тоны, но готовыми буферами через менеджер звука Phaser
  function offline(len,build,done){try{var C=window.OfflineAudioContext||window.webkitOfflineAudioContext,sr=snd.context.sampleRate,
   oc=new C(1,Math.ceil(len*sr),sr);build(oc);oc.startRendering().then(done,function(){})}catch(e){}}
@@ -114,16 +116,23 @@
  function initSound(sc){snd=sc.sound;if(!snd.context)return;
   Object.keys(SFX).forEach(function(k){var s=SFX[k];
    offline(s[2]+.05,function(oc){note(oc,0,s[0],s[1],s[0]*.7,s[2],s[3],s[4])},function(buf){sc.cache.audio.add('sfx_'+k,buf)})});
-  var a=SEAS&&AMB[SEAS];if(a)offline(a[1]*a[3].length,function(oc){a[3].forEach(function(f,i){if(f)note(oc,i*a[1],f,f,f,a[1]*.95,a[0],a[2],.03)})},
-   function(buf){sc.cache.audio.add('amb',buf);amb=snd.add('amb',{loop:true})})}
- function soundTick(){if(!snd)return;if(snd.mute!==muted)snd.setMute(muted);
+  ambSc=sc;ambLoad()}
+ // сезонный фон: свой буфер на каждый праздник; праздник меняют в меню (pickSeas при новой партии) — фон переключается
+ var ambSc=null,ambS;
+ function ambLoad(){var s=SEAS,a=s&&AMB[s],key='amb_'+s;ambS=s;if(amb){amb.stop();amb.destroy();amb=null}if(!a)return;
+  if(ambSc.cache.audio.exists(key)){amb=snd.add(key,{loop:true});return}
+  offline(a[1]*a[3].length,function(oc){a[3].forEach(function(f,i){if(f)note(oc,i*a[1],f,f,f,a[1]*.95,a[0],a[2],.03)})},
+   function(buf){if(!ambSc.cache.audio.exists(key))ambSc.cache.audio.add(key,buf);if(ambS===s&&!amb)amb=snd.add(key,{loop:true})})}
+ function soundTick(){if(!snd)return;if(snd.mute!==muted)snd.setMute(muted);if(ambSc&&ambS!==SEAS)ambLoad();
   // пока iOS не разрешил звук (до первого касания), ничего не ставим в очередь — иначе всё заиграет разом
   if(amb&&!snd.locked){if(run&&!amb.isPlaying)amb.play();else if(!run&&amb.isPlaying)amb.stop()}}
  var sfx0=sfx;sfx=function(name){var s=SFX[name];if(!s||!snd||!snd.context)return sfx0(name);
   if(muted||snd.locked||!snd.game.cache.audio.exists('sfx_'+name))return;
   snd.play('sfx_'+name,{detune:vary(s[5]),volume:1+vary(s[6])});played++};
+//@test{
  // тестовый режим: состояние звука в лог раз в 10 с (виден в tools/iphone_test.py)
  if(TEST&&HQ.fps)setInterval(function(){var s='SND '+JSON.stringify(window.__bunia.snd());try{window.webkit.messageHandlers.log.postMessage(s)}catch(e){}},10000);
  if(window.__bunia)window.__bunia.snd=function(){return {phaser:!!(snd&&snd.context),locked:snd?snd.locked:null,mute:snd?snd.mute:null,
   total:Object.keys(SFX).length,muted:muted,keys:snd?Object.keys(SFX).filter(function(k){return snd.game.cache.audio.exists('sfx_'+k)}).length:0,played:played,amb:amb?amb.isPlaying:null}};
+//@}test
 })();

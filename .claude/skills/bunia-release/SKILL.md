@@ -15,12 +15,13 @@ description: Выпуск новой версии «Буня дома» в App S
 2. `Bunia/Game/index.html` закоммичен и собран из текущих исходников `src/` (это и проверяет `check.py`).
 3. Нет сети, аналитики, рекламы — иначе надо менять App Privacy.
 4. Новые пакости заведены как достижения в App Store Connect (см. ниже), иначе Game Center их проигнорирует.
+5. В архиве нет тестового режима (Guideline 5.6, отказ 21.12.2026): `grep -c "__bunia\|location.hash" <архив>.xcarchive/Products/Applications/Bunia.app/index.html` → `0`. Делает фаза Xcode «Release: game without test hooks». Всё, что видит игрок, должно быть видно и ревьюеру: праздники выбираются в меню, скрытых режимов и функций по дате/сети нет.
 
 ## Версия и билд
 
 В `Bunia.xcodeproj/project.pbxproj` у Debug и Release (по 2 места):
 - `MARKETING_VERSION` — видимая версия (`1.0` → `1.0.1` для исправлений, `1.1` для фич);
-- `CURRENT_PROJECT_VERSION` — номер билда, растёт с каждой загрузкой (`1` → `2`).
+- `CURRENT_PROJECT_VERSION` — номер билда, растёт с каждой загрузкой (`1` → `2` → `3`).
 
 Проще поменять в Xcode: цель Bunia → General → Version / Build. Команда подписи — `UCXDV793A9` (Automatic signing), `ITSAppUsesNonExemptEncryption = NO` уже стоит.
 

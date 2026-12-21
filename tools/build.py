@@ -9,6 +9,12 @@
 
 Запуск из корня проекта:  python3 tools/build.py
 После этого в Xcode нажать ▶︎ (Cmd+R).
+
+App Store-сборка:  python3 tools/build.py --release --out <путь> [--from <полная сборка>]
+  Без тестового режима: вырезаются блоки между строками «//@test{» и «//@}test» (весь 14-test.js, хуки
+  window.__bunia), строки «//@release …» раскомментируются (HQ={}, TEST=false — хэш адреса не читается), строки-комментарии «//» убираются.
+  Зовёт фаза сборки Xcode «Release: game without test hooks» в конфигурации Release и пишет прямо в .app;
+  Bunia/Game/index.html в репозитории остаётся полным — по нему работают все тесты.
 """
 import pathlib
 import re
@@ -51,6 +57,34 @@ def build():
     return out, smap
 
 
+def release(text):
+    """Полная сборка → App Store-сборка: без блоков //@test{ … //@}test, строки //@release раскомментированы."""
+    out, skip = [], False
+    for ln in text.split("\n"):
+        t = ln.strip()
+        if t == "//@test{":
+            if skip:
+                raise SystemExit("вложенный //@test{")
+            skip = True
+        elif t == "//@}test":
+            if not skip:
+                raise SystemExit("//@}test без //@test{")
+            skip = False
+        elif skip:
+            pass
+        elif t.startswith("//@release "):
+            out.append(ln.replace("//@release ", "", 1))
+        elif not t.startswith("//"):  # комментарии-строки в App Store-сборке не нужны (там описан тестовый режим)
+            out.append(ln)
+    if skip:
+        raise SystemExit("//@test{ не закрыт")
+    out = "\n".join(out)
+    for bad in ("location.hash", "__bunia", "TEST=!!"):
+        if bad in out:
+            raise SystemExit(f"в App Store-сборке осталось «{bad}»")
+    return out
+
+
 def where(smap, n):
     """Строка n сборки → 'src/...:строка'."""
     start, path, first = max((e for e in smap if e[0] <= n), key=lambda e: e[0])
@@ -60,6 +94,17 @@ def where(smap, n):
 
 
 if __name__ == "__main__":
-    text, _ = build()
-    OUT.write_text(text, encoding="utf-8")
-    print(f"OK: {OUT} ({len(text) // 1024} KB)")
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--release", action="store_true", help="App Store-сборка без тестового режима")
+    ap.add_argument("--out", help="куда писать (по умолчанию Bunia/Game/index.html)")
+    ap.add_argument("--from", dest="src", help="взять готовую полную сборку (Xcode: index.html из .app), а не src/")
+    a = ap.parse_args()
+    text = pathlib.Path(a.src).read_text(encoding="utf-8") if a.src else build()[0]
+    if a.release:
+        text = release(text)
+    out = pathlib.Path(a.out) if a.out else OUT
+    if a.release and out.resolve() == OUT.resolve():
+        raise SystemExit("App Store-сборку не пишем в Bunia/Game/index.html: по нему работают тесты (--out)")
+    out.write_text(text, encoding="utf-8")
+    print(f"OK: {out} ({len(text) // 1024} KB){' release' if a.release else ''}")
