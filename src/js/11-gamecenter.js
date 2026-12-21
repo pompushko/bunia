@@ -14,7 +14,7 @@ function achCount(){var n=0;ACH.forEach(function(a){if(save.ach[a.id])n++});retu
 function meta(){$('achN').textContent=achCount()+'/'+ACH.length;$('bGC').style.display=GC.app?'':'none';$('bGC').textContent=GC.ok?'🎮 '+(GC.name?GC.name.slice(0,14):T('gc.name')):'🎮 '+T('gc.login');
  $('dD').textContent=dailyDone()?'✓ '+fmtT(save.daily.best):'';
  $('meta').textContent=(save.streak&&save.lastDaily?'🔥 '+T('meta.streak',{n:save.streak})+'   ':'')+'🐟 '+save.fish+(save.best?'   ⏱ '+fmtT(save.best):'')+(save.bestO?'   🏠⏱ '+fmtT(save.bestO):'')+(save.bestN?'   🧓⏱ '+fmtT(save.bestN):'')+(save.wins?'   🏠 '+T('meta.wins',{n:save.wins}):'')}
-function panel(id){['start','pAch','pShop','pLang','win'].forEach(function(k){$(k).classList.toggle('hide',k!==id)});if(id==='start')meta()}
+function panel(id){['start','pAch','pShop','pLang','pSeas','win'].forEach(function(k){$(k).classList.toggle('hide',k!==id)});if(id==='start')meta()}
 function showAch(){
  $('achSum').textContent=T('ach.sum',{n:achCount(),m:ACH.length,f:save.fish});
  $('achList').innerHTML=ACH.map(function(a){var on=save.ach[a.id];return '<div class="ach '+(on?'on':'off')+'"><i>'+(on?a.i:'🔒')+'</i><span>'+a.n+'<small>'+a.d+'</small></span><span class="f">'+(on?'✓':'+'+a.f+' 🐟')+'</span></div>'}).join('');

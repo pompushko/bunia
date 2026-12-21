@@ -4,8 +4,11 @@ function rng32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>
 var RNG=Math.random;
 function rr(a,b){return a+RNG()*(b-a)}function ri(a,b){return Math.floor(rr(a,b+1))}function pick(a){return a[Math.floor(RNG()*a.length)]}
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(RNG()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-var NOW=new Date(),SEAS=(function(){var h=typeof HQ.season==='string'?HQ.season:(location.hash||'').slice(1);if(['ny','hw','val','mar','none'].indexOf(h)>=0)return h==='none'?null:h;
- var m=NOW.getMonth(),d=NOW.getDate();if(m===11||m===0)return 'ny';if((m===9&&d>=15)||(m===10&&d<=2))return 'hw';if(m===1&&d<=15)return 'val';if(m===2&&d<=10)return 'mar';return null})(),SEASON=SEAS==='ny';
+var NOW=new Date(),SEAS_DATE=(function(){var h=HQ.season;if(['ny','hw','val','mar','none'].indexOf(h)>=0)return h==='none'?null:h;
+ var m=NOW.getMonth(),d=NOW.getDate();if(m===11||m===0)return 'ny';if((m===9&&d>=15)||(m===10&&d<=2))return 'hw';if(m===1&&d<=15)return 'val';if(m===2&&d<=10)return 'mar';return null})(),SEAS=SEAS_DATE,SEASON=SEAS==='ny';
+// Праздник можно выбрать в меню (🎄 → панель pSeas): save.seas '' — по календарю, 'ny'|'hw'|'val'|'mar'|'none'.
+// «Квартира дня» всегда по календарю: ёлка тянет RNG, а планировка дня должна совпадать у всех. Хэш season= (тесты) важнее.
+function pickSeas(){var s=save.seas;SEAS=(s&&!DAILY&&typeof HQ.season!=='string')?(s==='none'?null:s):SEAS_DATE;SEASON=SEAS==='ny'}
 var SEASLC={ny:['#ff4d4d','#ffd166','#7fd3ff','#9bff7f'],hw:['#ff8c1a','#8a4dff','#ff8c1a','#3ad13a'],val:['#ff4d8d','#ffffff','#ff9bbf','#ff1a5e'],mar:['#ffd166','#ff9bb3','#9bff7f','#ffffff']};
 function room(x){for(var i=0;i<ROOMS.length;i++)if(x<ROOMS[i].x1)return i;return ROOMS.length-1}
 function pathTo(from,to){var r1=room(from.x),r2=room(to[0]),p=[];
@@ -66,7 +69,7 @@ function furnish(R){var t=R.type,s;
   put(R,'armchair',1.8,1.8,.7,true,'free',.9);
  }}
 function floorPt(R,m){for(var k=0;k<60;k++){var x=rr(R.x0+1,R.x1-1),z=rr(-5,6.8);if(fits(R,x,z,.8,.8,m||.2))return [x,z]}return [(R.x0+R.x1)/2,6.5]}
-function buildLevel(seed){
+function buildLevel(seed){pickSeas();
  SEED=seed;RNG=rng32(seed*2654435761);
  boxes.length=0;furn.length=0;items.length=0;occ=[];ROOMS=[];DOORS=[];SPOTS=[];OSP=[];LV={surf:[],rugs:[],bowl:null,pots:[],aq:null};PG=[];AQF=[];
  var types=shuffle(['bed','liv','kit']);var duplex=false;if(RNG()<.4)types.splice(ri(0,types.length),0,'off');if(RNG()<.6)types.splice(ri(0,types.length),0,'bath');

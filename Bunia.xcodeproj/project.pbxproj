@@ -55,6 +55,7 @@
 				B0A100000000000000000007 /* Sources */,
 				B0A100000000000000000003 /* Frameworks */,
 				B0A100000000000000000008 /* Resources */,
+				B0A100000000000000000020 /* Release: game without test hooks */,
 			);
 			buildRules = (
 			);
@@ -126,6 +127,29 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		B0A100000000000000000020 /* Release: game without test hooks */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Release: game without test hooks";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Release (App Store): из Game/index.html в .app убираются тестовый режим и хуки (tools/build.py --release).\n# Debug не трогаем: там работают тесты по хэшу адреса.\n[ \"$CONFIGURATION\" = Release ] || exit 0\nR=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH\"\nF=\"$R/Game/index.html\"; [ -f \"$F\" ] || F=\"$R/index.html\"\n/usr/bin/python3 \"$SRCROOT/tools/build.py\" --release --from \"$F\" --out \"$F\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		B0A100000000000000000007 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -187,7 +211,8 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Bunia.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				DEVELOPMENT_TEAM = UCXDV793A9;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -219,7 +244,8 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Bunia.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				DEVELOPMENT_TEAM = UCXDV793A9;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
